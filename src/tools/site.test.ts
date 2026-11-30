@@ -60,6 +60,13 @@ test('the home page has nine cards and each game sits at /<slug>/', async (): Pr
   await access(path.join(out, '404.html'))
 })
 
+test("/version.json names each playable zone's pin", async (): Promise<void> => {
+  const version = await readFile(path.join(out, 'version.json'), 'utf8')
+  const showcase = views.find((view): boolean => view.zone.slug === 'showcase')
+  assert.ok(version.includes(`"showcase": "${showcase?.zone.pin ?? 'none'}"`))
+  assert.doesNotMatch(version, /mossgate/u)
+})
+
 test('every zone has a page, and a placeholder page says in development', async (): Promise<void> => {
   await Promise.all(
     views.map(async (view): Promise<void> => {

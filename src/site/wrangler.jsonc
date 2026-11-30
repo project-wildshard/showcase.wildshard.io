@@ -1,0 +1,16 @@
+// showcase.wildshard.io on Cloudflare Workers static assets (meta showcase plan SC7, J542 (1)): no Worker code, only
+// the built site. `pnpm build` writes dist/site/; `pnpm deploy:cf` uploads it. The deploy workflow does both on main.
+{
+  "name": "wildshard-showcase",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../../dist/site",
+    // A miss serves the nearest 404.html with a 404; /zone/x redirects to /zone/x/, as src/tools/serve.ts does.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // The custom domain owns its DNS record in the wildshard.io zone.
+  "routes": [{ "pattern": "showcase.wildshard.io", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

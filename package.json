@@ -27,7 +27,9 @@
     "check": "pnpm check:bin-pins && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm check:asks && pnpm check:agents && pnpm check:agent-sync && pnpm check:parity && node --check src/scripts/.kit/chromium-keychain-check.mjs",
     "check:bin-pins": "node src/scripts/.kit/bin-pins.mjs",
     "test:e2e": "playwright test --config src/e2e/playwright.config.ts",
-    "serve": "node src/tools/serve.ts"
+    "serve": "node src/tools/serve.ts",
+    "deploy:cf": "wrangler deploy --config src/site/wrangler.jsonc",
+    "dev:cf": "wrangler dev --config src/site/wrangler.jsonc"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",

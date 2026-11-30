@@ -2,8 +2,8 @@
 
 > Written by: Claude
 
-> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC6). The site builds the nine zone pages and the six
-> pinned clean room games; the Worker, the deploy and the daily pin bump come in SC7 and SC8.
+> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC7). The site builds the nine zone pages and the six
+> pinned clean room games; the Worker and its deploy are SC7; the daily pin bump comes in SC8.
 
 ## What this is
 
@@ -20,6 +20,8 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 | `pnpm build` | Builds the site into `dist/site/`: pages, public files and every pinned game. |
 | `pnpm serve` | Serves `dist/site/` on 127.0.0.1:4604, the way the Worker serves it. |
 | `pnpm test:e2e` | Builds, serves and runs the smoke: nine cards, every zone page, each game's boot. |
+| `pnpm dev:cf` | Serves `dist/site/` with `wrangler dev`, as the Worker will. |
+| `pnpm deploy:cf` | Uploads `dist/site/` to the Worker `wildshard-showcase` (run `pnpm build` first). |
 | `pnpm check` | Everything the push gate runs: pins, types, lint, format, tests, agent files. |
 | `pnpm fix` | Lint fixes, then formats `src/`. |
 
@@ -34,6 +36,10 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 - `src/tools/site.ts` copies `src/site/public/`, renders the home page and `/zone/<slug>/` for each zone
   (`src/tools/pages.ts`), and copies each game to `/<slug>/`. A zone page shows `ZONE-DESCRIPTION.md` as it reads at
   the pin, and the How it was made facts from the clean room's own history at the pin.
+- `/version.json` names each playable zone's pin; the deploy workflow reads it back from the live site.
+- The Worker `wildshard-showcase` (`src/site/wrangler.jsonc`) is static assets only and owns the custom domain
+  `showcase.wildshard.io`. `.github/workflows/deploy.yml` builds, dry-runs and deploys on every site change to main,
+  with the org secret `CLOUDFLARE_API_TOKEN`.
 - Frames are `src/site/public/frames/<slug>.jpg` (the lead) and `<slug>-<name>.jpg`; see the README there.
 
 ## Layout

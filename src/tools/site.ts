@@ -16,6 +16,7 @@ const PUBLIC = path.join(ROOT, 'src', 'site', 'public')
 const FRAMES = path.join(PUBLIC, 'frames')
 const OUT = path.join(ROOT, 'dist', 'site')
 const ARGV_SCRIPT = 1
+const JSON_INDENT = 2
 
 type BuildGame = (zone: PlayableZone) => Promise<PinnedBuild>
 
@@ -84,6 +85,27 @@ async function writeZone(
   }
 }
 
+/** /version.json: each playable zone's pin, so a deploy check can tell this build is the live one. */
+function versionJson(views: readonly ZoneView[]): string {
+  const pins = Object.fromEntries(
+    views.flatMap((view): [string, string][] =>
+      view.facts === undefined ? [] : [[view.zone.slug, view.facts.pin]],
+    ),
+  )
+  return `${JSON.stringify({ pins }, undefined, JSON_INDENT)}\n`
+}
+
+/** A fresh `out` holding the public files, the home page and /version.json. */
+async function writeTop(
+  out: string,
+  views: readonly ZoneView[],
+): Promise<void> {
+  await rm(out, { recursive: true, force: true })
+  await cp(PUBLIC, out, { recursive: true })
+  await writePage(path.join(out, 'index.html'), homePage(views))
+  await writePage(path.join(out, 'version.json'), versionJson(views))
+}
+
 /** Builds the site into `out` and returns each zone's view. */
 async function build(options: BuildOptions = {}): Promise<readonly ZoneView[]> {
   const out = options.out ?? OUT
@@ -100,9 +122,7 @@ async function build(options: BuildOptions = {}): Promise<readonly ZoneView[]> {
         await viewOf(zone, games[index]),
     ),
   )
-  await rm(out, { recursive: true, force: true })
-  await cp(PUBLIC, out, { recursive: true })
-  await writePage(path.join(out, 'index.html'), homePage(views))
+  await writeTop(out, views)
   await Promise.all(
     views.map(async (view, index): Promise<void> => {
       await writeZone(out, view, games[index])

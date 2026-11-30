@@ -1,0 +1,77 @@
+name: deploy
+
+# showcase.wildshard.io (meta showcase plan SC7): builds the site with every pinned game and uploads it to the
+# Cloudflare Worker wildshard-showcase, which owns the custom domain. A dry run goes first, every time. Main only.
+# The daily pin bump (pin-bump.yml) calls this after it pushes a new pin, since a push made with the workflow's own
+# token starts no other workflow. Without a CLOUDFLARE_API_TOKEN secret (the org secret, granted to this repo
+# 2026-11-29) the deploy step only warns, and deploys go from a Mac: `pnpm build && pnpm deploy:cf`.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '!src/**/*.test.ts'
+      - '!src/e2e/**'
+      - '!src/scripts/**'
+      - '!src/test/**'
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit or branch to deploy
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    # Each deploy ships its own checkout, so a queued one waits rather than being dropped.
+    concurrency:
+      group: showcase-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
+      - run: pnpm install --frozen-lockfile --config.ci=false --config.enableGlobalVirtualStore=true
+      - run: npm install --global wrangler@4.160.1
+      - run: pnpm build
+      - name: Dry run
+        run: wrangler deploy --config src/site/wrangler.jsonc --dry-run
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 0a870ffdd1b0bca67f7fedad77f67957
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo '::warning::No CLOUDFLARE_API_TOKEN secret: the site was not deployed (pnpm deploy:cf from a Mac)'
+            exit 0
+          fi
+          wrangler deploy --config src/site/wrangler.jsonc
+      - name: Check the live site
+        run: |
+          want=$(node -p "JSON.stringify(require('./dist/site/version.json').pins)")
+          for i in 1 2 3 4 5 6; do
+            got=$(curl -fsS -H 'cache-control: no-cache' "https://showcase.wildshard.io/version.json?t=$(date +%s)" | node -p "JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).pins)" || true)
+            if [ "$got" = "$want" ]; then echo "live pins match"; exit 0; fi
+            sleep 10
+          done
+          echo "::warning::showcase.wildshard.io/version.json does not show this build's pins yet"
