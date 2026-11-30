@@ -1,35 +1,125 @@
-// The showcase site's build: copies src/site/ to dist/site/. Meta's showcase plan (SC4) grows it into the zone
-// manifest and pinned clean room builds; until then the site is one empty page.
-import { cp, mkdir, readFile, rm } from 'node:fs/promises'
+// The showcase site's build (meta showcase plan SC4 to SC6): src/site/public/ as is, the home page and one page per
+// zone rendered from src/zones.json, and each playable zone's game built at its pin and copied to /<slug>/.
+// `node src/tools/site.ts` builds into dist/site/.
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-const ROOT = path.resolve(import.meta.dirname, '..', '..')
-const SITE = path.join(ROOT, 'src', 'site')
+import { homePage, zonePage } from './pages.ts'
+import { buildPin } from './pins.ts'
+import { isPlayable, loadZones, ROOT } from './zones.ts'
+
+import type { ZoneView } from './pages.ts'
+import type { PinnedBuild } from './pins.ts'
+import type { PlayableZone, Zone } from './zones.ts'
+
+const PUBLIC = path.join(ROOT, 'src', 'site', 'public')
+const FRAMES = path.join(PUBLIC, 'frames')
 const OUT = path.join(ROOT, 'dist', 'site')
 const ARGV_SCRIPT = 1
 
-/** The page's <title>, or undefined when it has none. */
-function titleOf(html: string): string | undefined {
-  return /<title>(?<title>[^<]*)<\/title>/u
-    .exec(html)
-    ?.groups?.['title']?.trim()
+type BuildGame = (zone: PlayableZone) => Promise<PinnedBuild>
+
+interface BuildOptions {
+  readonly out?: string
+  readonly zones?: readonly Zone[]
+  /** Builds one zone's game; the default builds it at its pin. Tests pass a fake. */
+  readonly buildGame?: BuildGame
 }
 
-/** Copies the site into `out` and returns the home page's title. */
-async function build(out: string = OUT): Promise<string> {
-  const title = titleOf(await readFile(path.join(SITE, 'index.html'), 'utf8'))
-  if (title === undefined || title === '') {
-    throw new Error('src/site/index.html has no <title>')
+async function listFrames(): Promise<readonly string[]> {
+  try {
+    return await readdir(FRAMES)
+  } catch {
+    return []
   }
+}
+
+/** A zone's frames, `<slug>.jpg` first, then `<slug>-<name>.jpg` by name. */
+async function framesOf(slug: string): Promise<readonly string[]> {
+  const lead = `${slug}.jpg`
+  const names = await listFrames()
+  const rest = names
+    .filter(
+      (name): boolean => name.startsWith(`${slug}-`) && name.endsWith('.jpg'),
+    )
+    .toSorted()
+  return names.includes(lead) ? [lead, ...rest] : rest
+}
+
+async function viewOf(
+  zone: Zone,
+  game: PinnedBuild | undefined,
+): Promise<ZoneView> {
+  const frames = await framesOf(zone.slug)
+  if (game !== undefined) {
+    return { zone, frames, facts: game, description: game.description }
+  }
+  if (zone.description === undefined) {
+    throw new Error(`${zone.slug}: no build and no description file`)
+  }
+  return {
+    zone,
+    frames,
+    description: await readFile(path.join(ROOT, zone.description), 'utf8'),
+  }
+}
+
+async function writePage(file: string, html: string): Promise<void> {
+  await mkdir(path.dirname(file), { recursive: true })
+  await writeFile(file, html)
+}
+
+/** Writes one zone's page and copies its game, when it has one, to /<slug>/. */
+async function writeZone(
+  out: string,
+  view: ZoneView,
+  game: PinnedBuild | undefined,
+): Promise<void> {
+  await writePage(
+    path.join(out, 'zone', view.zone.slug, 'index.html'),
+    zonePage(view),
+  )
+  if (game !== undefined) {
+    await cp(game.dir, path.join(out, view.zone.slug), { recursive: true })
+  }
+}
+
+/** Builds the site into `out` and returns each zone's view. */
+async function build(options: BuildOptions = {}): Promise<readonly ZoneView[]> {
+  const out = options.out ?? OUT
+  const zones = options.zones ?? (await loadZones())
+  const buildGame = options.buildGame ?? buildPin
+  const games = await Promise.all(
+    zones.map(async (zone): Promise<PinnedBuild | undefined> =>
+      isPlayable(zone) ? await buildGame(zone) : undefined,
+    ),
+  )
+  const views = await Promise.all(
+    zones.map(
+      async (zone, index): Promise<ZoneView> =>
+        await viewOf(zone, games[index]),
+    ),
+  )
   await rm(out, { recursive: true, force: true })
-  await mkdir(out, { recursive: true })
-  await cp(SITE, out, { recursive: true })
-  return title
+  await cp(PUBLIC, out, { recursive: true })
+  await writePage(path.join(out, 'index.html'), homePage(views))
+  await Promise.all(
+    views.map(async (view, index): Promise<void> => {
+      await writeZone(out, view, games[index])
+    }),
+  )
+  return views
 }
 
 if (process.argv[ARGV_SCRIPT] === import.meta.filename) {
-  const title = await build()
-  process.stdout.write(`site: built "${title}" into ${OUT}\n`)
+  const views = await build()
+  const playable = views.filter(
+    (view): boolean => view.facts !== undefined,
+  ).length
+  process.stdout.write(
+    `site: ${String(views.length)} zones, ${String(playable)} games, into ${OUT}\n`,
+  )
 }
 
-export { build, OUT, SITE, titleOf }
+export { build, framesOf, OUT, PUBLIC }
+export type { BuildGame, BuildOptions }

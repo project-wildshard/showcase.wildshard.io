@@ -2,28 +2,45 @@
 
 > Written by: Claude
 
-> **State:** living doc, 2026-11-29 (meta showcase plan SC1). The repo holds one empty page; the plan's later rows
-> add the zone manifest, the pinned clean room builds, the Worker and the deploy.
+> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC6). The site builds the nine zone pages and the six
+> pinned clean room games; the Worker, the deploy and the daily pin bump come in SC7 and SC8.
 
 ## What this is
 
 A sister site to wildshard.io (J542) that shows every zone's clean room game, each playable in the browser, with a
 placeholder card for each zone whose game isn't built yet. The plan is meta's
-`docs/plans/2026-11-29-opus-showcase-site-PLAN.md` (or `project/archive/` once it closes).
+`docs/plans/2026-11-29-opus-showcase-site-PLAN.md` (or `project/archive/` once it closes). The look is "A: Marquee"
+(Jake's pick, SC3): dark, with big wide frames.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `pnpm install` | Installs and points git at `.githooks`. |
-| `pnpm build` | Copies `src/site/` to `dist/site/`. |
+| `pnpm build` | Builds the site into `dist/site/`: pages, public files and every pinned game. |
+| `pnpm serve` | Serves `dist/site/` on 127.0.0.1:4604, the way the Worker serves it. |
+| `pnpm test:e2e` | Builds, serves and runs the smoke: nine cards, every zone page, each game's boot. |
 | `pnpm check` | Everything the push gate runs: pins, types, lint, format, tests, agent files. |
 | `pnpm fix` | Lint fixes, then formats `src/`. |
 
+## How the site is built
+
+- `src/zones.json` lists the nine zones in card order. A zone with a clean room names its repo
+  (`Raynos/<slug>-clean-room`), the full commit it is pinned to, its badge and how it was made. A placeholder names
+  its description file in `src/zones/`.
+- `src/tools/pins.ts` builds each pin: a bare clone in `~/.cache/wildshard/showcase-pins/<slug>/repo.git`, the commit
+  exported with `git archive`, the game's own install (npm or pnpm, by its lockfile, outside this workspace) and
+  `vite build --base /<slug>/`. A built pin is cached, so only a moved pin rebuilds.
+- `src/tools/site.ts` copies `src/site/public/`, renders the home page and `/zone/<slug>/` for each zone
+  (`src/tools/pages.ts`), and copies each game to `/<slug>/`. A zone page shows `ZONE-DESCRIPTION.md` as it reads at
+  the pin, and the How it was made facts from the clean room's own history at the pin.
+- Frames are `src/site/public/frames/<slug>.jpg` (the lead) and `<slug>-<name>.jpg`; see the README there.
+
 ## Layout
 
-- `src/site/`: the pages.
-- `src/tools/`: the build, with its tests beside it.
+- `src/site/public/`: the files served as they are (style, fonts, frames, 404).
+- `src/tools/`: the build, the server, with their tests beside them.
+- `src/e2e/`: the Playwright smoke (headless Chromium for the games, headless WebKit at 402 × 874 for the pages).
 - `src/scripts/.kit/`, `src/test/.kit/`: repo-kit's tooling (lean layout); never edit by hand.
 
 ## Flow

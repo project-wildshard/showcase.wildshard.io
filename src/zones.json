@@ -1,0 +1,97 @@
+{
+  "zones": [
+    {
+      "slug": "showcase",
+      "game": "Cratefall",
+      "zone": "The Showcase",
+      "repo": "Raynos/showcase-zone-clean-room",
+      "pin": "3afcd880b397e9703e906a7e66b42e8447e59519",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session. The first playable game took about 2.5 hours and 39 commits; the same session then pushed on for the AAA pass."
+      }
+    },
+    {
+      "slug": "signal-dunes",
+      "game": "Signal Dunes",
+      "zone": "Signal Dunes",
+      "repo": "Raynos/signal-dunes-clean-room",
+      "pin": "031edbe668c9b0296cece01b6f5b0607bcb9be1c",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session."
+      }
+    },
+    {
+      "slug": "sky-reach",
+      "game": "Sky Reach",
+      "zone": "Sky Reach",
+      "repo": "Raynos/sky-reach-clean-room",
+      "pin": "c0eef8ff41c94f14dac52995e54530038c878f31",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session."
+      }
+    },
+    {
+      "slug": "driftwood",
+      "game": "Driftwood Isle",
+      "zone": "Driftwood Isle",
+      "repo": "Raynos/driftwood-clean-room",
+      "pin": "3212991bacd71c3023dcbaafe6d2815e88e6371d",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session."
+      }
+    },
+    {
+      "slug": "nalati",
+      "game": "Nalati Grasslands",
+      "zone": "Nalati Grasslands",
+      "repo": "Raynos/nalati-clean-room",
+      "pin": "cfeb6df8a5b8f239b102fcfef04e8c82fd627a26",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session."
+      }
+    },
+    {
+      "slug": "pine-hollow",
+      "game": "Pine Hollow",
+      "zone": "Pine Hollow",
+      "repo": "Raynos/pine-hollow-clean-room",
+      "pin": "5c78d38565cee057d4f06a1beefbed8b3e788db8",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2",
+        "session": "One Claude Code session, started 2026-11-29."
+      }
+    },
+    {
+      "slug": "mossgate",
+      "game": "Mossgate Hollow",
+      "zone": "Mossgate Hollow",
+      "badge": "placeholder",
+      "description": "src/zones/mossgate.md"
+    },
+    {
+      "slug": "brasscap",
+      "game": "Brasscap Mesa",
+      "zone": "Brasscap Mesa",
+      "badge": "placeholder",
+      "description": "src/zones/brasscap.md"
+    },
+    {
+      "slug": "nine-dragon",
+      "game": "Nine Dragon Stack",
+      "zone": "Nine Dragon Stack",
+      "badge": "placeholder",
+      "description": "src/zones/nine-dragon.md"
+    }
+  ]
+}

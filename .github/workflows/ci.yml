@@ -60,3 +60,27 @@ jobs:
           tar -xJf "$RUNNER_TEMP/shellcheck.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/shellcheck-v0.11.0" >> "$GITHUB_PATH"
       - run: pnpm check
+
+  # The e2e smoke (meta showcase plan SC4 to SC6): builds every pinned game, serves the site and checks nine cards,
+  # every zone page and each game's boot (Chromium on SwiftShader; the pages in WebKit at 402 x 874). The browsers
+  # are headless and muted (src/e2e/playwright.config.ts).
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
+      - run: pnpm install --frozen-lockfile --config.ci=false --config.enableGlobalVirtualStore=true
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm test:e2e
