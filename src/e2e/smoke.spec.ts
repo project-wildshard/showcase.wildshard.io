@@ -58,6 +58,11 @@ for (const zone of PLACEHOLDERS) {
     page,
   }): Promise<void> => {
     await page.goto(`/zone/${zone.slug}/`)
+    // Measured at once, before the web fonts land: the fallback font set the big name wider (live WebKit, 11-29).
+    const width = await page.evaluate(
+      (): number => document.documentElement.scrollWidth,
+    )
+    expect(width).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0)
     await expect(page.locator('h1')).toHaveText(zone.game)
     await expect(page.locator('.hero .dev')).toHaveText('In development')
     await expect(page.locator('a.play')).toHaveCount(0)

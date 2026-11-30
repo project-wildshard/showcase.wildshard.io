@@ -103,6 +103,7 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.01em;
   margin: 0 0 10px;
+  overflow-wrap: break-word;
 }
 .intro p {
   margin: 0;
@@ -212,6 +213,7 @@ img {
   font: 800 34px/0.95 var(--display);
   text-transform: uppercase;
   text-decoration: none;
+  overflow-wrap: break-word;
 }
 @media (min-width: 900px) {
   .card .name {
@@ -305,9 +307,10 @@ img {
   z-index: 1;
 }
 .hero h1 {
-  font: 800 64px/0.9 var(--display);
+  font: 800 clamp(44px, 15vw, 64px)/0.9 var(--display);
   text-transform: uppercase;
   margin: 6px 0 16px;
+  overflow-wrap: break-word;
 }
 @media (min-width: 900px) {
   .hero h1 {
