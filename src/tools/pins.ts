@@ -1,10 +1,12 @@
 // Pinned clean room builds (meta showcase plan SC4). For each playable zone: a bare clone of its repo, the pinned
-// commit exported with `git archive`, the game's own install, then `vite build --base /<slug>/` so the game runs from
+// commit exported with `git archive`, the game's own install and `prebuild` script, then `vite build --base /<slug>/` so the game runs from
 // showcase.wildshard.io/<slug>/. Each build is cached by pin, so a site build only rebuilds the zones whose pin moved.
 import { execFile } from 'node:child_process'
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
+
+import { prebuildCommand } from './prebuild.ts'
 
 import type { PlayableZone } from './zones.ts'
 
@@ -166,6 +168,16 @@ async function install(src: string): Promise<void> {
   await run('pnpm', ['install', '--frozen-lockfile', '--ignore-workspace'], src)
 }
 
+/** Runs the game's own `prebuild` script, when it has one. */
+async function prebuild(src: string): Promise<void> {
+  const npm = await exists(path.join(src, 'package-lock.json'))
+  const pkg = await readFile(path.join(src, 'package.json'), 'utf8')
+  const [command, ...args] = prebuildCommand(pkg, npm)
+  if (command !== undefined) {
+    await run(command, args, src)
+  }
+}
+
 /** Exports the target's commit into `src` with `git archive`. */
 async function exportTree(
   gitDir: string,
@@ -189,6 +201,7 @@ async function buildGame(
   const src = path.join(target.cache, target.slug, target.sha, 'src')
   await exportTree(gitDir, target.sha, src)
   await install(src)
+  await prebuild(src)
   const vite = path.join(src, 'node_modules', '.bin', 'vite')
   await run(
     vite,

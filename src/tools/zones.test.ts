@@ -22,7 +22,7 @@ test('the manifest lists nine zones, the Showcase first, each built zone pinned'
     zones
       .filter((zone): boolean => zone.badge === 'placeholder')
       .map((zone): string => zone.slug),
-    ['mossgate', 'brasscap'],
+    [],
   )
 })
 

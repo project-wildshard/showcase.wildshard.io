@@ -2,7 +2,7 @@
 
 > Written by: Claude
 
-> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC8). The site builds the nine zone pages and the seven
+> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC8). The site builds the nine zone pages and all nine
 > pinned clean room games; the Worker and its deploy are SC7, the daily pin bump SC8.
 
 ## What this is
@@ -32,7 +32,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   (`Raynos/<slug>-clean-room`), the full commit it is pinned to, its badge and how it was made. A placeholder names
   its description file in `src/zones/`.
 - `src/tools/pins.ts` builds each pin: a bare clone in `~/.cache/wildshard/showcase-pins/<slug>/repo.git`, the commit
-  exported with `git archive`, the game's own install (npm or pnpm, by its lockfile, outside this workspace) and
+  exported with `git archive`, the game's own install (npm or pnpm, by its lockfile, outside this workspace), its `prebuild` script when it has one, and
   `vite build --base /<slug>/`. A built pin is cached, so only a moved pin rebuilds.
 - `src/tools/site.ts` copies `src/site/public/`, renders the home page and `/zone/<slug>/` for each zone
   (`src/tools/pages.ts`), and copies each game to `/<slug>/`. A zone page shows `ZONE-DESCRIPTION.md` as it reads at

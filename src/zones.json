@@ -76,15 +76,25 @@
       "slug": "mossgate",
       "game": "Mossgate Hollow",
       "zone": "Mossgate Hollow",
-      "badge": "placeholder",
-      "description": "src/zones/mossgate.md"
+      "repo": "Raynos/mossgate-clean-room",
+      "pin": "afc2ac0a738757439c73be1a7d268d6257e584ae",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session, started 2026-11-30."
+      }
     },
     {
       "slug": "brasscap",
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
-      "badge": "placeholder",
-      "description": "src/zones/brasscap.md"
+      "repo": "Raynos/brasscap-clean-room",
+      "pin": "c374dea1e95eb9d6461b194c1d357b346f6bb461",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session, started 2026-11-30."
+      }
     },
     {
       "slug": "nine-dragon",

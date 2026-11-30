@@ -64,18 +64,16 @@ test("/version.json names each playable zone's pin", async (): Promise<void> => 
   const version = await readFile(path.join(out, 'version.json'), 'utf8')
   const showcase = views.find((view): boolean => view.zone.slug === 'showcase')
   assert.ok(version.includes(`"showcase": "${showcase?.zone.pin ?? 'none'}"`))
-  assert.doesNotMatch(version, /mossgate/u)
+  assert.equal(
+    version.match(/"[a-z-]+": "[0-9a-f]{40}"/gu)?.length,
+    views.filter((view): boolean => view.zone.badge !== 'placeholder').length,
+  )
 })
 
-test('every zone has a page, and a placeholder page says in development', async (): Promise<void> => {
+test('every zone has a page', async (): Promise<void> => {
   await Promise.all(
     views.map(async (view): Promise<void> => {
       await access(path.join(out, 'zone', view.zone.slug, 'index.html'))
     }),
   )
-  const mossgate = await readFile(
-    path.join(out, 'zone', 'mossgate', 'index.html'),
-    'utf8',
-  )
-  assert.match(mossgate, /In development/u)
 })

@@ -1,7 +1,7 @@
 # Placeholder zone descriptions
 
-The zones with no clean room yet (Mossgate Hollow, Brasscap Mesa) show the description
-their Fable session will get. Each file here is a copy of
+A zone with no clean room yet shows the description its Fable session will get; since 2026-11-30 every zone has
+one, so none is here. Each file here is a copy of
 `docs/plans/CLEANROOM-SAGA/support/zones/<slug>/ZONE-DESCRIPTION.md` in `project-wildshard/shard-showcase` at
 `5eeade2`. When a zone's clean room starts, its entry in `src/zones.json` gains a `repo` and a `pin`, the page reads
 the description from the pinned commit instead, and its file here is deleted.
