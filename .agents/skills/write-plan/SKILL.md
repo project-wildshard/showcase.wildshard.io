@@ -58,6 +58,20 @@ the `plan-overview` skill). Some plans auto-build with no review step:
 say so in the State line. Rewrite the line in place as it moves; never
 append to it.
 
+## Sagas (meta J543)
+
+A saga is a group of plans under one main plan. It lives in one repo,
+as a `<NAME>-SAGA/` folder under that repo's `docs/plans/`
+(`docs/plans/CLEANROOM-SAGA/`). Its main plan is the one
+`*-master-PLAN.md` in the folder, or the one plan whose State says
+"saga master". Every member plan sits in that folder, under its
+normal file name; work in another repo is a row that points there,
+never a member plan in the other repo. Meta's `scripts/state.mjs`
+reads each repo's sagas, building plans and "waiting on Jake" rows
+from `origin/main` and writes a pointer to each saga in meta's
+`docs/plans/`, so keep the folder name and the master's State line
+true.
+
 ## 2. The judgment pass (what the hook can't check)
 
 1. **Ground it in the real tree, this session.** Read the files you
