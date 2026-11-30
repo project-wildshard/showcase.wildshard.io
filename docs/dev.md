@@ -2,7 +2,7 @@
 
 > Written by: Claude
 
-> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC8). The site builds the nine zone pages and the six
+> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC8). The site builds the nine zone pages and the seven
 > pinned clean room games; the Worker and its deploy are SC7, the daily pin bump SC8.
 
 ## What this is

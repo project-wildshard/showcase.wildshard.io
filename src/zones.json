@@ -90,8 +90,13 @@
       "slug": "nine-dragon",
       "game": "Nine Dragon Stack",
       "zone": "Nine Dragon Stack",
-      "badge": "placeholder",
-      "description": "src/zones/nine-dragon.md"
+      "repo": "Raynos/nine-dragon-clean-room",
+      "pin": "401dbe5d23144045b27053c469b559bd99d3df82",
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session, started 2026-11-29."
+      }
     }
   ]
 }
