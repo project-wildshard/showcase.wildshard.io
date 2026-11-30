@@ -57,8 +57,10 @@ for (const zone of PLACEHOLDERS) {
   test(`${zone.slug}: its page says in development and has no Play`, async ({
     page,
   }): Promise<void> => {
+    // Reached from another zone page and measured at once: on the live site in WebKit the fallback font, before the
+    // web fonts landed, set the big name and the top bar wider than the screen (11-29).
+    await page.goto(`/zone/${PLAYABLE[0]?.slug ?? ''}/`)
     await page.goto(`/zone/${zone.slug}/`)
-    // Measured at once, before the web fonts land: the fallback font set the big name wider (live WebKit, 11-29).
     const width = await page.evaluate(
       (): number => document.documentElement.scrollWidth,
     )
