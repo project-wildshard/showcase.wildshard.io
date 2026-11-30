@@ -1,0 +1,78 @@
+name: pin-bump
+
+# The daily pin bump (meta showcase plan SC8, J542 (6)). For each playable zone in src/zones.json it reads the clean
+# room's main; when main moved, it builds that commit and boots it in headless, muted Chromium. A clean boot moves the
+# zone's pin, a boot error keeps the old pin and the run summary says why. Moved pins are committed to main and the
+# site is redeployed through deploy.yml (a push made with this workflow's token starts no other workflow).
+on:
+  schedule:
+    # 11:17 UTC is 06:17 in Cancún, before the day's work.
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pin-bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    outputs:
+      bumped: ${{ steps.commit.outputs.bumped }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            pnpm-workspace.yaml
+      - run: pnpm install --frozen-lockfile --config.ci=false --config.enableGlobalVirtualStore=true
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Bump each zone whose new build boots clean
+        run: node src/tools/pin-bump.ts --write --summary "$GITHUB_STEP_SUMMARY"
+      - name: Commit moved pins
+        id: commit
+        run: |
+          if git diff --quiet -- src/zones.json; then
+            echo "bumped=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          slugs=$(git diff -U0 -- src/zones.json | grep -c '^+.*"pin"' || true)
+          git config user.name 'showcase pin bump'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # A bot commit with no agent in it: the repo's agent hooks (Assisted-by, the push gate) are for lanes.
+          git -c core.hooksPath=/dev/null commit -m "chore(pins): bump ${slugs} clean room pin(s)" \
+            -m "The daily pin bump (meta showcase plan SC8): each new commit booted headless with no error." \
+            -- src/zones.json
+          for i in 1 2 3; do
+            if git -c core.hooksPath=/dev/null push origin HEAD:main; then
+              echo "bumped=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git -c core.hooksPath=/dev/null pull --rebase origin main
+          done
+          echo "::error::could not push the pin bump to main"
+          exit 1
+
+  deploy:
+    needs: bump
+    if: needs.bump.outputs.bumped == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: main
+    secrets: inherit

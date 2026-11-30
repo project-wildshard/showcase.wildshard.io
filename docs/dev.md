@@ -2,8 +2,8 @@
 
 > Written by: Claude
 
-> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC7). The site builds the nine zone pages and the six
-> pinned clean room games; the Worker and its deploy are SC7; the daily pin bump comes in SC8.
+> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC8). The site builds the nine zone pages and the six
+> pinned clean room games; the Worker and its deploy are SC7, the daily pin bump SC8.
 
 ## What this is
 
@@ -22,6 +22,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 | `pnpm test:e2e` | Builds, serves and runs the smoke: nine cards, every zone page, each game's boot. |
 | `pnpm dev:cf` | Serves `dist/site/` with `wrangler dev`, as the Worker will. |
 | `pnpm deploy:cf` | Uploads `dist/site/` to the Worker `wildshard-showcase` (run `pnpm build` first). |
+| `node src/tools/pin-bump.ts` | Says which pins would move (add `--write` to move them). |
 | `pnpm check` | Everything the push gate runs: pins, types, lint, format, tests, agent files. |
 | `pnpm fix` | Lint fixes, then formats `src/`. |
 
@@ -40,6 +41,10 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 - The Worker `wildshard-showcase` (`src/site/wrangler.jsonc`) is static assets only and owns the custom domain
   `showcase.wildshard.io`. `.github/workflows/deploy.yml` builds, dry-runs and deploys on every site change to main,
   with the org secret `CLOUDFLARE_API_TOKEN`.
+- The daily pin bump (`.github/workflows/pin-bump.yml`, 06:17 Cancún, or `gh workflow run pin-bump.yml`) runs
+  `src/tools/pin-bump.ts`: for each playable zone whose main moved it builds the new commit and boots it headless
+  (`src/tools/boot.ts`); a clean boot moves the pin, a boot error keeps it and the run summary says why. It commits
+  moved pins to main and calls the deploy. Badges and frames stay hand-set (the cleanroom saga owns them).
 - Frames are `src/site/public/frames/<slug>.jpg` (the lead) and `<slug>-<name>.jpg`; see the README there.
 
 ## Layout

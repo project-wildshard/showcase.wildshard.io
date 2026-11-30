@@ -69,8 +69,10 @@ jobs:
       - name: Check the live site
         run: |
           want=$(node -p "JSON.stringify(require('./dist/site/version.json').pins)")
-          for i in 1 2 3 4 5 6; do
-            got=$(curl -fsS -H 'cache-control: no-cache' "https://showcase.wildshard.io/version.json?t=$(date +%s)" | node -p "JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).pins)" || true)
+          # The agent marker keeps this check out of the player counts (meta AGENTS.md); a first deploy's new DNS
+          # name can take a minute to resolve on the runner.
+          for i in $(seq 1 18); do
+            got=$(curl -fsS -A 'curl WildshardAgent/1 (showcase-deploy)' -H 'cache-control: no-cache' "https://showcase.wildshard.io/version.json?agent=showcase-deploy&t=$(date +%s)" 2>/dev/null | node -p "JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).pins)" 2>/dev/null || true)
             if [ "$got" = "$want" ]; then echo "live pins match"; exit 0; fi
             sleep 10
           done
