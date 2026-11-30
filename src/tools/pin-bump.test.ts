@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, before, test } from 'node:test'
 
-import { bumpAll } from './pin-bump.ts'
+import { bumpAll, newCleanRooms } from './pin-bump.ts'
 import { headOf } from './pins.ts'
 
 import type { BumpSteps } from './pin-bump.ts'
@@ -112,4 +112,37 @@ test('a new commit whose boot logs an error leaves the pin and says why', async 
   assert.equal(refused.results.at(0)?.outcome, 'refused')
   assert.match(refused.results.at(0)?.reason ?? '', /BOOT ERROR/u)
   assert.equal(refused.manifest, manifest(good))
+})
+
+test('a placeholder whose clean room exists is named; one with none is not', async (): Promise<void> => {
+  const source = JSON.stringify({
+    zones: [
+      {
+        slug: 'moss',
+        game: 'Moss',
+        zone: 'Moss',
+        badge: 'placeholder',
+        description: 'src/zones/m.md',
+      },
+      {
+        slug: 'brass',
+        game: 'Brass',
+        zone: 'Brass',
+        badge: 'placeholder',
+        description: 'src/zones/b.md',
+      },
+    ],
+  })
+  const lines = await newCleanRooms(
+    source,
+    async (name: string): Promise<string> => {
+      if (name !== 'Raynos/moss-clean-room') {
+        throw new Error(`${name} not found`)
+      }
+      return await Promise.resolve('b'.repeat(40))
+    },
+  )
+  assert.deepEqual(lines, [
+    'moss: still a placeholder, but Raynos/moss-clean-room exists (main bbbbbbb); pin it in src/zones.json once its game is ready',
+  ])
 })

@@ -12,4 +12,5 @@ Brasscap stay placeholders.
 Frames were shot the same way as 11-29's: headless Chromium, Metal ANGLE, 1600 × 1000, 15 s after load, one with
 every element but the canvas hidden, one of the title screen. The e2e smoke passed 31 of 31 with Nine Dragon's boot.
 
-The daily pin bump only moves pins for zones already playable; noticing a new clean room repo stays a hand step.
+The daily pin bump only moves pins for zones already playable, so it now also names each placeholder whose clean
+room exists (Mossgate and Brasscap both have one today). Pinning stays a hand step: Jake says when a game is ready.

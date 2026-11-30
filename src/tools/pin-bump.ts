@@ -1,7 +1,8 @@
 // The daily pin bump (meta showcase plan SC8, J542 (6)). For each playable zone: read its clean room's main; when it
 // moved, build the new commit and boot it headless; on a clean boot move the zone's pin in src/zones.json, on a boot
 // error leave the pin and say why. `.github/workflows/pin-bump.yml` runs it daily, then commits and redeploys.
-// `node src/tools/pin-bump.ts [--write] [--summary <file>]` prints one line per zone; --write saves src/zones.json.
+// `node src/tools/pin-bump.ts [--write] [--summary <file>]` prints one line per zone, and one per placeholder whose
+// clean room exists; --write saves src/zones.json.
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 
@@ -119,6 +120,36 @@ function describe(result: BumpResult): string {
   }
 }
 
+/** The clean room a placeholder zone gets: every clean room is `Raynos/<slug>-clean-room`. */
+function cleanRoomOf(slug: string): string {
+  return `Raynos/${slug}-clean-room`
+}
+
+/**
+ * One line per placeholder zone whose clean room already exists: the bump never pins a new game itself (Jake says
+ * when one is ready), so these lines are how a new clean room gets noticed (meta odd jobs 11-29 row 27).
+ */
+async function newCleanRooms(
+  source: string,
+  head: (repo: string) => Promise<string>,
+): Promise<readonly string[]> {
+  const placeholders = parseZones(source).filter(
+    (zone): boolean => !isPlayable(zone),
+  )
+  const found = await Promise.all(
+    placeholders.map(async (zone): Promise<string | undefined> => {
+      const repo = cleanRoomOf(zone.slug)
+      try {
+        const sha = await head(repo)
+        return `${zone.slug}: still a placeholder, but ${repo} exists (main ${short(sha)}); pin it in src/zones.json once its game is ready`
+      } catch {
+        return undefined
+      }
+    }),
+  )
+  return found.filter((line): line is string => line !== undefined)
+}
+
 /** Runs the bump over every playable zone in the manifest text; returns the results and the new manifest text. */
 async function bumpAll(
   source: string,
@@ -153,6 +184,9 @@ const REAL_STEPS: BumpSteps = {
 }
 
 if (process.argv[ARGV_SCRIPT] === import.meta.filename) {
+  // A missing clean room must fail, not ask for a GitHub login.
+  // oxlint-disable-next-line node/no-process-env -- git reads it from the environment of each ls-remote
+  process.env['GIT_TERMINAL_PROMPT'] = '0'
   const { values } = parseArgs({
     options: { write: { type: 'boolean' }, summary: { type: 'string' } },
   })
@@ -160,7 +194,13 @@ if (process.argv[ARGV_SCRIPT] === import.meta.filename) {
     await readFile(MANIFEST, 'utf8'),
     REAL_STEPS,
   )
-  const lines = results.map((result): string => describe(result))
+  const lines = [
+    ...results.map((result): string => describe(result)),
+    ...(await newCleanRooms(
+      await readFile(MANIFEST, 'utf8'),
+      async (repo: string): Promise<string> => await headOf(repoUrl(repo)),
+    )),
+  ]
   process.stdout.write(`${lines.join('\n')}\n`)
   if (values.write === true) {
     await writeFile(MANIFEST, manifest)
@@ -173,5 +213,5 @@ if (process.argv[ARGV_SCRIPT] === import.meta.filename) {
   }
 }
 
-export { applyBumps, bumpAll, bumpZone, describe }
+export { applyBumps, bumpAll, bumpZone, cleanRoomOf, describe, newCleanRooms }
 export type { BumpResult, BumpSteps }

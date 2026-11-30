@@ -44,7 +44,9 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 - The daily pin bump (`.github/workflows/pin-bump.yml`, 06:17 Cancún, or `gh workflow run pin-bump.yml`) runs
   `src/tools/pin-bump.ts`: for each playable zone whose main moved it builds the new commit and boots it headless
   (`src/tools/boot.ts`); a clean boot moves the pin, a boot error keeps it and the run summary says why. It commits
-  moved pins to main and calls the deploy. Badges and frames stay hand-set (the cleanroom saga owns them).
+  moved pins to main and calls the deploy. It also names each placeholder whose `Raynos/<slug>-clean-room` exists;
+  pinning a new game stays a hand step, once Jake says it is ready. Badges and frames stay hand-set (the cleanroom
+  saga owns them).
 - Frames are `src/site/public/frames/<slug>.jpg` (the lead) and `<slug>-<name>.jpg`; see the README there.
 
 ## Layout
