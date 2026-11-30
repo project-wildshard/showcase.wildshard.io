@@ -12,3 +12,6 @@ blob-report/
 # skips them too (src/scripts/.kit/worktree-ignore.mjs, guarded by src/test/.kit/worktree-guard.test.mjs).
 /.worktrees/
 /.owner
+
+# wrangler dev keeps its local state next to wrangler.jsonc (pnpm dev:cf).
+.wrangler/
