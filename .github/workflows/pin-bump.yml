@@ -8,6 +8,9 @@ on:
   schedule:
     # 11:17 UTC is 06:17 in Cancún, before the day's work.
     - cron: '17 11 * * *'
+  # The second trigger (meta BUG-FIX BF6): GitHub drops or delays scheduled runs (none on this workflow's first day), so
+  # meta's scripts/showcase/pin-bump-wake.mjs (launchd on the MacBook) dispatches this when no run started by 12:17 UTC,
+  # and logs a RED receipt for a UTC day with no run.
   workflow_dispatch:
 
 permissions:
