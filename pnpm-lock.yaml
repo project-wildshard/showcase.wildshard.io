@@ -1,0 +1,161 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@types/node':
+        specifier: 24.3.1
+        version: 24.3.1
+      npm-bin-deps:
+        specifier: 2.2.0
+        version: 2.2.0
+      oxlint:
+        specifier: 1.89.0
+        version: 1.89.0
+
+packages:
+
+  '@oxlint/binding-darwin-arm64@1.89.0':
+    resolution: {integrity: sha512-Z/oxOPiIqiS7fItRdxaaOEC+6GD3OpGi0IxoR0dMefzQHolsKLzScw2DNcu/5gUPok3tv+G9mslvYB5bo3i0qg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@oxlint/binding-linux-x64-gnu@1.89.0':
+    resolution: {integrity: sha512-hqjwIj5KOYM8Wjef/p7IruNi1iByLhSzbMBk62y22P/E8q7Jj0Pp+DeUTKTRYyZYCDtU1wEGlnWOnttHbyNIww==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@types/node@24.3.1':
+    resolution: {integrity: sha512-3vXmQDXy+woz+gnrTvuvNrPzekOi+Ds0ReMxw0LzBiK3a+1k0kQn9f2NWk+lgD4rJehFUmYy2gMhJ2ZI+7YP9g==}
+
+  npm-bin-deps@2.2.0:
+    resolution: {integrity: sha512-NSmlhxChyX0f3+TiPsSfrx7jTho8JkGtnFtRFjkuBA46NpMib3CW3yrupogAQqaGWwWnDMXMQ0o56xsGLNQU8Q==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  oxlint@1.89.0:
+    resolution: {integrity: sha512-a25hkfo61okGPvJz432fRIPoxlKtNnOVy9w4rzrmGgNm4iVTPwpSQlmdqNWnp6p9QyyPVfAZRgnf5XvSBZFk/A==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      oxlint-tsgolint: '>=7.0.2003'
+      vite-plus: '*'
+    peerDependenciesMeta:
+      oxlint-tsgolint:
+        optional: true
+      vite-plus:
+        optional: true
+
+  undici-types@7.10.0:
+    resolution: {integrity: sha512-t5Fy/nfn+14LuOc2KNYg75vZqClpAiqscVvMygNnlsHBFpSXdJaYtXMcdNLpl/Qvc3P2cB3s6lOV51nqsFq4ag==}
+
+ignoredOptionalDependencies:
+  - '@esbuild/aix-ppc64'
+  - '@esbuild/android-arm'
+  - '@esbuild/android-arm64'
+  - '@esbuild/android-x64'
+  - '@esbuild/darwin-x64'
+  - '@esbuild/freebsd-arm64'
+  - '@esbuild/freebsd-x64'
+  - '@esbuild/linux-arm'
+  - '@esbuild/linux-arm64'
+  - '@esbuild/linux-ia32'
+  - '@esbuild/linux-loong64'
+  - '@esbuild/linux-mips64el'
+  - '@esbuild/linux-ppc64'
+  - '@esbuild/linux-riscv64'
+  - '@esbuild/linux-s390x'
+  - '@esbuild/netbsd-arm64'
+  - '@esbuild/netbsd-x64'
+  - '@esbuild/openbsd-arm64'
+  - '@esbuild/openbsd-x64'
+  - '@esbuild/openharmony-arm64'
+  - '@esbuild/sunos-x64'
+  - '@esbuild/win32-arm64'
+  - '@esbuild/win32-ia32'
+  - '@esbuild/win32-x64'
+  - '@oxfmt/binding-android-arm-eabi'
+  - '@oxfmt/binding-android-arm64'
+  - '@oxfmt/binding-darwin-x64'
+  - '@oxfmt/binding-freebsd-x64'
+  - '@oxfmt/binding-linux-arm-gnueabihf'
+  - '@oxfmt/binding-linux-arm-musleabihf'
+  - '@oxfmt/binding-linux-arm64-gnu'
+  - '@oxfmt/binding-linux-arm64-musl'
+  - '@oxfmt/binding-linux-ppc64-gnu'
+  - '@oxfmt/binding-linux-riscv64-gnu'
+  - '@oxfmt/binding-linux-riscv64-musl'
+  - '@oxfmt/binding-linux-s390x-gnu'
+  - '@oxfmt/binding-linux-x64-musl'
+  - '@oxfmt/binding-openharmony-arm64'
+  - '@oxfmt/binding-win32-arm64-msvc'
+  - '@oxfmt/binding-win32-ia32-msvc'
+  - '@oxfmt/binding-win32-x64-msvc'
+  - '@oxlint-tsgolint/darwin-x64'
+  - '@oxlint-tsgolint/linux-arm64'
+  - '@oxlint-tsgolint/win32-arm64'
+  - '@oxlint-tsgolint/win32-x64'
+  - '@oxlint/binding-android-arm-eabi'
+  - '@oxlint/binding-android-arm64'
+  - '@oxlint/binding-darwin-x64'
+  - '@oxlint/binding-freebsd-x64'
+  - '@oxlint/binding-linux-arm-gnueabihf'
+  - '@oxlint/binding-linux-arm-musleabihf'
+  - '@oxlint/binding-linux-arm64-gnu'
+  - '@oxlint/binding-linux-arm64-musl'
+  - '@oxlint/binding-linux-ppc64-gnu'
+  - '@oxlint/binding-linux-riscv64-gnu'
+  - '@oxlint/binding-linux-riscv64-musl'
+  - '@oxlint/binding-linux-s390x-gnu'
+  - '@oxlint/binding-linux-x64-musl'
+  - '@oxlint/binding-openharmony-arm64'
+  - '@oxlint/binding-win32-arm64-msvc'
+  - '@oxlint/binding-win32-ia32-msvc'
+  - '@oxlint/binding-win32-x64-msvc'
+  - '@typescript/typescript-aix-ppc64'
+  - '@typescript/typescript-darwin-x64'
+  - '@typescript/typescript-freebsd-arm64'
+  - '@typescript/typescript-freebsd-x64'
+  - '@typescript/typescript-linux-arm'
+  - '@typescript/typescript-linux-arm64'
+  - '@typescript/typescript-linux-loong64'
+  - '@typescript/typescript-linux-mips64el'
+  - '@typescript/typescript-linux-ppc64'
+  - '@typescript/typescript-linux-riscv64'
+  - '@typescript/typescript-linux-s390x'
+  - '@typescript/typescript-netbsd-arm64'
+  - '@typescript/typescript-netbsd-x64'
+  - '@typescript/typescript-openbsd-arm64'
+  - '@typescript/typescript-openbsd-x64'
+  - '@typescript/typescript-sunos-x64'
+  - '@typescript/typescript-win32-arm64'
+  - '@typescript/typescript-win32-x64'
+
+snapshots:
+
+  '@oxlint/binding-darwin-arm64@1.89.0':
+    optional: true
+
+  '@oxlint/binding-linux-x64-gnu@1.89.0':
+    optional: true
+
+  '@types/node@24.3.1':
+    dependencies:
+      undici-types: 7.10.0
+
+  npm-bin-deps@2.2.0: {}
+
+  oxlint@1.89.0:
+    optionalDependencies:
+      '@oxlint/binding-darwin-arm64': 1.89.0
+      '@oxlint/binding-linux-x64-gnu': 1.89.0
+
+  undici-types@7.10.0: {}
