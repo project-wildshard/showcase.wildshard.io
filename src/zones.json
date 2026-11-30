@@ -17,7 +17,7 @@
       "game": "Signal Dunes",
       "zone": "Signal Dunes",
       "repo": "Raynos/signal-dunes-clean-room",
-      "pin": "031edbe668c9b0296cece01b6f5b0607bcb9be1c",
+      "pin": "c61bd61b490350232e8ad1b95a326266a0f6bd30",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -29,7 +29,7 @@
       "game": "Sky Reach",
       "zone": "Sky Reach",
       "repo": "Raynos/sky-reach-clean-room",
-      "pin": "a69ac026324c4247544e862bdfa9476b0f001cd6",
+      "pin": "260f644e12e7b87cf9a8dc713e5f2aba647fe58a",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -41,7 +41,7 @@
       "game": "Driftwood Isle",
       "zone": "Driftwood Isle",
       "repo": "Raynos/driftwood-clean-room",
-      "pin": "3212991bacd71c3023dcbaafe6d2815e88e6371d",
+      "pin": "e41920588b9e99849dbfd20c21645943212e8843",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -53,7 +53,7 @@
       "game": "Nalati Grasslands",
       "zone": "Nalati Grasslands",
       "repo": "Raynos/nalati-clean-room",
-      "pin": "cfeb6df8a5b8f239b102fcfef04e8c82fd627a26",
+      "pin": "2cbb63188451e75a2fa454264cbfe677ae2c1d95",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -65,7 +65,7 @@
       "game": "Pine Hollow",
       "zone": "Pine Hollow",
       "repo": "Raynos/pine-hollow-clean-room",
-      "pin": "1e80baac7a7f4cfcd6a3b48a811fb6bd0c5073d6",
+      "pin": "fea6b362f0e5b708c59353545ba98c05184970e4",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2",
