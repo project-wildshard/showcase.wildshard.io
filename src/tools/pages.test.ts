@@ -54,17 +54,25 @@ test('the home page has one card per zone; only a built zone has Play', (): void
   assert.match(html, /--frame:url\('\/frames\/sky-reach.jpg'\)/u)
 })
 
-test('the home page shows the trailer above the cards only when there is one', (): void => {
+test('the home page has a trailer button in the intro and the trailer in a dialog, only when there is one', (): void => {
   const trailer = {
     video: '/media/trailer/x/t.mp4',
     poster: '/media/trailer/x/t.jpg',
   }
   const html = homePage([BUILT, PLACEHOLDER], trailer)
-  assert.equal(count(html, /<section class="reel"/gu), 1)
+  assert.equal(
+    count(html, /<button type="button" class="watch" data-trailer>/gu),
+    1,
+  )
+  assert.ok(html.indexOf('data-trailer') < html.indexOf('id="zones"'))
+  assert.ok(
+    html.indexOf('<dialog class="trailer"') > html.indexOf('id="zones"'),
+  )
   assert.match(html, /src="\/media\/trailer\/x\/t\.mp4"/u)
   assert.match(html, /poster="\/media\/trailer\/x\/t\.jpg"/u)
   assert.doesNotMatch(html, /autoplay/u)
-  assert.equal(count(homePage([BUILT, PLACEHOLDER]), /class="reel"/gu), 0)
+  const none = homePage([BUILT, PLACEHOLDER])
+  assert.equal(count(none, /data-trailer|class="trailer"/gu), 0)
 })
 
 test('a built zone page plays full screen, shows its frames and how it was made', (): void => {

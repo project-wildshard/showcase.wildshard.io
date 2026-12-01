@@ -126,9 +126,9 @@ test('the trailer sits under /media/trailer/<id>/ and the home page plays it', a
   const home = await readFile(path.join(out, 'index.html'), 'utf8')
   assert.match(
     home,
-    /<video class="reel-video" controls playsinline preload="metadata" poster="\/media\/trailer\/abc123def456\/t\.jpg" src="\/media\/trailer\/abc123def456\/t\.mp4"><\/video>/u,
+    /<video controls muted playsinline preload="none" poster="\/media\/trailer\/abc123def456\/t\.jpg" src="\/media\/trailer\/abc123def456\/t\.mp4"><\/video>/u,
   )
-  assert.ok(home.indexOf('class="reel"') < home.indexOf('id="zones"'))
+  assert.ok(home.indexOf('data-trailer') < home.indexOf('id="zones"'))
 })
 
 test("/version.json names each playable zone's pin", async (): Promise<void> => {

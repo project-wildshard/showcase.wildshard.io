@@ -10,3 +10,5 @@ Built (ST1 to ST4): release `trailer-1` holds the 19.9 MB site encode and its po
 checks them and the build copies them to `/media/trailer/f07b284b6223/`. The section moved to its own `reel.ts`, since
 `pages.ts` sits at its 300-line cap. Chromium and phone-sized WebKit both see the player and a 206 for a range.
 Ticked ST1 to ST4 in the plan and trimmed their specs to the row lines; ST5, the live check, stays open until the deploy.
+
+ST6 (13:11): Jake: the full-width player pushed the nine zone cards below the fold. The trailer moves behind a "Watch the trailer" button in the intro that opens the dialog a zone page already uses, so the page script needed no change.

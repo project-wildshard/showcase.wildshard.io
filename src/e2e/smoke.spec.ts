@@ -46,23 +46,28 @@ test('the home page shows nine cards and never scrolls sideways', async ({
   })
 })
 
-test('the home page has the trailer above the cards, and nothing autoplays it', async ({
+test('the trailer button sits above the cards and opens the trailer, muted, in a dialog', async ({
   page,
 }): Promise<void> => {
   await page.goto('/')
-  const video = page.locator('section.reel video.reel-video')
-  await expect(video).toHaveCount(1)
-  expect(await video.getAttribute('src')).toMatch(
+  const button = page.locator('.intro [data-trailer]')
+  await expect(button).toBeVisible()
+  const top = await page.locator('article.card').first().boundingBox()
+  expect(top?.y ?? Infinity).toBeLessThan(page.viewportSize()?.height ?? 0)
+  await button.click()
+  const video = page.locator('dialog.trailer[open] video')
+  await expect(video).toHaveAttribute(
+    'src',
     /^\/media\/trailer\/[0-9a-f]{12}\/[^/]+\.mp4$/u,
   )
-  expect(await video.getAttribute('autoplay')).toBeNull()
+  await expect(video).toHaveJSProperty('muted', true)
 })
 
 test("the trailer's poster answers and its video answers a range with a 206", async ({
   page,
 }): Promise<void> => {
   await page.goto('/')
-  const video = page.locator('section.reel video.reel-video')
+  const video = page.locator('dialog.trailer video')
   const poster = await page.request.fetch(
     (await video.getAttribute('poster')) ?? '',
     { method: 'HEAD' },

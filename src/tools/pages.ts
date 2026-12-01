@@ -2,7 +2,7 @@
 // zone at /zone/<slug>/. The games themselves live at /<slug>/, so a page never collides with a game's own files.
 import { cardFrame, cardMedia } from './card-media.ts'
 import { esc, renderMarkdown } from './html.ts'
-import { trailerSection } from './reel.ts'
+import { reelDialog, trailerButton } from './reel.ts'
 import {
   heroMedia,
   leadImage,
@@ -173,12 +173,14 @@ function homePage(views: readonly ZoneView[], trailer?: TrailerLinks): string {
   return `${head({ title: 'Wildshard Showcase: play every zone', description, canonical: '/', image })}<main>
 <section class="intro">
 <h1>Play every zone</h1>
-<p>Each Wildshard zone, rebuilt as a game you can play right here in your browser.</p>
+<div class="intro-side">
+<p>Each Wildshard zone, rebuilt as a game you can play right here in your browser.</p>${trailerButton(trailer)}
+</div>
 </section>
-${trailerSection(trailer)}<section class="grid" id="zones" aria-label="Zones">
+<section class="grid" id="zones" aria-label="Zones">
 ${views.map((view): string => card(view)).join('\n')}
 </section>
-</main>
+${reelDialog(trailer)}</main>
 ${FOOT}`
 }
 
