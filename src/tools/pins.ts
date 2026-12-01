@@ -278,5 +278,14 @@ async function headOf(url: string, branch = 'main'): Promise<string> {
   return sha
 }
 
-export { buildAt, buildPin, DEFAULT_CACHE, headOf, repoUrl, run }
+export {
+  buildAt,
+  buildPin,
+  DEFAULT_CACHE,
+  ensureCommit,
+  git,
+  headOf,
+  repoUrl,
+  run,
+}
 export type { PinFacts, PinnedBuild, PinTarget }
