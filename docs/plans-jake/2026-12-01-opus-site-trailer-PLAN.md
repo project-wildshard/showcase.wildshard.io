@@ -2,9 +2,10 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01: ST6 moves the trailer behind a button so the zone cards stay above the fold.
+> **State:** done, 2026-12-01: the trailer opens from a button on https://showcase.wildshard.io/ and the zone cards
+> sit under the intro (deploy run 46713983955).
 >
-> **Progress:** 5 of 7
+> **Progress:** 7 of 7
 
 ## Why
 
@@ -35,20 +36,5 @@ website"*. The trailer is the 45 s cut of all nine clean rooms that shard-showca
 | ST3 | Build and page | done 4821afa |
 | ST4 | Tests | done 4821afa |
 | ST5 | Ship and verify end to end | done eea2407, deploy run 46710224372 |
-| ST6 | The nine zones above the fold: the trailer behind a button | open |
-| ST7 | Ship and verify ST6 end to end | open |
-
-### ST6 The nine zones above the fold
-
-Jake, 2026-12-01 13:11 Cancún (meta QA 12-01 row 1): *"wait lol you cant do that, the way you did the railer is
-dumb"*, then *"we must have the 9 zones above the fold"*. The full-width player goes; a "Watch the trailer" button
-(the zone pages' `.watch` look) sits under the intro's line and opens the cut in a `dialog.trailer` after the cards,
-which the page script already opens and closes.
-
-Done when: e2e in Chromium and phone-sized WebKit sees the button, the first card's top inside the first screen, and
-the click opening the dialog with the video muted; `pnpm check` passes.
-
-### ST7 Ship and verify ST6 end to end
-
-Done when: on the live home page the first card starts inside the first screen at 1280x800 and at 402x874, the button
-opens the dialog, and the video plays past 1 s in headless WebKit; then QA 12-01 row 1 closes.
+| ST6 | The nine zones above the fold: the trailer behind a button | done 1c9e02c |
+| ST7 | Ship and verify ST6 end to end | done, deploy run 46713983955 |
