@@ -1,11 +1,18 @@
 // The site's HTML (meta showcase plan SC5, SC6), in look A "Marquee": the home page of zone cards and one page per
 // zone at /zone/<slug>/. The games themselves live at /<slug>/, so a page never collides with a game's own files.
-import { Marked } from 'marked'
+import { esc, renderMarkdown } from './html.ts'
+import {
+  heroMedia,
+  leadImage,
+  libraryLink,
+  mediaBody,
+  trailerDialog,
+  watchButton,
+} from './zone-media.ts'
 
 import type { Library } from './media.ts'
 import type { PinFacts } from './pins.ts'
 import type { Zone } from './zones.ts'
-import type { Tokens } from 'marked'
 
 const ORIGIN = 'https://showcase.wildshard.io'
 const START = 0
@@ -49,18 +56,6 @@ const PALETTES: Readonly<
 }
 const DEFAULT_PALETTE = ['#9aa6b8', '#c9d1dc', '#55606f', '#2a3039'] as const
 
-const ESCAPES: Readonly<Record<string, string>> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-}
-
-function esc(text: string): string {
-  return text.replaceAll(/[&<>"']/gu, (char): string => ESCAPES[char] ?? char)
-}
-
 function badgeClass(zone: Zone): string {
   return zone.badge.replaceAll(' ', '-')
 }
@@ -81,25 +76,11 @@ function zonePath(zone: Zone): string {
 function frameStyle(view: ZoneView): string {
   const [sky1, sky2, gr1, gr2] = PALETTES[view.zone.slug] ?? DEFAULT_PALETTE
   const [lead] = view.frames
-  const frame = lead === undefined ? '' : `--frame:url('/frames/${lead}');`
+  const frame =
+    lead === undefined || view.media !== undefined
+      ? ''
+      : `--frame:url('/frames/${lead}');`
   return `${frame}--sky1:${sky1};--sky2:${sky2};--gr1:${gr1};--gr2:${gr2}`
-}
-
-/** Markdown to HTML with raw HTML shown as text, the description's own title line dropped (the page already shows
- * the zone's name) and every other heading one level down (the page owns the h1 and h2). */
-function renderMarkdown(markdown: string): string {
-  const marked = new Marked({
-    gfm: true,
-    renderer: {
-      html({ text }: Readonly<Tokens.HTML | Tokens.Tag>): string {
-        return esc(text)
-      },
-    },
-  })
-  const body = markdown
-    .replace(/^\s*# [^\n]*\n/u, '')
-    .replaceAll(/^(?<hashes>#{1,5}) /gmu, '#$<hashes> ')
-  return marked.parse(body, { async: false })
 }
 
 interface Head {
@@ -110,10 +91,10 @@ interface Head {
 }
 
 function head({ title, description, canonical, image }: Head): string {
-  const ogImage =
+  const ogMeta =
     image === undefined
       ? ''
-      : `<meta property="og:image" content="${ORIGIN}/frames/${esc(image)}">\n`
+      : `<meta property="og:image" content="${ORIGIN}${esc(image)}">\n`
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -129,7 +110,7 @@ function head({ title, description, canonical, image }: Head): string {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${ORIGIN}${canonical}">
-${ogImage}<link rel="preload" href="/fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
+${ogMeta}<link rel="preload" href="/fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -140,10 +121,21 @@ ${ogImage}<link rel="preload" href="/fonts/big-shoulders-display-800.woff2" as="
 `
 }
 
+/** The picture that stands for a zone: its library's lead still, else its first frame. */
+function ogImage(view: ZoneView): string | undefined {
+  const lead = view.media === undefined ? undefined : leadImage(view.media)
+  const [frame] = view.frames
+  if (lead !== undefined) {
+    return lead
+  }
+  return frame === undefined ? undefined : `/frames/${frame}`
+}
+
 const FOOT = `<footer class="foot">
 <p>Every game here was built by one AI session from a plain text zone description, as a clean room: it never saw the
 Wildshard engine. Each one is a zone of <a href="${WWW}/">Wildshard</a>, a browser MMO.</p>
 </footer>
+<script type="module" src="/client/site.js"></script>
 </body>
 </html>
 `
@@ -170,8 +162,9 @@ function card(view: ZoneView): string {
 /** The home page: one card per zone, in manifest order. */
 function homePage(views: readonly ZoneView[]): string {
   const playable = views.filter((view): boolean => isBuilt(view)).length
-  const image = views.find((view): boolean => view.frames.length > EMPTY)
-    ?.frames[START]
+  const image = views
+    .map((view): string | undefined => ogImage(view))
+    .find((each): boolean => each !== undefined)
   const description = `Every Wildshard zone, rebuilt as a game you can play in your browser. ${String(playable)} of ${String(views.length)} are playable now.`
   return `${head({ title: 'Wildshard Showcase: play every zone', description, canonical: '/', image })}<main>
 <section class="intro">
@@ -188,6 +181,11 @@ ${FOOT}`
 function dateOf(iso: string): string {
   const [date = iso] = iso.split('T')
   return date
+}
+
+function media(view: ZoneView): readonly (readonly [string, string])[] {
+  const line = libraryLink(view)
+  return line === undefined ? [] : [['Media', line]]
 }
 
 function madeFacts(view: ZoneView): string {
@@ -213,6 +211,7 @@ word, beside the same short brief every zone gets.</p>`
       `${String(facts.commits)} commits, ${dateOf(facts.started)} to ${dateOf(facts.pinnedAt)}, pinned at <a href="${repo}/tree/${facts.pin}">${facts.pin.slice(START, SHORT_SHA)}</a>`,
     ],
     ['Source', `<a href="${repo}">${esc(zone.repo)}</a>`],
+    ...media(view),
   ]
   return `<dl class="made">
 ${rows.map(([key, value]): string => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('\n')}
@@ -238,7 +237,29 @@ ${images}
 `
 }
 
-/** One zone's page: full-screen Play over its frame, the frames, the description Fable got, How it was made. */
+/** The description the session was given: open on a page without media, folded under the media on one with it. */
+function descriptionSection(view: ZoneView): string {
+  const body = `<div class="description">
+${renderMarkdown(view.description)}
+</div>`
+  if (view.media === undefined) {
+    return `<section class="section" aria-labelledby="zone-h">
+<h2 id="zone-h">The zone</h2>
+${body}
+</section>
+`
+  }
+  return `<section class="section" aria-labelledby="zone-h">
+<h2 id="zone-h">The zone</h2>
+<details class="brief"><summary>The zone description the session was given</summary>
+${body}
+</details>
+</section>
+`
+}
+
+/** One zone's page: its trailer (or frame) behind full-screen Play, its media library (or frames), the description
+ * the session got, How it was made. */
 function zonePage(view: ZoneView): string {
   const { zone } = view
   const built = isBuilt(view)
@@ -248,25 +269,20 @@ function zonePage(view: ZoneView): string {
   const summary = built
     ? `Play ${zone.game}, the ${zone.zone} zone of Wildshard, in your browser.`
     : `${zone.zone}, a Wildshard zone in development.`
-  return `${head({ title: `${zone.game}: Wildshard Showcase`, description: summary, canonical: zonePath(zone), image: view.frames[START] })}<main data-slug="${zone.slug}" data-badge="${zone.badge}">
-<section class="hero" style="${frameStyle(view)}">
-<span class="zone-name">${esc(zone.zone)}</span>
+  const body = view.media === undefined ? framesSection(view) : mediaBody(view)
+  return `${head({ title: `${zone.game}: Wildshard Showcase`, description: summary, canonical: zonePath(zone), image: ogImage(view) })}<main data-slug="${zone.slug}" data-badge="${zone.badge}">
+<section class="hero${view.media === undefined ? '' : ' has-media'}" style="${frameStyle(view)}">
+${heroMedia(view)}<span class="zone-name">${esc(zone.zone)}</span>
 <h1>${esc(zone.game)}</h1>
-<div class="row"><span class="badge ${badgeClass(zone)}">${zone.badge}</span>${action}</div>
+<div class="row"><span class="badge ${badgeClass(zone)}">${zone.badge}</span>${action}${watchButton(view)}</div>
 </section>
-${framesSection(view)}<section class="section" aria-labelledby="zone-h">
-<h2 id="zone-h">The zone</h2>
-<div class="description">
-${renderMarkdown(view.description)}
-</div>
-</section>
-<section class="section" aria-labelledby="made-h">
+${body}${descriptionSection(view)}<section class="section" aria-labelledby="made-h">
 <h2 id="made-h">How it was made</h2>
 ${madeFacts(view)}
 </section>
-</main>
+${trailerDialog(view)}</main>
 ${FOOT}`
 }
 
-export { esc, homePage, renderMarkdown, zonePage }
+export { homePage, zonePage }
 export type { ZoneMedia, ZoneView }

@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01: approved by Jake's ask (his words are the go). SM1 is done; one Opus lane,
-> SHOWCASE-MEDIA, builds SM2 to SM11 in order.
+> **State:** in progress, 2026-12-01: approved by Jake by name at 11:24 Cancún. SM1 to SM4 are done; one Opus lane,
+> SHOWCASE-MEDIA, builds SM5 to SM11 in order.
 >
-> **Progress:** 2 of 11
+> **Progress:** 4 of 11
 
 ## Why
 
@@ -15,6 +15,10 @@ Jake, 2026-12-01, 11:06 Cancún (meta `docs/plans-jake/asks/2026-12-01-opus-asks
 - *"Also each showcase has a whole new media directory"* (SM2 to SM8).
 - *"Can you have a subagent rewrite and replan the whole showcase website to use all those media assets in there."*
   (this plan, SM2 to SM11).
+
+Jake, 2026-12-01, 11:24 Cancún (meta asks row 5): *"oh that opus showcase media plan whatever it is, yeah approved if
+you have artifact or something else to show cool open them in chrome"*. So the board (SM9) is published as soon as a
+zone page shows its media, opened in Chrome, and republished as rows land.
 
 The look stays "A: Marquee", Jake's pick (meta `project/archive/2026-11-29-opus-showcase-site-PLAN.md`, SC3): dark,
 big wide frames. The media replaces the interim screenshots in `src/site/public/frames/`.
@@ -78,7 +82,7 @@ lands, with no change here.
 |------|----------------------------------------------|------------------|
 | SM1  | Pins at the latest commit of each room       | done `efd35d1`   |
 | SM2  | Read a pinned media library                  | done `ada2f32`   |
-| SM3  | Publish media under the Worker, with guards  | open             |
+| SM3  | Publish media under the Worker, with guards  | done `f834909`   |
 | SM4  | The zone page rebuilt around the library     | open             |
 | SM5  | Lightbox and in-view clip playback           | open             |
 | SM6  | The home page: lead stills, hover trailers   | open             |

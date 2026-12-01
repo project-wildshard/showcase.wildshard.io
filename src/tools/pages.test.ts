@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { homePage, renderMarkdown, zonePage } from './pages.ts'
+import { renderMarkdown } from './html.ts'
+import { homePage, zonePage } from './pages.ts'
 
 import type { ZoneView } from './pages.ts'
 

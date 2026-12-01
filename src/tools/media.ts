@@ -157,12 +157,18 @@ function bulletsOf(lines: readonly string[]): ReadonlyMap<string, string> {
   return found
 }
 
+/** A caption with a leading "Weak:" taken off (the site leaves the library's self-criticism out), capitalised. */
+function unweak(text: string): string {
+  const rest = text.replace(/^Weak:\s*/iu, '')
+  return `${rest.charAt(NONE).toUpperCase()}${rest.slice(ONE)}`
+}
+
 /** The What, Where and Why of a block; Weak stays in the library, off the site. */
 function captionOf(lines: readonly string[]): Caption {
   const caption: Record<string, string> = {}
   for (const [key, value] of bulletsOf(lines)) {
     if (CAPTION_KEYS.has(key) && value.trim() !== '') {
-      caption[key] = value.trim()
+      caption[key] = unweak(value.trim())
     }
   }
   return caption

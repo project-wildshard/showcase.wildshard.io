@@ -71,7 +71,7 @@ const GOLDEN = `# Golden frames
 - **What:** The square at <noon>,
   wrapped onto a second line.
 - **Where:** The middle.
-- **Why:** It is the start.
+- **Why:** Weak: it is the start.
 - **Weak:** A bit dark.
 `
 
