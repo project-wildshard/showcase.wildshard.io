@@ -5,3 +5,7 @@ be committed; it becomes a release asset of this (public) repo, pinned by tag an
 the build fetches and checks it the way it fetches each room's media at its pin. Serving it under
 `/media/trailer/<hash>/` reuses the Worker's range answers (Safari needs a 206) and its immutable caching, so the
 Worker and wrangler config don't change.
+
+Built (ST1 to ST4): release `trailer-1` holds the 19.9 MB site encode and its poster; `src/tools/trailer.ts` fetches and
+checks them and the build copies them to `/media/trailer/f07b284b6223/`. The section moved to its own `reel.ts`, since
+`pages.ts` sits at its 300-line cap. Chromium and phone-sized WebKit both see the player and a 206 for a range.

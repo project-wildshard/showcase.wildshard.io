@@ -15,12 +15,14 @@ import {
   publishMedia,
   writeHeaders,
 } from './publish.ts'
+import { trailerAt, trailerPaths } from './trailer.ts'
 import { isPlayable, loadZones, ROOT } from './zones.ts'
 
 import type { PinnedMedia } from './media-pin.ts'
 import type { ZoneView } from './pages.ts'
 import type { PinnedBuild } from './pins.ts'
 import type { Limits } from './publish.ts'
+import type { Trailer } from './trailer.ts'
 import type { PlayableZone, Zone } from './zones.ts'
 
 const PUBLIC = path.join(ROOT, 'src', 'site', 'public')
@@ -31,6 +33,7 @@ const JSON_INDENT = 2
 
 type BuildGame = (zone: PlayableZone) => Promise<PinnedBuild>
 type ReadMedia = (zone: PlayableZone) => Promise<PinnedMedia | undefined>
+type ReadTrailer = () => Promise<Trailer | undefined>
 
 interface BuildOptions {
   readonly out?: string
@@ -41,6 +44,8 @@ interface BuildOptions {
   readonly readMedia?: ReadMedia
   /** The Worker's limits the build is held to; tests pass small ones. */
   readonly limits?: Limits
+  /** The home page's trailer; the default fetches the pinned release (src/trailer.json). Tests pass a fake. */
+  readonly readTrailer?: ReadTrailer
 }
 
 /** What one zone brings to the build: its game and its media library, each when it has one. */
@@ -129,14 +134,32 @@ function versionJson(views: readonly ZoneView[]): string {
   return `${JSON.stringify({ pins }, undefined, JSON_INDENT)}\n`
 }
 
-/** A fresh `out` holding the public files, the home page and /version.json. */
+/** The trailer's two files at their site paths under `out`; undefined when there is no trailer. */
+async function writeTrailer(
+  out: string,
+  trailer: Trailer | undefined,
+): Promise<ReturnType<typeof trailerPaths> | undefined> {
+  if (trailer === undefined) {
+    return undefined
+  }
+  const links = trailerPaths(trailer)
+  const dir = path.join(out, path.dirname(links.video))
+  await mkdir(dir, { recursive: true })
+  await cp(trailer.video, path.join(out, links.video))
+  await cp(trailer.poster, path.join(out, links.poster))
+  return links
+}
+
+/** A fresh `out` holding the public files, the trailer, the home page and /version.json. */
 async function writeTop(
   out: string,
   views: readonly ZoneView[],
+  trailer: Trailer | undefined,
 ): Promise<void> {
   await rm(out, { recursive: true, force: true })
   await cp(PUBLIC, out, { recursive: true })
-  await writePage(path.join(out, 'index.html'), homePage(views))
+  const links = await writeTrailer(out, trailer)
+  await writePage(path.join(out, 'index.html'), homePage(views, links))
   await writePage(path.join(out, 'version.json'), versionJson(views))
   await writeHeaders(out)
   await writeClient(out)
@@ -176,7 +199,8 @@ async function build(options: BuildOptions = {}): Promise<readonly ZoneView[]> {
         await viewOf(zone, built[index] ?? {}),
     ),
   )
-  await writeTop(out, views)
+  const trailer = await (options.readTrailer ?? trailerAt)()
+  await writeTop(out, views, trailer)
   await Promise.all(
     views.map(async (view, index): Promise<void> => {
       await writeZone(out, view, built[index] ?? {})

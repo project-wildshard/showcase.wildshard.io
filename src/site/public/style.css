@@ -732,3 +732,25 @@ dialog.trailer p {
   color: rgba(244, 239, 228, 0.78);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
+
+/* SITE-TRAILER ST3: the nine-room trailer under the intro, as wide as the card wall. */
+.reel {
+  padding: 0 14px 24px;
+}
+.reel-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+}
+.reel-cap {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (min-width: 900px) {
+  .reel {
+    padding: 0 var(--gutter) 40px;
+  }
+}

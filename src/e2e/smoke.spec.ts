@@ -46,6 +46,36 @@ test('the home page shows nine cards and never scrolls sideways', async ({
   })
 })
 
+test('the home page has the trailer above the cards, and nothing autoplays it', async ({
+  page,
+}): Promise<void> => {
+  await page.goto('/')
+  const video = page.locator('section.reel video.reel-video')
+  await expect(video).toHaveCount(1)
+  expect(await video.getAttribute('src')).toMatch(
+    /^\/media\/trailer\/[0-9a-f]{12}\/[^/]+\.mp4$/u,
+  )
+  expect(await video.getAttribute('autoplay')).toBeNull()
+})
+
+test("the trailer's poster answers and its video answers a range with a 206", async ({
+  page,
+}): Promise<void> => {
+  await page.goto('/')
+  const video = page.locator('section.reel video.reel-video')
+  const poster = await page.request.fetch(
+    (await video.getAttribute('poster')) ?? '',
+    { method: 'HEAD' },
+  )
+  expect(poster.status()).toBe(200)
+  const part = await page.request.fetch(
+    (await video.getAttribute('src')) ?? '',
+    { headers: { range: 'bytes=0-1' } },
+  )
+  expect(part.status()).toBe(206)
+  expect(part.headers()['content-range']).toMatch(/^bytes 0-1\/\d+$/u)
+})
+
 test('a playable card opens its game', async ({ page }): Promise<void> => {
   await page.goto('/')
   await page.locator('article.card[data-slug="showcase"] a.play').click()

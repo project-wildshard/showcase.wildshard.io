@@ -74,10 +74,32 @@ async function fakeMedia(zone: PlayableZone): Promise<PinnedMedia | undefined> {
   }
 }
 
+/** A fake trailer: two one-byte files, so it stays under the small limits the cap test sets. */
+async function fakeTrailer(): Promise<{
+  readonly id: string
+  readonly video: string
+  readonly poster: string
+}> {
+  const dir = path.join(work, 'trailer')
+  await mkdir(dir, { recursive: true })
+  await writeFile(path.join(dir, 't.mp4'), 'v')
+  await writeFile(path.join(dir, 't.jpg'), 'p')
+  return {
+    id: 'abc123def456',
+    video: path.join(dir, 't.mp4'),
+    poster: path.join(dir, 't.jpg'),
+  }
+}
+
 before(async (): Promise<void> => {
   work = await mkdtemp(path.join(tmpdir(), 'showcase-site-'))
   out = path.join(work, 'site')
-  views = await build({ out, buildGame: fakeGame, readMedia: fakeMedia })
+  views = await build({
+    out,
+    buildGame: fakeGame,
+    readMedia: fakeMedia,
+    readTrailer: fakeTrailer,
+  })
 })
 
 after(async (): Promise<void> => {
@@ -95,6 +117,18 @@ test('the home page has nine cards and each game sits at /<slug>/', async (): Pr
   await access(path.join(out, 'sky-reach', 'index.html'))
   await access(path.join(out, 'style.css'))
   await access(path.join(out, '404.html'))
+})
+
+test('the trailer sits under /media/trailer/<id>/ and the home page plays it', async (): Promise<void> => {
+  const dir = path.join(out, 'media', 'trailer', 'abc123def456')
+  assert.equal(await readFile(path.join(dir, 't.mp4'), 'utf8'), 'v')
+  assert.equal(await readFile(path.join(dir, 't.jpg'), 'utf8'), 'p')
+  const home = await readFile(path.join(out, 'index.html'), 'utf8')
+  assert.match(
+    home,
+    /<video class="reel-video" controls playsinline preload="metadata" poster="\/media\/trailer\/abc123def456\/t\.jpg" src="\/media\/trailer\/abc123def456\/t\.mp4"><\/video>/u,
+  )
+  assert.ok(home.indexOf('class="reel"') < home.indexOf('id="zones"'))
 })
 
 test("/version.json names each playable zone's pin", async (): Promise<void> => {
@@ -142,6 +176,7 @@ test("the build fails on a file over the Worker's cap or too many files, naming 
       out: small,
       buildGame: fakeGame,
       readMedia: fakeMedia,
+      readTrailer: fakeTrailer,
       limits: { fileBytes: 4, files: 20_000 },
     }),
     /over the Worker's .* a file: .*golden\/b\.mp4/u,
@@ -151,6 +186,7 @@ test("the build fails on a file over the Worker's cap or too many files, naming 
       out: small,
       buildGame: fakeGame,
       readMedia: fakeMedia,
+      readTrailer: fakeTrailer,
       limits: { fileBytes: 1_000_000, files: 3 },
     }),
     /files, over the Worker's 3 a version/u,

@@ -2,6 +2,7 @@
 // zone at /zone/<slug>/. The games themselves live at /<slug>/, so a page never collides with a game's own files.
 import { cardFrame, cardMedia } from './card-media.ts'
 import { esc, renderMarkdown } from './html.ts'
+import { trailerSection } from './reel.ts'
 import {
   heroMedia,
   leadImage,
@@ -13,6 +14,7 @@ import {
 
 import type { Library } from './media.ts'
 import type { PinFacts } from './pins.ts'
+import type { TrailerLinks } from './reel.ts'
 import type { Zone } from './zones.ts'
 
 const ORIGIN = 'https://showcase.wildshard.io'
@@ -161,8 +163,8 @@ ${video}<a class="cover" href="${zonePath(zone)}" tabindex="-1" aria-hidden="tru
 </article>`
 }
 
-/** The home page: one card per zone, in manifest order. */
-function homePage(views: readonly ZoneView[]): string {
+/** The home page: the trailer when there is one, then one card per zone, in manifest order. */
+function homePage(views: readonly ZoneView[], trailer?: TrailerLinks): string {
   const playable = views.filter((view): boolean => isBuilt(view)).length
   const image = views
     .map((view): string | undefined => ogImage(view))
@@ -173,7 +175,7 @@ function homePage(views: readonly ZoneView[]): string {
 <h1>Play every zone</h1>
 <p>Each Wildshard zone, rebuilt as a game you can play right here in your browser.</p>
 </section>
-<section class="grid" id="zones" aria-label="Zones">
+${trailerSection(trailer)}<section class="grid" id="zones" aria-label="Zones">
 ${views.map((view): string => card(view)).join('\n')}
 </section>
 </main>
