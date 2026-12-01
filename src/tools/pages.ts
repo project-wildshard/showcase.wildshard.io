@@ -144,7 +144,7 @@ Wildshard engine. Each one is a zone of <a href="${WWW}/">Wildshard</a>, a brows
 function card(view: ZoneView): string {
   const { zone } = view
   const label =
-    view.frames.length > EMPTY
+    view.frames.length > EMPTY || view.media !== undefined
       ? ''
       : `<span class="ph-label">${isBuilt(view) ? 'Frame coming' : 'In development'}</span>`
   const play = isBuilt(view)
