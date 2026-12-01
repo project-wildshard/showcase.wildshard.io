@@ -47,7 +47,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   moved pins to main and calls the deploy. It also names each placeholder whose `Raynos/<slug>-clean-room` exists;
   pinning a new game stays a hand step, once Jake says it is ready. Badges and frames stay hand-set (the cleanroom
   saga owns them).
-- Media (SHOWCASE-MEDIA, `docs/plans-jake/2026-12-01-opus-showcase-media-PLAN.md`): each clean room keeps a library
+- Media (SHOWCASE-MEDIA, `project/archive/2026-12-01-opus-showcase-media-PLAN.md`): each clean room keeps a library
   in `docs/media/` (a README per section, the stills and clips, `trailer/` with 15 s and 30 s cuts).
   `src/tools/media-pin.ts` exports that folder from the pin with `git archive` into the pin cache;
   `src/tools/library.ts` and `media.ts` read its READMEs into sections, items, captions and trailers. The build copies

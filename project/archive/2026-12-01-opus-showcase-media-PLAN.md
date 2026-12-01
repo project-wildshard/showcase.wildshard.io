@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01: approved by Jake by name at 11:24 Cancún. SM1 to SM10 are done; one Opus lane,
-> SHOWCASE-MEDIA, ships SM11.
+> **State:** complete, 2026-12-01: approved by Jake by name at 11:24 Cancún; live on showcase.wildshard.io since
+> deploy run 46696131673 (11:52 Cancún). Brasscap shows its library on its own once one is pinned.
 >
-> **Progress:** 10 of 11
+> **Progress:** 11 of 11
 
 ## Why
 
@@ -90,7 +90,7 @@ lands, with no change here.
 | SM8  | The e2e: desktop and phone, every media URL  | done `7ef429f`   |
 | SM9  | A board of the new site for Jake             | done, the board  |
 | SM10 | `docs/dev.md` says how media works           | done `352657e`   |
-| SM11 | **Ship and verify end to end**               | open             |
+| SM11 | **Ship and verify end to end**               | done `bb949c8`   |
 
 ### SM1 Pins at the latest commit of each room
 
@@ -192,6 +192,14 @@ Push to main; the deploy workflow builds, deploys and checks `/version.json`.
 Done when the deploy run is green and live `showcase.wildshard.io` shows: the new home page with nine cards; a zone
 page whose hero trailer, a still and a clip each answer 200 with `immutable` caching; the phone view (headless WebKit
 402x874, agent marker on) with the portrait trailer and no sideways scroll.
+
+Done 2026-12-01. Shipping found that Workers static assets answer a video `Range` with the whole file and a 200, which
+iPhone Safari won't play: `5d0e9dd` adds a Worker run first for `/media/` videos that answers a 206, and the deploy
+workflow now fails when a live video doesn't (`bb949c8` retries it while the Worker reaches every edge). Deploy run
+46696131673 green: live pins match, ranges answered 206. Live check (agent marker on): nine cards, eight with a hover
+trailer; Nine Dragon's 178 media URLs all 200 with `public, max-age=31536000, immutable`; desktop Chromium plays
+`nine-dragon-stack-15s.mp4` muted, WebKit 402x874 plays `nine-dragon-stack-15s-portrait.mp4` muted, scroll width 402;
+seven other library zones render their galleries, Brasscap keeps its frames. Board republished from the live site.
 
 ## Seams
 
