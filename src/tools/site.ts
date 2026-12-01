@@ -4,12 +4,22 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { mediaAt } from './media-pin.ts'
 import { homePage, zonePage } from './pages.ts'
 import { buildPin } from './pins.ts'
+import {
+  checkLimits,
+  mediaBase,
+  MIB,
+  publishMedia,
+  writeHeaders,
+} from './publish.ts'
 import { isPlayable, loadZones, ROOT } from './zones.ts'
 
+import type { PinnedMedia } from './media-pin.ts'
 import type { ZoneView } from './pages.ts'
 import type { PinnedBuild } from './pins.ts'
+import type { Limits } from './publish.ts'
 import type { PlayableZone, Zone } from './zones.ts'
 
 const PUBLIC = path.join(ROOT, 'src', 'site', 'public')
@@ -19,12 +29,23 @@ const ARGV_SCRIPT = 1
 const JSON_INDENT = 2
 
 type BuildGame = (zone: PlayableZone) => Promise<PinnedBuild>
+type ReadMedia = (zone: PlayableZone) => Promise<PinnedMedia | undefined>
 
 interface BuildOptions {
   readonly out?: string
   readonly zones?: readonly Zone[]
   /** Builds one zone's game; the default builds it at its pin. Tests pass a fake. */
   readonly buildGame?: BuildGame
+  /** Reads one zone's media library; the default reads it at its pin. Tests pass a fake. */
+  readonly readMedia?: ReadMedia
+  /** The Worker's limits the build is held to; tests pass small ones. */
+  readonly limits?: Limits
+}
+
+/** What one zone brings to the build: its game and its media library, each when it has one. */
+interface Built {
+  readonly game?: PinnedBuild
+  readonly media?: PinnedMedia
 }
 
 async function listFrames(): Promise<readonly string[]> {
@@ -47,13 +68,20 @@ async function framesOf(slug: string): Promise<readonly string[]> {
   return names.includes(lead) ? [lead, ...rest] : rest
 }
 
-async function viewOf(
-  zone: Zone,
-  game: PinnedBuild | undefined,
-): Promise<ZoneView> {
+async function viewOf(zone: Zone, built: Readonly<Built>): Promise<ZoneView> {
   const frames = await framesOf(zone.slug)
+  const { game, media } = built
   if (game !== undefined) {
-    return { zone, frames, facts: game, description: game.description }
+    const view = { zone, frames, facts: game, description: game.description }
+    return media === undefined
+      ? view
+      : {
+          ...view,
+          media: {
+            library: media.library,
+            base: mediaBase(zone.slug, game.pin),
+          },
+        }
   }
   if (zone.description === undefined) {
     throw new Error(`${zone.slug}: no build and no description file`)
@@ -70,18 +98,23 @@ async function writePage(file: string, html: string): Promise<void> {
   await writeFile(file, html)
 }
 
-/** Writes one zone's page and copies its game, when it has one, to /<slug>/. */
+/** Writes one zone's page, and copies its game to /<slug>/ and its media under /media/, when it has them. */
 async function writeZone(
   out: string,
   view: ZoneView,
-  game: PinnedBuild | undefined,
+  built: Readonly<Built>,
 ): Promise<void> {
   await writePage(
     path.join(out, 'zone', view.zone.slug, 'index.html'),
     zonePage(view),
   )
-  if (game !== undefined) {
-    await cp(game.dir, path.join(out, view.zone.slug), { recursive: true })
+  if (built.game !== undefined) {
+    await cp(built.game.dir, path.join(out, view.zone.slug), {
+      recursive: true,
+    })
+  }
+  if (built.media !== undefined && view.media !== undefined) {
+    await publishMedia(out, view.media.base, built.media)
   }
 }
 
@@ -104,30 +137,50 @@ async function writeTop(
   await cp(PUBLIC, out, { recursive: true })
   await writePage(path.join(out, 'index.html'), homePage(views))
   await writePage(path.join(out, 'version.json'), versionJson(views))
+  await writeHeaders(out)
 }
 
-/** Builds the site into `out` and returns each zone's view. */
+/** One zone's game and media; a placeholder has neither. Games build first, so a fresh cache clones once. */
+async function buildZone(
+  zone: Zone,
+  buildGame: BuildGame,
+  readMedia: ReadMedia,
+): Promise<Built> {
+  if (!isPlayable(zone)) {
+    return {}
+  }
+  const game = await buildGame(zone)
+  const media = await readMedia(zone)
+  return media === undefined ? { game } : { game, media }
+}
+
+/** Builds the site into `out` and returns each zone's view; fails when the site passes the Worker's limits. */
 async function build(options: BuildOptions = {}): Promise<readonly ZoneView[]> {
   const out = options.out ?? OUT
   const zones = options.zones ?? (await loadZones())
-  const buildGame = options.buildGame ?? buildPin
-  const games = await Promise.all(
-    zones.map(async (zone): Promise<PinnedBuild | undefined> =>
-      isPlayable(zone) ? await buildGame(zone) : undefined,
+  const built = await Promise.all(
+    zones.map(
+      async (zone): Promise<Built> =>
+        await buildZone(
+          zone,
+          options.buildGame ?? buildPin,
+          options.readMedia ?? mediaAt,
+        ),
     ),
   )
   const views = await Promise.all(
     zones.map(
       async (zone, index): Promise<ZoneView> =>
-        await viewOf(zone, games[index]),
+        await viewOf(zone, built[index] ?? {}),
     ),
   )
   await writeTop(out, views)
   await Promise.all(
     views.map(async (view, index): Promise<void> => {
-      await writeZone(out, view, games[index])
+      await writeZone(out, view, built[index] ?? {})
     }),
   )
+  await checkLimits(out, options.limits)
   return views
 }
 
@@ -136,10 +189,14 @@ if (process.argv[ARGV_SCRIPT] === import.meta.filename) {
   const playable = views.filter(
     (view): boolean => view.facts !== undefined,
   ).length
+  const libraries = views.filter(
+    (view): boolean => view.media !== undefined,
+  ).length
+  const totals = await checkLimits(OUT)
   process.stdout.write(
-    `site: ${String(views.length)} zones, ${String(playable)} games, into ${OUT}\n`,
+    `site: ${String(views.length)} zones, ${String(playable)} games, ${String(libraries)} media libraries, ${String(totals.files)} files, ${String(Math.round(totals.bytes / MIB))} MiB, into ${OUT}\n`,
   )
 }
 
 export { build, framesOf, OUT, PUBLIC }
-export type { BuildGame, BuildOptions }
+export type { BuildGame, BuildOptions, ReadMedia }

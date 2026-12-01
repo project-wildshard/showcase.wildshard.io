@@ -11,9 +11,13 @@ import { parseArgs } from 'node:util'
 const DEFAULT_PORT = 4604
 const ANY_PORT = 0
 const HTTP_OK = 200
+const HTTP_PARTIAL = 206
+const HTTP_RANGE_NOT_SATISFIABLE = 416
 const HTTP_MOVED = 308
 const HTTP_NOT_FOUND = 404
 const ARGV_SCRIPT = 1
+const START = 0
+const ONE = 1
 
 const TYPES: Readonly<Record<string, string>> = {
   '.html': 'text/html; charset=utf-8',
@@ -34,6 +38,7 @@ const TYPES: Readonly<Record<string, string>> = {
   '.gltf': 'model/gltf+json',
   '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
   '.ogg': 'audio/ogg',
   '.txt': 'text/plain; charset=utf-8',
 }
@@ -49,12 +54,77 @@ async function kindOf(file: string): Promise<Kind> {
   }
 }
 
+function typeOf(file: string): string {
+  return TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream'
+}
+
 function send(res: ServerResponse, status: number, file: string): void {
-  res.writeHead(status, {
-    'content-type':
-      TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream',
-  })
+  res.writeHead(status, { 'content-type': typeOf(file) })
   createReadStream(file).pipe(res)
+}
+
+/** The first and last byte a `Range: bytes=a-b` header asks of a file of `size` bytes, or undefined. */
+function rangeOf(
+  header: string,
+  size: number,
+): readonly [number, number] | undefined {
+  const match = /^bytes=(?<first>\d*)-(?<last>\d*)$/u.exec(header)?.groups
+  const first = match?.['first'] ?? ''
+  const last = match?.['last'] ?? ''
+  if (match === undefined || (first === '' && last === '')) {
+    return undefined
+  }
+  const from =
+    first === '' ? Math.max(size - Number(last), START) : Number(first)
+  const to =
+    first === '' || last === ''
+      ? size - ONE
+      : Math.min(Number(last), size - ONE)
+  return from <= to ? [from, to] : undefined
+}
+
+interface Part {
+  readonly size: number
+  readonly range: readonly [number, number]
+}
+
+function sendRange(
+  res: ServerResponse,
+  file: string,
+  { size, range }: Part,
+): void {
+  const [from, to] = range
+  res.writeHead(HTTP_PARTIAL, {
+    'content-type': typeOf(file),
+    'content-range': `bytes ${String(from)}-${String(to)}/${String(size)}`,
+    'content-length': String(to - from + ONE),
+    'accept-ranges': 'bytes',
+  })
+  createReadStream(file, { start: from, end: to }).pipe(res)
+}
+
+/** A file, or the byte range of it the request asks for (WebKit plays video only from a server that answers one). */
+async function sendFile(
+  req: IncomingMessage,
+  res: ServerResponse,
+  file: string,
+): Promise<void> {
+  const header = req.headers.range
+  if (header === undefined) {
+    send(res, HTTP_OK, file)
+    return
+  }
+  const { size } = await stat(file)
+  const range = rangeOf(header, size)
+  if (range === undefined) {
+    res
+      .writeHead(HTTP_RANGE_NOT_SATISFIABLE, {
+        'content-range': `bytes */${String(size)}`,
+      })
+      .end()
+  } else {
+    sendRange(res, file, { size, range })
+  }
 }
 
 /** A directory's index.html, or a redirect to the slashed path when the request left the slash off. */
@@ -107,7 +177,7 @@ async function respond(
       res.writeHead(HTTP_NOT_FOUND).end()
     }
   } else {
-    send(res, HTTP_OK, found.file)
+    await sendFile(req, res, found.file)
   }
 }
 

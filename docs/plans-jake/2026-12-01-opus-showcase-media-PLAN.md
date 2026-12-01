@@ -5,7 +5,7 @@
 > **State:** in progress, 2026-12-01: approved by Jake's ask (his words are the go). SM1 is done; one Opus lane,
 > SHOWCASE-MEDIA, builds SM2 to SM11 in order.
 >
-> **Progress:** 1 of 11
+> **Progress:** 2 of 11
 
 ## Why
 
@@ -77,7 +77,7 @@ lands, with no change here.
 | Row  | Work                                         | State            |
 |------|----------------------------------------------|------------------|
 | SM1  | Pins at the latest commit of each room       | done `efd35d1`   |
-| SM2  | Read a pinned media library                  | open             |
+| SM2  | Read a pinned media library                  | done `ada2f32`   |
 | SM3  | Publish media under the Worker, with guards  | open             |
 | SM4  | The zone page rebuilt around the library     | open             |
 | SM5  | Lightbox and in-view clip playback           | open             |

@@ -2,6 +2,7 @@
 // zone at /zone/<slug>/. The games themselves live at /<slug>/, so a page never collides with a game's own files.
 import { Marked } from 'marked'
 
+import type { Library } from './media.ts'
 import type { PinFacts } from './pins.ts'
 import type { Zone } from './zones.ts'
 import type { Tokens } from 'marked'
@@ -22,6 +23,14 @@ interface ZoneView {
   readonly facts?: PinFacts
   /** The description markdown: the pinned ZONE-DESCRIPTION.md, or a placeholder's file. */
   readonly description: string
+  /** The zone's media library at its pin, and the URL folder its files are served from; absent without one. */
+  readonly media?: ZoneMedia
+}
+
+interface ZoneMedia {
+  readonly library: Library
+  /** `/media/<slug>/<pin7>/`, with the trailing slash. */
+  readonly base: string
 }
 
 /** Each zone's own colours for its painted placeholder frame: sky top, sky low, ground top, ground low. */
@@ -260,4 +269,4 @@ ${FOOT}`
 }
 
 export { esc, homePage, renderMarkdown, zonePage }
-export type { ZoneView }
+export type { ZoneMedia, ZoneView }

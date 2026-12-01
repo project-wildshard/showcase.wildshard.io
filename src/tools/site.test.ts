@@ -13,6 +13,7 @@ import { after, before, test } from 'node:test'
 
 import { build } from './site.ts'
 
+import type { PinnedMedia } from './media-pin.ts'
 import type { ZoneView } from './pages.ts'
 import type { PinnedBuild } from './pins.ts'
 import type { PlayableZone } from './zones.ts'
@@ -37,10 +38,46 @@ async function fakeGame(zone: PlayableZone): Promise<PinnedBuild> {
   }
 }
 
+/** A fake library for Nine Dragon only: one still and one clip, in a made-up folder. */
+async function fakeMedia(zone: PlayableZone): Promise<PinnedMedia | undefined> {
+  if (zone.slug !== 'nine-dragon') {
+    return undefined
+  }
+  const dir = path.join(work, 'media', zone.slug)
+  await mkdir(path.join(dir, 'golden'), { recursive: true })
+  await writeFile(path.join(dir, 'golden', 'a.jpg'), 'jpeg')
+  await writeFile(path.join(dir, 'golden', 'b.mp4'), 'video')
+  const still = { src: 'golden/a.jpg', width: 874, height: 402, alt: 'A' }
+  return {
+    dir,
+    files: ['golden/a.jpg', 'golden/b.mp4'],
+    library: {
+      intro: 'A game.',
+      sections: [
+        {
+          key: 'golden',
+          title: 'Golden frames',
+          blurb: 'Fixed frames',
+          items: [
+            {
+              id: 'a',
+              title: 'A',
+              stills: [still],
+              clips: [{ video: 'golden/b.mp4', poster: still }],
+            },
+          ],
+        },
+      ],
+      short: {},
+      long: {},
+    },
+  }
+}
+
 before(async (): Promise<void> => {
   work = await mkdtemp(path.join(tmpdir(), 'showcase-site-'))
   out = path.join(work, 'site')
-  views = await build({ out, buildGame: fakeGame })
+  views = await build({ out, buildGame: fakeGame, readMedia: fakeMedia })
 })
 
 after(async (): Promise<void> => {
@@ -75,5 +112,47 @@ test('every zone has a page', async (): Promise<void> => {
     views.map(async (view): Promise<void> => {
       await access(path.join(out, 'zone', view.zone.slug, 'index.html'))
     }),
+  )
+})
+
+test('a library is published under /media/<slug>/<pin7>/ with immutable caching', async (): Promise<void> => {
+  const dragon = views.find((view): boolean => view.zone.slug === 'nine-dragon')
+  const pin = dragon?.zone.pin ?? ''
+  assert.equal(dragon?.media?.base, `/media/nine-dragon/${pin.slice(0, 7)}/`)
+  const base = path.join(out, 'media', 'nine-dragon', pin.slice(0, 7))
+  assert.equal(
+    await readFile(path.join(base, 'golden', 'a.jpg'), 'utf8'),
+    'jpeg',
+  )
+  await access(path.join(base, 'golden', 'b.mp4'))
+  assert.equal(
+    views.filter((view): boolean => view.media !== undefined).length,
+    1,
+  )
+  assert.match(
+    await readFile(path.join(out, '_headers'), 'utf8'),
+    /\/media\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/u,
+  )
+})
+
+test("the build fails on a file over the Worker's cap or too many files, naming what broke", async (): Promise<void> => {
+  const small = path.join(work, 'small')
+  await assert.rejects(
+    build({
+      out: small,
+      buildGame: fakeGame,
+      readMedia: fakeMedia,
+      limits: { fileBytes: 4, files: 20_000 },
+    }),
+    /over the Worker's .* a file: .*golden\/b\.mp4/u,
+  )
+  await assert.rejects(
+    build({
+      out: small,
+      buildGame: fakeGame,
+      readMedia: fakeMedia,
+      limits: { fileBytes: 1_000_000, files: 3 },
+    }),
+    /files, over the Worker's 3 a version/u,
   )
 })
