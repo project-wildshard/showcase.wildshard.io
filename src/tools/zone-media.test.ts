@@ -173,3 +173,19 @@ test('How it was made links the library at the pin; the lead still stands for th
   )
   assert.match(homePage([VIEW]), /og:image" content="[^"]+golden\/gate\.jpg"/u)
 })
+
+test('a card leads with the library still, plays the 15 s cut on hover and says what the library holds', (): void => {
+  const html = homePage([VIEW])
+  assert.match(
+    html,
+    /--frame:url\('\/media\/test-zone\/aaaaaaa\/golden\/gate\.jpg'\)"/u,
+  )
+  assert.match(
+    html,
+    /<video class="card-video" muted loop playsinline preload="none" data-hover aria-hidden="true"><source src="[^"]+g-15s\.mp4"/u,
+  )
+  assert.match(
+    html,
+    /<span class="counts">3 stills, 1 clip, 2 trailers<\/span>/u,
+  )
+})

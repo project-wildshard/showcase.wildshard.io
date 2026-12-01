@@ -1,5 +1,6 @@
 // The site's HTML (meta showcase plan SC5, SC6), in look A "Marquee": the home page of zone cards and one page per
 // zone at /zone/<slug>/. The games themselves live at /<slug>/, so a page never collides with a game's own files.
+import { cardFrame, cardMedia } from './card-media.ts'
 import { esc, renderMarkdown } from './html.ts'
 import {
   heroMedia,
@@ -149,11 +150,12 @@ function card(view: ZoneView): string {
   const play = isBuilt(view)
     ? `<a class="play" href="${gamePath(zone)}">Play</a>`
     : '<span class="play off">In development</span>'
-  return `<article class="card" data-slug="${zone.slug}" data-badge="${zone.badge}" style="${frameStyle(view)}">
-<a class="cover" href="${zonePath(zone)}" tabindex="-1" aria-hidden="true"></a>${label}
+  const { video, counts } = cardMedia(view)
+  return `<article class="card" data-slug="${zone.slug}" data-badge="${zone.badge}" style="${frameStyle(view)}${cardFrame(view)}">
+${video}<a class="cover" href="${zonePath(zone)}" tabindex="-1" aria-hidden="true"></a>${label}
 <div class="txt">
 <span class="zone-name">${esc(zone.zone)}</span>
-<a class="name" href="${zonePath(zone)}">${esc(zone.game)}</a>
+<a class="name" href="${zonePath(zone)}">${esc(zone.game)}</a>${counts}
 <div class="row"><span class="badge ${badgeClass(zone)}">${zone.badge}</span>${play}</div>
 </div>
 </article>`
