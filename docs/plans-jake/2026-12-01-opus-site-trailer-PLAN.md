@@ -2,9 +2,9 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01: Jake's go in ask A1.
+> **State:** done, 2026-12-01: the trailer plays on https://showcase.wildshard.io/ (deploy run 46710224372).
 >
-> **Progress:** 4 of 5
+> **Progress:** 5 of 5
 
 ## Why
 
@@ -33,11 +33,4 @@ website"*. The trailer is the 45 s cut of all nine clean rooms that shard-showca
 | ST2 | Fetch, verify, cache | done 4821afa |
 | ST3 | Build and page | done 4821afa |
 | ST4 | Tests | done 4821afa |
-| ST5 | Ship and verify end to end: deployed, the page plays, a range answers 206 | open |
-
-### ST5 Ship and verify end to end
-
-Push; the deploy workflow builds and deploys. Then on <https://showcase.wildshard.io/>: the page has the player, the
-video answers `range: bytes=0-1` with a 206, and headless WebKit plays it past 1 s.
-
-Done when: those three checks pass on the live site, and ask A1 and meta asks 12-01 row 12 close.
+| ST5 | Ship and verify end to end | done eea2407, deploy run 46710224372 |
