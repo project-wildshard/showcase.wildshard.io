@@ -8,6 +8,8 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http'
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 
+import { rangeOf } from '../site/worker/range.ts'
+
 const DEFAULT_PORT = 4604
 const ANY_PORT = 0
 const HTTP_OK = 200
@@ -16,7 +18,6 @@ const HTTP_RANGE_NOT_SATISFIABLE = 416
 const HTTP_MOVED = 308
 const HTTP_NOT_FOUND = 404
 const ARGV_SCRIPT = 1
-const START = 0
 const ONE = 1
 
 const TYPES: Readonly<Record<string, string>> = {
@@ -61,26 +62,6 @@ function typeOf(file: string): string {
 function send(res: ServerResponse, status: number, file: string): void {
   res.writeHead(status, { 'content-type': typeOf(file) })
   createReadStream(file).pipe(res)
-}
-
-/** The first and last byte a `Range: bytes=a-b` header asks of a file of `size` bytes, or undefined. */
-function rangeOf(
-  header: string,
-  size: number,
-): readonly [number, number] | undefined {
-  const match = /^bytes=(?<first>\d*)-(?<last>\d*)$/u.exec(header)?.groups
-  const first = match?.['first'] ?? ''
-  const last = match?.['last'] ?? ''
-  if (match === undefined || (first === '' && last === '')) {
-    return undefined
-  }
-  const from =
-    first === '' ? Math.max(size - Number(last), START) : Number(first)
-  const to =
-    first === '' || last === ''
-      ? size - ONE
-      : Math.min(Number(last), size - ONE)
-  return from <= to ? [from, to] : undefined
 }
 
 interface Part {

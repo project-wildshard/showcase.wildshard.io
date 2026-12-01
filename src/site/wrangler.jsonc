@@ -1,11 +1,22 @@
-// showcase.wildshard.io on Cloudflare Workers static assets (meta showcase plan SC7, J542 (1)): no Worker code, only
-// the built site. `pnpm build` writes dist/site/; `pnpm deploy:cf` uploads it. The deploy workflow does both on main.
+// showcase.wildshard.io on Cloudflare Workers static assets (meta showcase plan SC7, J542 (1)): the built site, and one
+// small Worker (worker/index.ts, SHOWCASE-MEDIA SM11) that answers byte ranges for /media/ videos, which static assets
+// answer with the whole file (Safari then won't play them). `pnpm build` writes dist/site/; `pnpm deploy:cf` uploads
+// it. The deploy workflow does both on main.
 {
   "name": "wildshard-showcase",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "assets": {
     "directory": "../../dist/site",
+    "binding": "ASSETS",
+    // Only videos reach the Worker; pictures stay plain static assets.
+    "run_worker_first": [
+      "/media/*",
+      "!/media/*.jpg",
+      "!/media/*.jpeg",
+      "!/media/*.png"
+    ],
     // A miss serves the nearest 404.html with a 404; /zone/x redirects to /zone/x/, as src/tools/serve.ts does.
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"

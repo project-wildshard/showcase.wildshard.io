@@ -77,3 +77,12 @@ jobs:
             sleep 10
           done
           echo "::warning::showcase.wildshard.io/version.json does not show this build's pins yet"
+      - name: Check videos answer byte ranges
+        # Safari plays video only from a server that answers a Range with a 206 (SHOWCASE-MEDIA SM11); static assets
+        # alone answer 200, so src/site/worker/ does it. A 200 here means Jake's phone shows posters only.
+        run: |
+          video=$(cd dist/site && find media -name '*.mp4' | sort | head -n 1)
+          if [ -z "$video" ]; then echo "no media video in this build"; exit 0; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A 'curl WildshardAgent/1 (showcase-deploy)' -H 'range: bytes=0-1' "https://showcase.wildshard.io/$video?agent=showcase-deploy")
+          if [ "$code" != "206" ]; then echo "::error::$video answered a range with $code, not 206"; exit 1; fi
+          echo "ranges answered: $video 206"
