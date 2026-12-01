@@ -544,6 +544,64 @@ button:focus-visible {
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   }
 }
+/* MV11: a shot taken three times (portrait, landscape, desktop) shows all three in one row at one height on a wide
+   screen: each take grows by its width over height (--r). A phone shows the take that matches how it is held; the
+   lightbox has the other two. */
+.gallery.three {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 760px), 1fr));
+}
+.takes {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.takes > .take {
+  flex: var(--r, 1) 1 0;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1a1e28;
+}
+.tile .more-one {
+  display: none;
+}
+@media (max-width: 899px), (max-height: 520px) {
+  .gallery.three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .takes > .take {
+    flex: 1 1 auto;
+    border-radius: 10px;
+  }
+  .takes > .take-landscape,
+  .takes > .take-desktop,
+  .tile .more-all {
+    display: none;
+  }
+  .tile .more-one {
+    display: inline;
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) and (orientation: portrait) {
+  .gallery.three {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}
+@media (orientation: landscape) and (max-width: 899px),
+  (orientation: landscape) and (max-height: 520px) {
+  .gallery.three {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+    gap: 14px;
+  }
+  .takes > .take-portrait {
+    display: none;
+  }
+  .takes > .take-landscape {
+    display: block;
+  }
+}
 .tile {
   position: relative;
   margin: 0;
@@ -565,7 +623,8 @@ button:focus-visible {
   .tile img {
     transition: transform 220ms ease;
   }
-  .tile > a:hover img {
+  .tile > a:hover img,
+  .takes > .take:hover img {
     transform: scale(1.025);
   }
 }

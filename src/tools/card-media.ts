@@ -1,6 +1,7 @@
 // A home page card's media (SHOWCASE-MEDIA SM6): its lead still as the card's frame, the 15 s landscape trailer that
 // plays muted on hover (site.js, a mouse only), and a line saying what the zone's library holds.
-import { fileUrl, leadImage } from './zone-media.ts'
+import { fileUrl } from './gallery.ts'
+import { leadImage } from './zone-media.ts'
 
 import type { Library } from './media.ts'
 import type { ZoneView } from './pages.ts'

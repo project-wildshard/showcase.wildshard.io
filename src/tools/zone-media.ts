@@ -2,31 +2,20 @@
 // (portrait on a tall screen, landscape on a wide one), the 30 s trailer in a dialog, the game in one paragraph, and
 // one gallery per library section with its captions. site.js plays clips while on screen and opens the lightbox from
 // the JSON this writes; without it every tile still links to its file.
+import { fileUrl, gallery, isWide } from './gallery.ts'
 import { esc, renderInline, renderMarkdown } from './html.ts'
+import { takesOf } from './takes.ts'
 
 import type { Clip, Cut, Item, Library, Section, Still } from './media.ts'
 import type { ZoneMedia, ZoneView } from './pages.ts'
 
-const START = 0
-const ONE = 1
 const PORTRAIT = '(orientation: portrait)'
 /** `<` as a JSON escape, so no caption can close the script tag the data sits in. */
 const LT_ESCAPE = `\\u003c`
 
-/** A library file's URL under the zone's media folder. */
-function fileUrl(base: string, file: string): string {
-  return `${base}${file
-    .split('/')
-    .map((part): string => encodeURIComponent(part))
-    .join('/')}`
-}
-
-function isWide(still: Readonly<Still>): boolean {
-  return still.width > still.height
-}
-
-function leadOf(item: Readonly<Item>): Still | undefined {
-  return item.clips.at(START)?.poster ?? item.stills.at(START)
+/** An item's best wide still: its desktop take (16:10, the card's own shape) when it has three, else its first wide one. */
+function wideStillOf(item: Readonly<Item>): Still | undefined {
+  return takesOf(item.stills)?.desktop ?? item.stills.find(isWide)
 }
 
 /** A library's lead picture as a site path: its first wide golden still, else the 15 s poster, else any wide still. */
@@ -38,8 +27,8 @@ function leadImage(media: Readonly<ZoneMedia>): string | undefined {
     (section): boolean => section.key === 'golden',
   )
   const wideGolden = golden?.items
-    .flatMap((item): readonly Still[] => item.stills)
-    .find((still): boolean => isWide(still))
+    .map(wideStillOf)
+    .find((still): boolean => still !== undefined)
   const lead =
     wideGolden ??
     media.library.short.landscape?.poster ??
@@ -133,56 +122,6 @@ ${renderMarkdown(library.intro)}
 `
 }
 
-function tileMedia(
-  base: string,
-  item: Readonly<Item>,
-  lead: Readonly<Still>,
-): string {
-  const size = `width="${String(lead.width)}" height="${String(lead.height)}"`
-  const [clip] = item.clips
-  if (clip === undefined) {
-    return `<a href="${fileUrl(base, lead.src)}" data-open><img src="${fileUrl(base, lead.src)}" alt="${esc(lead.alt)}" ${size} loading="lazy" decoding="async"></a>`
-  }
-  return `<a href="${fileUrl(base, clip.video)}" data-open><video muted loop playsinline preload="none" poster="${fileUrl(base, lead.src)}" ${size} data-inview aria-label="${esc(item.title)}"><source src="${fileUrl(base, clip.video)}" type="video/mp4"></video></a>`
-}
-
-function tile(
-  base: string,
-  section: Readonly<Section>,
-  item: Readonly<Item>,
-): string {
-  const lead = leadOf(item)
-  if (lead === undefined) {
-    return ''
-  }
-  const more = item.stills.length + item.clips.length - ONE
-  const count = more > START ? `<span class="more">+${String(more)}</span>` : ''
-  const what =
-    item.what === undefined
-      ? ''
-      : `<span class="what">${renderInline(item.what)}</span>`
-  return `<figure class="tile${item.clips.length > START ? ' clip' : ''}" id="${section.key.replaceAll('/', '-')}-${item.id}" data-item="${esc(`${section.key}/${item.id}`)}">
-${tileMedia(base, item, lead)}${count}
-<figcaption><strong>${esc(item.title)}</strong>${what}</figcaption>
-</figure>`
-}
-
-/** A section's tiles, wide ones in their own grid so the frames stay big. */
-function gallery(base: string, section: Readonly<Section>): string {
-  const wide = section.items.filter((item): boolean =>
-    isWide(leadOf(item) ?? { src: '', width: 0, height: 1, alt: '' }),
-  )
-  const tall = section.items.filter((item): boolean => !wide.includes(item))
-  const grid = (items: readonly Item[], kind: string): string =>
-    items.length === START
-      ? ''
-      : `<div class="gallery ${kind}">
-${items.map((item): string => tile(base, section, item)).join('\n')}
-</div>
-`
-  return `${grid(wide, 'wide')}${grid(tall, 'tall')}`
-}
-
 function mediaSection(base: string, section: Readonly<Section>): string {
   const id = `${section.key.replaceAll('/', '-')}-h`
   return `<section class="section media" aria-labelledby="${id}">
@@ -257,9 +196,7 @@ function libraryLink(view: Readonly<ZoneView>): string | undefined {
 }
 
 export {
-  fileUrl,
   heroMedia,
-  isWide,
   leadImage,
   libraryLink,
   mediaBody,

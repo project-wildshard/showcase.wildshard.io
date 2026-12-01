@@ -56,8 +56,11 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   version (`src/tools/publish.ts`). No R2.
 - A zone with a library: the hero loops its 15 s trailer muted (portrait on a tall screen), "Watch the trailer" opens
   the 30 s cut muted with controls, then the game in one paragraph and a gallery per section with the library's
-  captions (`src/tools/zone-media.ts`); the zone description folds under them. Home cards lead with the first wide
-  golden still and play the 15 s cut muted under a mouse (`src/tools/card-media.ts`).
+  captions (`src/tools/zone-media.ts`, tiles in `gallery.ts`); the zone description folds under them. A shot taken
+  three times (`<name>-p`, `-l`, `-d`, the rooms' three-view re-shoot; `src/tools/takes.ts`) shows all three takes
+  in one row at one height on a wide screen and the take that matches a phone's orientation on a phone, the lightbox
+  holding the rest; any other item shows its first still. Home cards lead with the first wide golden still (its
+  desktop take when it has three) and play the 15 s cut muted under a mouse (`src/tools/card-media.ts`).
 - The page script is `src/site/client/*.ts`; `src/tools/client.ts` strips its types with Node into `/client/*.js`.
   It plays every video muted, clips only while on screen, nothing under reduced motion or Data Saver, and runs the
   trailer dialog and the lightbox.

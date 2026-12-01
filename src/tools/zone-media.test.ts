@@ -67,6 +67,17 @@ const LIBRARY: Library = {
           what: 'The bag <b>open</b>.',
           where: 'Anywhere.',
         },
+        {
+          id: 'map',
+          title: 'The map',
+          stills: [
+            still('hud/map-p.jpg', 402, 874),
+            still('hud/map-l.jpg', 874, 402),
+            still('hud/map-d.jpg', 1440, 900),
+          ],
+          clips: [],
+          what: 'The map in three views.',
+        },
       ],
     },
   ],
@@ -186,6 +197,91 @@ test('a card leads with the library still, plays the 15 s cut on hover and says 
   )
   assert.match(
     html,
-    /<span class="counts">3 stills, 1 clip, 2 trailers<\/span>/u,
+    /<span class="counts">6 stills, 1 clip, 2 trailers<\/span>/u,
   )
+})
+
+/** One tile's HTML, by its id. */
+function tileHtml(page: string, id: string): string {
+  return (
+    new RegExp(`<figure [^>]*id="${id}"[\\s\\S]*?</figure>`, 'u').exec(
+      page,
+    )?.[0] ?? ''
+  )
+}
+
+/** A pattern for one take's link in a tile: its layout, its file `map-<letter>.jpg`, then its ratio and its image. */
+function takePattern(view: string, letter: string, rest: string): string {
+  return `<a class="take take-${view}" href="[^"]+/hud/map-${letter}\\.jpg" data-open style="--r:${rest}[^>]*></a>`
+}
+
+test('a shot with three takes shows all three in its tile: portrait, landscape, desktop, each by its shape', (): void => {
+  assert.match(
+    PAGE,
+    /<div class="gallery three">\s*<figure class="tile three" id="hud-map" data-item="hud\/map">/u,
+  )
+  const map = tileHtml(PAGE, 'hud-map')
+  const row = [
+    takePattern(
+      'portrait',
+      'p',
+      String.raw`0\.4600"><img [^>]*width="402" height="874"`,
+    ),
+    takePattern(
+      'landscape',
+      'l',
+      String.raw`2\.1741"><img [^>]*width="874" height="402"`,
+    ),
+    takePattern(
+      'desktop',
+      'd',
+      String.raw`1\.6000"><img [^>]*width="1440" height="900"`,
+    ),
+  ].join('')
+  assert.match(map, new RegExp(`<div class="takes">${row}</div>`, 'u'))
+  assert.match(map, /<span class="more more-one">\+2<\/span>/u)
+  assert.doesNotMatch(map, /more-all/u, 'nothing beyond the three')
+})
+
+test('a shot with one or two takes keeps its single tile and its count', (): void => {
+  const bag = tileHtml(PAGE, 'hud-bag')
+  assert.match(bag, /^<figure class="tile" /u)
+  assert.doesNotMatch(bag, /class="take/u)
+  assert.equal(bag.match(/<img /gu)?.length, 1)
+  assert.match(bag, /hud\/bag-p\.jpg/u)
+  assert.match(bag, /<span class="more">\+1<\/span>/u)
+  assert.match(
+    PAGE,
+    /<div class="gallery tall">\s*<figure class="tile" id="hud-bag"/u,
+  )
+  assert.match(
+    tileHtml(PAGE, 'golden-gate'),
+    /<a href="[^"]+golden\/gate\.jpg" data-open><img /u,
+  )
+})
+
+test('a golden shot with three takes leads the card and the hero with its desktop take', (): void => {
+  const vista = {
+    id: 'vista',
+    title: 'The vista',
+    stills: [
+      still('golden/vista-p.jpg', 402, 874),
+      still('golden/vista-l.jpg', 874, 402),
+      still('golden/vista-d.jpg', 1440, 900),
+    ],
+    clips: [],
+  }
+  const library: Library = {
+    ...LIBRARY,
+    sections: [
+      { key: 'golden', title: 'Golden frames', blurb: '', items: [vista] },
+      ...LIBRARY.sections.slice(1),
+    ],
+  }
+  const view: ZoneView = { ...VIEW, media: { library, base: BASE } }
+  assert.match(
+    homePage([view]),
+    /--frame:url\('\/media\/test-zone\/aaaaaaa\/golden\/vista-d\.jpg'\)"/u,
+  )
+  assert.match(zonePage(view), /og:image" content="[^"]+golden\/vista-d\.jpg"/u)
 })

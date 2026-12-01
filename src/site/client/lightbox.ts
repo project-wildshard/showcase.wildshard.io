@@ -177,6 +177,18 @@ class Lightbox {
 
 type CloseOn = (dialog: HTMLDialogElement) => void
 
+/** Opens the lightbox on a press of a tile's link; a shot with three takes has a link on each, and any opens it. */
+function openOnPress(box: Lightbox, tiles: readonly Element[]): void {
+  for (const [index, tile] of tiles.entries()) {
+    for (const link of tile.querySelectorAll('[data-open]')) {
+      link.addEventListener('click', (event): void => {
+        event.preventDefault()
+        box.open(index)
+      })
+    }
+  }
+}
+
 /** Wires every tile on the page to the lightbox. */
 function lightbox(closeOn: CloseOn): void {
   const items = readItems()
@@ -192,14 +204,7 @@ function lightbox(closeOn: CloseOn): void {
   box.dialog.addEventListener('keydown', (event): void => {
     box.step(keyStep(event))
   })
-  for (const [index, tile] of tiles.entries()) {
-    tile
-      .querySelector('[data-open]')
-      ?.addEventListener('click', (event): void => {
-        event.preventDefault()
-        box.open(index)
-      })
-  }
+  openOnPress(box, tiles)
 }
 
 export { lightbox }
