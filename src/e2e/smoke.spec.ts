@@ -88,7 +88,13 @@ for (const zone of PLAYABLE) {
       }
     })
     page.on('requestfailed', (request): void => {
-      errors.push(`failed: ${request.url()}`)
+      // The hero trailer still loading when Play leaves the page is cut off by the browser, not broken (SHOWCASE-MEDIA).
+      const cutOff =
+        request.url().includes('/media/') &&
+        request.failure()?.errorText === 'net::ERR_ABORTED'
+      if (!cutOff) {
+        errors.push(`failed: ${request.url()}`)
+      }
     })
     await page.locator('.hero a.play').click()
     await expect(page).toHaveURL(new RegExp(`/${zone.slug}/$`, 'u'))
