@@ -2,8 +2,8 @@
 
 > Written by: Claude
 
-> **State:** living doc, 2026-11-29 (meta showcase plan SC4 to SC8). The site builds the nine zone pages and all nine
-> pinned clean room games; the Worker and its deploy are SC7, the daily pin bump SC8.
+> **State:** living doc, 2026-12-01 (meta showcase plan SC4 to SC8; SHOWCASE-MEDIA SM10). The site builds the nine
+> zone pages, all nine pinned clean room games and each pinned zone's media library.
 
 ## What this is
 
@@ -19,7 +19,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 | `pnpm install` | Installs and points git at `.githooks`. |
 | `pnpm build` | Builds the site into `dist/site/`: pages, public files and every pinned game. |
 | `pnpm serve` | Serves `dist/site/` on 127.0.0.1:4604, the way the Worker serves it. |
-| `pnpm test:e2e` | Builds, serves and runs the smoke: nine cards, every zone page, each game's boot. |
+| `pnpm test:e2e` | Builds, serves and runs the smoke: cards, zone pages, media, each game's boot. |
 | `pnpm dev:cf` | Serves `dist/site/` with `wrangler dev`, as the Worker will. |
 | `pnpm deploy:cf` | Uploads `dist/site/` to the Worker `wildshard-showcase` (run `pnpm build` first). |
 | `node src/tools/pin-bump.ts` | Says which pins would move (add `--write` to move them). |
@@ -47,13 +47,28 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   moved pins to main and calls the deploy. It also names each placeholder whose `Raynos/<slug>-clean-room` exists;
   pinning a new game stays a hand step, once Jake says it is ready. Badges and frames stay hand-set (the cleanroom
   saga owns them).
-- Frames are `src/site/public/frames/<slug>.jpg` (the lead) and `<slug>-<name>.jpg`; see the README there.
+- Media (SHOWCASE-MEDIA, `docs/plans-jake/2026-12-01-opus-showcase-media-PLAN.md`): each clean room keeps a library
+  in `docs/media/` (a README per section, the stills and clips, `trailer/` with 15 s and 30 s cuts).
+  `src/tools/media-pin.ts` exports that folder from the pin with `git archive` into the pin cache;
+  `src/tools/library.ts` and `media.ts` read its READMEs into sections, items, captions and trailers. The build copies
+  every file as it is (no re-encoding) to `/media/<slug>/<pin7>/<path>` on the same Worker, writes `_headers` so
+  `/media/*` is cached a year (the pin is in the path), and fails over the Worker's 25 MiB a file or 20,000 files a
+  version (`src/tools/publish.ts`). No R2.
+- A zone with a library: the hero loops its 15 s trailer muted (portrait on a tall screen), "Watch the trailer" opens
+  the 30 s cut muted with controls, then the game in one paragraph and a gallery per section with the library's
+  captions (`src/tools/zone-media.ts`); the zone description folds under them. Home cards lead with the first wide
+  golden still and play the 15 s cut muted under a mouse (`src/tools/card-media.ts`).
+- The page script is `src/site/client/*.ts`; `src/tools/client.ts` strips its types with Node into `/client/*.js`.
+  It plays every video muted, clips only while on screen, nothing under reduced motion or Data Saver, and runs the
+  trailer dialog and the lightbox.
+- Frames, `src/site/public/frames/`, are only for a zone with no library yet (Brasscap); see the README there.
 
 ## Layout
 
 - `src/site/public/`: the files served as they are (style, fonts, frames, 404).
+- `src/site/client/`: the page script, in TypeScript.
 - `src/tools/`: the build, the server, with their tests beside them.
-- `src/e2e/`: the Playwright smoke (headless Chromium for the games, headless WebKit at 402 × 874 for the pages).
+- `src/e2e/`: the Playwright smoke (headless Chromium for the games, headless WebKit at 402 × 874 for the pages; `media.spec.ts` for every library).
 - `src/scripts/.kit/`, `src/test/.kit/`: repo-kit's tooling (lean layout); never edit by hand.
 
 ## Flow
