@@ -57,7 +57,7 @@ if (lane === 'push') {
 // another lane's edits, not the pin CI uses. Commit warns, push refuses.
 // It runs before SKIP_CHECK: a lane that links on purpose writes a receipt.
 if (!guardPinnedLinks(root, lane)) process.exit(1);
-// FAST-RELEASE FR2 (meta docs/plans/FAST-RELEASE-PLAN.md): a release-only push (a tag on a commit origin has, a
+// FAST-RELEASE FR2 (meta FAST-RELEASE-PLAN): a release-only push (a tag on a commit origin has, a
 // stamp-only release branch over origin/main, a stamp-only merge-back, a release branch delete) sends no new code, so
 // the push lane has nothing to gate; SDK 0.4.32 spent about 6 min on each. A repo opts in with its own
 // scripts/release-reuse.mjs, src/scripts/release-reuse.mjs in a lean repo (sharddev's names the manifests its release

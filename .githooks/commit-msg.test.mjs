@@ -104,6 +104,17 @@ describe('commit-msg hook', () => {
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /commit blocked: Use a Conventional Commits subject/);
   });
+  // Meta ONBOARDING ON7: the hook reads the message, never the author, so a second person's agents pass with the
+  // trailer and are refused without it, as Jake's are.
+  test('a second person commits the same way: the trailer passes, its absence is refused', () => {
+    const { commit } = sandbox();
+    const zed = { GIT_AUTHOR_NAME: 'Zed Example', GIT_AUTHOR_EMAIL: 'zed@example.invalid', GIT_COMMITTER_NAME: 'Zed Example', GIT_COMMITTER_EMAIL: 'zed@example.invalid' };
+    const passed = commit({ 'a.txt': 'a\n' }, ok('feat: add a'), { env: zed });
+    assert.equal(passed.status, 0, passed.stderr);
+    const refused = commit({ 'b.txt': 'b\n' }, 'feat: add b\n\nZed asked for it.\n', { env: zed });
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /Assisted-by/);
+  });
   test('SKIP_ATTRIB=1 lets a human commit without a trailer', () => {
     const { commit } = sandbox();
     const result = commit({ 'a.txt': 'a\n' }, 'feat: add a\n\nBy hand; SKIP_ATTRIB=1 since no agent wrote any of it.', { env: { SKIP_ATTRIB: '1' } });
