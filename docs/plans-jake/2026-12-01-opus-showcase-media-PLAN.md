@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01: approved by Jake by name at 11:24 Cancún. SM1 to SM4 are done; one Opus lane,
-> SHOWCASE-MEDIA, builds SM5 to SM11 in order.
+> **State:** in progress, 2026-12-01: approved by Jake by name at 11:24 Cancún. SM1 to SM10 are done; one Opus lane,
+> SHOWCASE-MEDIA, ships SM11.
 >
-> **Progress:** 4 of 11
+> **Progress:** 10 of 11
 
 ## Why
 
@@ -83,13 +83,13 @@ lands, with no change here.
 | SM1  | Pins at the latest commit of each room       | done `efd35d1`   |
 | SM2  | Read a pinned media library                  | done `ada2f32`   |
 | SM3  | Publish media under the Worker, with guards  | done `f834909`   |
-| SM4  | The zone page rebuilt around the library     | open             |
-| SM5  | Lightbox and in-view clip playback           | open             |
-| SM6  | The home page: lead stills, hover trailers   | open             |
-| SM7  | Retire the interim frames                    | open             |
-| SM8  | The e2e: desktop and phone, every media URL  | open             |
-| SM9  | A board of the new site for Jake             | open             |
-| SM10 | `docs/dev.md` says how media works           | open             |
+| SM4  | The zone page rebuilt around the library     | done `52cb6f2`   |
+| SM5  | Lightbox and in-view clip playback           | done `0a58d81`   |
+| SM6  | The home page: lead stills, hover trailers   | done `544bc18`   |
+| SM7  | Retire the interim frames                    | done `7ad22a8`   |
+| SM8  | The e2e: desktop and phone, every media URL  | done `7ef429f`   |
+| SM9  | A board of the new site for Jake             | done, the board  |
+| SM10 | `docs/dev.md` says how media works           | done `352657e`   |
 | SM11 | **Ship and verify end to end**               | open             |
 
 ### SM1 Pins at the latest commit of each room
@@ -176,7 +176,9 @@ Done when `pnpm test:e2e` passes on both projects.
 A claude.ai artifact with screenshots of the home page, the Nine Dragon page on desktop and the phone view, opened for
 Jake with `open -a "Google Chrome" <url>`.
 
-Done when the board is published and opened; its URL is in this row.
+Done when the board is published and opened; its URL is in this row. Done 2026-12-01: published from the local build
+after SM5, https://claude.ai/artifact/UtQqJK8KLrD264dxVytrQd, opened in Chrome; republished with the live site at
+SM11.
 
 ### SM10 `docs/dev.md` says how media works
 
