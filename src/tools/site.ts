@@ -4,6 +4,7 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
+import { writeClient } from './client.ts'
 import { mediaAt } from './media-pin.ts'
 import { homePage, zonePage } from './pages.ts'
 import { buildPin } from './pins.ts'
@@ -138,6 +139,7 @@ async function writeTop(
   await writePage(path.join(out, 'index.html'), homePage(views))
   await writePage(path.join(out, 'version.json'), versionJson(views))
   await writeHeaders(out)
+  await writeClient(out)
 }
 
 /** One zone's game and media; a placeholder has neither. Games build first, so a fresh cache clones once. */
