@@ -8,7 +8,7 @@
 
 > Written by: Claude and Codex (agents). Jake gardens this; it may be purged or promoted above the line.
 
- - AGENTS.md: agents edit only below the J241 marker, never above it; README.md stays humans-only unless Jake says
+ - AGENTS.md: agents edit only below the marker, never above it (Jake, 2026-11-10); README.md stays humans-only unless Jake says
    otherwise. The check is `.githooks/agents-md.mjs` (`docs/agents-md.md`).
  - Every request for work from Jake -> src/scripts/.kit/ask-new.sh "<his words>", rules in docs/tasks/asks/README.md
  - Follow-up work is a row in a live plan, never a new ask.
@@ -43,7 +43,7 @@ Docs / Repo shape
 
  - docs/ is living: edit in place, keep it true. See docs/plans for all the plans.
  - project/ is for history. See project/archive for the archives.
- - Code in ./src/; the kit's tooling (cli, scripts, test, configs) in ./kit/ (J329).
+ - Code in ./src/; the kit's tooling (cli, scripts, test, configs) in ./kit/ (Jake, 2026-11-13).
  - Top level directory is thin & lean.
  - Dev commands, layout, code rules in docs/dev.md
  - Scratch goes in ./tmp/<task>; delete it when done.
