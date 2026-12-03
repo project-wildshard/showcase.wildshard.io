@@ -4,8 +4,6 @@
 
 > **State:** done, 2026-12-01: the trailer opens from a button on https://showcase.wildshard.io/ and the zone cards
 > sit under the intro (deploy run 46713983955).
->
-> **Progress:** 7 of 7
 
 ## Why
 
@@ -29,12 +27,12 @@ website"*. The trailer is the 45 s cut of all nine clean rooms that shard-showca
 
 ## Rows
 
-| Row | Work | State |
-|---|---|---|
-| ST1 | Release `trailer-1` | done, release `trailer-1` |
-| ST2 | Fetch, verify, cache | done 4821afa |
-| ST3 | Build and page | done 4821afa |
-| ST4 | Tests | done 4821afa |
-| ST5 | Ship and verify end to end | done eea2407, deploy run 46710224372 |
-| ST6 | The nine zones above the fold: the trailer behind a button | done 1c9e02c |
-| ST7 | Ship and verify ST6 end to end | done, deploy run 46713983955 |
+| Row | Work | Done when | State |
+|---|---|---|---|
+| ST1 | Release `trailer-1` |  | done release `trailer-1` |
+| ST2 | Fetch, verify, cache |  | done 4821afa |
+| ST3 | Build and page |  | done 4821afa |
+| ST4 | Tests |  | done 4821afa |
+| ST5 | Ship and verify end to end |  | done eea2407, deploy run 46710224372 |
+| ST6 | The nine zones above the fold: the trailer behind a button |  | done 1c9e02c |
+| ST7 | Ship and verify ST6 end to end |  | done deploy run 46713983955 |
