@@ -13,3 +13,5 @@ push to main fires the deploy workflow, as the CI bump's commits do.
 
 Had to fast-forward with `git merge --ff-only origin/main` rather than `pull --rebase`: the tracked `tmp/.disk-line`
 is always dirty from the session brief and rebase refuses a dirty tree.
+
+A2's Status now names the commit, d235e8b. The deploy went out and the live /version.json matches all nine pins.
