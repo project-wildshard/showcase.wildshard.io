@@ -5,7 +5,7 @@
       "game": "Cratefall",
       "zone": "The Showcase",
       "repo": "Raynos/showcase-zone-clean-room",
-      "pin": "f565b754b7a8d93890f909068ae6058adb9036b6",
+      "pin": "02217f6cf3d17e6be86e7716d796a6b39ee8c4d2",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -17,7 +17,7 @@
       "game": "Signal Dunes",
       "zone": "Signal Dunes",
       "repo": "Raynos/signal-dunes-clean-room",
-      "pin": "4963f2df01d5102540df45f98011b9aa0018b20d",
+      "pin": "a0aa471a20b1b58836a2590fa86ab36f6aa81ffe",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -29,7 +29,7 @@
       "game": "Sky Reach",
       "zone": "Sky Reach",
       "repo": "Raynos/sky-reach-clean-room",
-      "pin": "d50f8a3f7f127c6077f46cabe5ad2f02c197455d",
+      "pin": "46757a2f632aa7a7a43fc30f50fccb074273e17a",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -41,7 +41,7 @@
       "game": "Driftwood Isle",
       "zone": "Driftwood Isle",
       "repo": "Raynos/driftwood-clean-room",
-      "pin": "95453a3e57709f439cca4fea39788b35cf433d7e",
+      "pin": "b54a964cc4fbdb84586252e66e0fb455aec87d77",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -53,7 +53,7 @@
       "game": "Nalati Grasslands",
       "zone": "Nalati Grasslands",
       "repo": "Raynos/nalati-clean-room",
-      "pin": "4f917d9066d69e1f364b05411b47359e487dfe83",
+      "pin": "19fc184e182516743556df94b6069d3159b8b0b6",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -65,7 +65,7 @@
       "game": "Pine Hollow",
       "zone": "Pine Hollow",
       "repo": "Raynos/pine-hollow-clean-room",
-      "pin": "8bf41dd31a130542e467dacb85d5020e04ce3b25",
+      "pin": "fa35d80e430df08c1799909fc3b9d97601669231",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2",
@@ -77,7 +77,7 @@
       "game": "Mossgate Hollow",
       "zone": "Mossgate Hollow",
       "repo": "Raynos/mossgate-clean-room",
-      "pin": "874c8b52289ab0c90d72c77bdcb5d017b555868a",
+      "pin": "2d156947c188d7b04c5537a00f1e6ba39e3588b5",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -89,7 +89,7 @@
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
       "repo": "Raynos/brasscap-clean-room",
-      "pin": "55cc2189f87db6da5b45f922bcb9060b8368cd9a",
+      "pin": "455b2d7c56de9b78e7b7a49bff2bbd4b51b285d0",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -101,7 +101,7 @@
       "game": "Nine Dragon Stack",
       "zone": "Nine Dragon Stack",
       "repo": "Raynos/nine-dragon-clean-room",
-      "pin": "e086975392fbd34c0a9712b265796e9d1178d17e",
+      "pin": "14ac2696eceb7c9ba8a9d336398d4bcb111eb5f3",
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
