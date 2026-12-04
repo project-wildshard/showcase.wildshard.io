@@ -1,9 +1,9 @@
 {
-  "tag": "trailer-1",
+  "tag": "trailer-2",
   "video": "nine-rooms-45s.mp4",
   "poster": "nine-rooms-45s.jpg",
   "sha256": {
-    "video": "f07b284b6223c2f4457e52cfdd7d26025ebf26c40f6e2809519a54b2f9723dec",
-    "poster": "df0af70a008334b47cbbcccaab7bd1b6e1b499c6184e4f774578ee20eff1477c"
+    "video": "18aabfe162a6e63da6a8a8005e5d5e29213d3a52cdf365ca741392aa361a4de4",
+    "poster": "d96b896854cfb50d8e25e3816e0418482f27f5195147149dc5223b7ca32de109"
   }
 }
