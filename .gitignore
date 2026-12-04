@@ -15,3 +15,6 @@ blob-report/
 
 # wrangler dev keeps its local state next to wrangler.jsonc (pnpm dev:cf).
 .wrangler/
+
+# Scratch (AGENTS.md: ./tmp/<task>) and the session brief's tmp/.disk-line cache; never tracked.
+tmp/
