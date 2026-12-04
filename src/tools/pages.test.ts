@@ -85,6 +85,23 @@ test('each built card shows its version; the cards run highest version first, ti
   assert.match(html, /<span class="version" title="Version 3">V3<\/span>/u)
 })
 
+test('no card or zone page shows "first build" or "placeholder"; a checked zone shows "checked"', (): void => {
+  const checked: ZoneView = {
+    ...BUILT,
+    zone: { ...BUILT.zone, slug: 'done', badge: 'checked' },
+  }
+  const home = homePage([BUILT, PLACEHOLDER, checked])
+  for (const html of [home, zonePage(BUILT), zonePage(PLACEHOLDER)]) {
+    assert.doesNotMatch(
+      html,
+      />first build<|>placeholder<|class="badge (?!checked)/u,
+    )
+  }
+  assert.equal(count(home, /<span class="badge checked">checked<\/span>/gu), 1)
+  assert.match(zonePage(checked), /<span class="badge checked">/u)
+  assert.match(zonePage(BUILT), /<span class="version" title="Version 1">V1/u)
+})
+
 test('the home page has a trailer button in the intro and the trailer in a dialog, only when there is one', (): void => {
   const trailer = {
     video: '/media/trailer/x/t.mp4',

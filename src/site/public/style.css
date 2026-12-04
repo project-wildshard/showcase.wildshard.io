@@ -244,19 +244,12 @@ img {
   border-color: var(--mint);
   color: var(--ink);
 }
-.badge.first-build {
-  color: var(--amber);
-}
-.badge.placeholder {
-  color: var(--muted);
-  border-style: dashed;
-}
-.card .tags {
+.tags {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-/* The version chip (V1, V2, ...; Jake, 2026-12-04): solid, so it reads before the badge. */
+/* The version chip (V1, V2, ...; Jake, 2026-12-04); the only badge left is "checked", shown beside it. */
 .version {
   font: 700 12px var(--body);
   letter-spacing: 0.04em;
@@ -340,6 +333,10 @@ img {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
+}
+.hero .version {
+  font-size: 15px;
+  padding: 8px 12px;
 }
 .hero .play {
   font-size: 17px;

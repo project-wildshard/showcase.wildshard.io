@@ -3,7 +3,7 @@
 import { cardFrame, cardMedia } from './card-media.ts'
 import { esc, renderMarkdown } from './html.ts'
 import { reelDialog, trailerButton } from './reel.ts'
-import { byVersion, versionChip } from './version.ts'
+import { byVersion, zoneTags } from './version.ts'
 import {
   heroMedia,
   leadImage,
@@ -59,10 +59,6 @@ const PALETTES: Readonly<
   'nine-dragon': ['#cfe0d6', '#eef3ee', '#4f8f78', '#24483d'],
 }
 const DEFAULT_PALETTE = ['#9aa6b8', '#c9d1dc', '#55606f', '#2a3039'] as const
-
-function badgeClass(zone: Zone): string {
-  return zone.badge.replaceAll(' ', '-')
-}
 
 function isBuilt(view: ZoneView): boolean {
   return view.facts !== undefined
@@ -159,7 +155,7 @@ ${video}<a class="cover" href="${zonePath(zone)}" tabindex="-1" aria-hidden="tru
 <div class="txt">
 <span class="zone-name">${esc(zone.zone)}</span>
 <a class="name" href="${zonePath(zone)}">${esc(zone.game)}</a>${counts}
-<div class="row"><span class="tags">${versionChip(zone)}<span class="badge ${badgeClass(zone)}">${zone.badge}</span></span>${play}</div>
+<div class="row">${zoneTags(zone)}${play}</div>
 </div>
 </article>`
 }
@@ -282,7 +278,7 @@ function zonePage(view: ZoneView): string {
 <section class="hero${view.media === undefined ? '' : ' has-media'}" style="${frameStyle(view)}">
 ${heroMedia(view)}<span class="zone-name">${esc(zone.zone)}</span>
 <h1>${esc(zone.game)}</h1>
-<div class="row"><span class="badge ${badgeClass(zone)}">${zone.badge}</span>${action}${watchButton(view)}</div>
+<div class="row">${zoneTags(zone)}${action}${watchButton(view)}</div>
 </section>
 ${body}${descriptionSection(view)}<section class="section" aria-labelledby="made-h">
 <h2 id="made-h">How it was made</h2>
