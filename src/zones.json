@@ -6,6 +6,7 @@
       "zone": "The Showcase",
       "repo": "Raynos/showcase-zone-clean-room",
       "pin": "02217f6cf3d17e6be86e7716d796a6b39ee8c4d2",
+      "version": 3,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -13,51 +14,16 @@
       }
     },
     {
-      "slug": "signal-dunes",
-      "game": "Signal Dunes",
-      "zone": "Signal Dunes",
-      "repo": "Raynos/signal-dunes-clean-room",
-      "pin": "a0aa471a20b1b58836a2590fa86ab36f6aa81ffe",
+      "slug": "brasscap",
+      "game": "Brasscap Mesa",
+      "zone": "Brasscap Mesa",
+      "repo": "Raynos/brasscap-clean-room",
+      "pin": "455b2d7c56de9b78e7b7a49bff2bbd4b51b285d0",
+      "version": 2,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
-      }
-    },
-    {
-      "slug": "sky-reach",
-      "game": "Sky Reach",
-      "zone": "Sky Reach",
-      "repo": "Raynos/sky-reach-clean-room",
-      "pin": "46757a2f632aa7a7a43fc30f50fccb074273e17a",
-      "badge": "first build",
-      "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
-      }
-    },
-    {
-      "slug": "driftwood",
-      "game": "Driftwood Isle",
-      "zone": "Driftwood Isle",
-      "repo": "Raynos/driftwood-clean-room",
-      "pin": "b54a964cc4fbdb84586252e66e0fb455aec87d77",
-      "badge": "first build",
-      "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
-      }
-    },
-    {
-      "slug": "nalati",
-      "game": "Nalati Grasslands",
-      "zone": "Nalati Grasslands",
-      "repo": "Raynos/nalati-clean-room",
-      "pin": "19fc184e182516743556df94b6069d3159b8b0b6",
-      "badge": "first build",
-      "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
+        "session": "One Claude Code session, started 2026-11-30."
       }
     },
     {
@@ -66,6 +32,7 @@
       "zone": "Pine Hollow",
       "repo": "Raynos/pine-hollow-clean-room",
       "pin": "fa35d80e430df08c1799909fc3b9d97601669231",
+      "version": 2,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2",
@@ -78,6 +45,7 @@
       "zone": "Mossgate Hollow",
       "repo": "Raynos/mossgate-clean-room",
       "pin": "2d156947c188d7b04c5537a00f1e6ba39e3588b5",
+      "version": 2,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -85,15 +53,55 @@
       }
     },
     {
-      "slug": "brasscap",
-      "game": "Brasscap Mesa",
-      "zone": "Brasscap Mesa",
-      "repo": "Raynos/brasscap-clean-room",
-      "pin": "455b2d7c56de9b78e7b7a49bff2bbd4b51b285d0",
+      "slug": "signal-dunes",
+      "game": "Signal Dunes",
+      "zone": "Signal Dunes",
+      "repo": "Raynos/signal-dunes-clean-room",
+      "pin": "a0aa471a20b1b58836a2590fa86ab36f6aa81ffe",
+      "version": 1,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session, started 2026-11-30."
+        "session": "One Claude Code session."
+      }
+    },
+    {
+      "slug": "sky-reach",
+      "game": "Sky Reach",
+      "zone": "Sky Reach",
+      "repo": "Raynos/sky-reach-clean-room",
+      "pin": "46757a2f632aa7a7a43fc30f50fccb074273e17a",
+      "version": 1,
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session."
+      }
+    },
+    {
+      "slug": "driftwood",
+      "game": "Driftwood Isle",
+      "zone": "Driftwood Isle",
+      "repo": "Raynos/driftwood-clean-room",
+      "pin": "b54a964cc4fbdb84586252e66e0fb455aec87d77",
+      "version": 1,
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session."
+      }
+    },
+    {
+      "slug": "nalati",
+      "game": "Nalati Grasslands",
+      "zone": "Nalati Grasslands",
+      "repo": "Raynos/nalati-clean-room",
+      "pin": "19fc184e182516743556df94b6069d3159b8b0b6",
+      "version": 1,
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session."
       }
     },
     {
@@ -102,6 +110,7 @@
       "zone": "Nine Dragon Stack",
       "repo": "Raynos/nine-dragon-clean-room",
       "pin": "14ac2696eceb7c9ba8a9d336398d4bcb111eb5f3",
+      "version": 1,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",

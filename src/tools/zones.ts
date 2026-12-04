@@ -1,5 +1,6 @@
-// The zone manifest, src/zones.json (meta showcase plan SC4): every zone the site shows, in card order. A zone with a
-// clean room names its repo and the commit its build is pinned to; a placeholder names the description it shows.
+// The zone manifest, src/zones.json (meta showcase plan SC4): every zone the site shows. A zone with a clean room names
+// its repo, the commit its build is pinned to and the version it is on (V1, V2, ...; Jake, 2026-12-04: the cards are
+// ordered by it, highest first, then in manifest order); a placeholder names the description it shows.
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
@@ -23,6 +24,8 @@ interface Zone {
   readonly repo?: string
   /** The full commit the site builds; absent for a placeholder. */
   readonly pin?: string
+  /** Which version of the game the pin is (1 for V1); absent for a placeholder. */
+  readonly version?: number
   /** A placeholder's description, relative to the repo root. */
   readonly description?: string
   readonly made?: Made
@@ -32,6 +35,7 @@ interface Zone {
 type PlayableZone = Zone & {
   readonly repo: string
   readonly pin: string
+  readonly version: number
   readonly made: Made
 }
 
@@ -40,10 +44,15 @@ type Fields = Readonly<Record<string, unknown>>
 const SLUG = /^[a-z][a-z0-9-]*$/u
 const SHA = /^[0-9a-f]{40}$/u
 const REPO = /^[\w.-]+\/[\w.-]+$/u
+/** V1: a game's first version. */
+const FIRST_VERSION = 1
 
 function isPlayable(zone: Zone): zone is PlayableZone {
   return (
-    zone.repo !== undefined && zone.pin !== undefined && zone.made !== undefined
+    zone.repo !== undefined &&
+    zone.pin !== undefined &&
+    zone.version !== undefined &&
+    zone.made !== undefined
   )
 }
 
@@ -72,6 +81,17 @@ function text(fields: Fields, key: string, pattern?: Readonly<RegExp>): string {
   return value
 }
 
+function versionOf(slug: string, value: unknown): number {
+  if (
+    typeof value !== 'number' ||
+    !Number.isInteger(value) ||
+    value < FIRST_VERSION
+  ) {
+    return fail(slug, 'version must be a whole number, 1 or more')
+  }
+  return value
+}
+
 function madeOf(slug: string, value: unknown): Made {
   if (!isFields(value)) {
     return fail(slug, 'made needs model and session')
@@ -80,8 +100,8 @@ function madeOf(slug: string, value: unknown): Made {
 }
 
 function placeholderOf(base: Zone, raw: Fields): Zone {
-  if ('repo' in raw || 'pin' in raw) {
-    return fail(base.slug, 'a placeholder has no repo or pin')
+  if ('repo' in raw || 'pin' in raw || 'version' in raw) {
+    return fail(base.slug, 'a placeholder has no repo, pin or version')
   }
   return { ...base, description: text(raw, 'description') }
 }
@@ -91,6 +111,7 @@ function builtOf(base: Zone, raw: Fields): Zone {
     ...base,
     repo: text(raw, 'repo', REPO),
     pin: text(raw, 'pin', SHA),
+    version: versionOf(base.slug, raw['version']),
     made: madeOf(base.slug, raw['made']),
   }
 }

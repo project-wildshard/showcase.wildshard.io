@@ -3,6 +3,7 @@
 import { cardFrame, cardMedia } from './card-media.ts'
 import { esc, renderMarkdown } from './html.ts'
 import { reelDialog, trailerButton } from './reel.ts'
+import { byVersion, versionChip } from './version.ts'
 import {
   heroMedia,
   leadImage,
@@ -158,12 +159,11 @@ ${video}<a class="cover" href="${zonePath(zone)}" tabindex="-1" aria-hidden="tru
 <div class="txt">
 <span class="zone-name">${esc(zone.zone)}</span>
 <a class="name" href="${zonePath(zone)}">${esc(zone.game)}</a>${counts}
-<div class="row"><span class="badge ${badgeClass(zone)}">${zone.badge}</span>${play}</div>
+<div class="row"><span class="tags">${versionChip(zone)}<span class="badge ${badgeClass(zone)}">${zone.badge}</span></span>${play}</div>
 </div>
 </article>`
 }
-
-/** The home page: the trailer when there is one, then one card per zone, in manifest order. */
+/** The home page: the trailer when there is one, then one card per zone, highest version first. */
 function homePage(views: readonly ZoneView[], trailer?: TrailerLinks): string {
   const playable = views.filter((view): boolean => isBuilt(view)).length
   const image = views
@@ -178,7 +178,9 @@ function homePage(views: readonly ZoneView[], trailer?: TrailerLinks): string {
 </div>
 </section>
 <section class="grid" id="zones" aria-label="Zones">
-${views.map((view): string => card(view)).join('\n')}
+${byVersion(views)
+  .map((view): string => card(view))
+  .join('\n')}
 </section>
 ${reelDialog(trailer)}</main>
 ${FOOT}`

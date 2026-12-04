@@ -7,6 +7,7 @@ import { homePage, zonePage } from './pages.ts'
 import type { ZoneView } from './pages.ts'
 
 const SHA = 'b'.repeat(40)
+const START = 0
 const FACTS = {
   pin: SHA,
   description: '# Sky Reach\n\nIslands.\n\n## Shape\n\nBig.',
@@ -23,6 +24,7 @@ const BUILT: ZoneView = {
     badge: 'first build',
     repo: 'Raynos/sky-reach-clean-room',
     pin: SHA,
+    version: 1,
     made: { model: 'Fable 5.2', session: 'One session.' },
   },
   frames: ['sky-reach.jpg', 'sky-reach-title.jpg'],
@@ -52,6 +54,35 @@ test('the home page has one card per zone; only a built zone has Play', (): void
   assert.match(html, /<span class="play off">In development<\/span>/u)
   assert.match(html, /href="\/zone\/mossgate\/"/u)
   assert.match(html, /--frame:url\('\/frames\/sky-reach.jpg'\)/u)
+})
+
+function built(slug: string, version: number): ZoneView {
+  return { ...BUILT, zone: { ...BUILT.zone, slug, version } }
+}
+
+/** The card slugs on a home page, in page order. */
+function cardOrder(html: string): readonly string[] {
+  const [, ...cards] = html.split('<article class="card" data-slug="')
+  return cards.map((rest): string => rest.slice(START, rest.indexOf('"')))
+}
+
+test('each built card shows its version; the cards run highest version first, ties in manifest order', (): void => {
+  const html = homePage([
+    PLACEHOLDER,
+    built('one-a', 1),
+    built('two', 2),
+    built('one-b', 1),
+    built('three', 3),
+  ])
+  assert.deepEqual(cardOrder(html), [
+    'three',
+    'two',
+    'one-a',
+    'one-b',
+    'mossgate',
+  ])
+  assert.equal(count(html, /<span class="version"/gu), 4)
+  assert.match(html, /<span class="version" title="Version 3">V3<\/span>/u)
 })
 
 test('the home page has a trailer button in the intro and the trailer in a dialog, only when there is one', (): void => {

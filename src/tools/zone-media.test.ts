@@ -103,6 +103,7 @@ const VIEW: ZoneView = {
     badge: 'first build',
     repo: 'Raynos/test-zone-clean-room',
     pin: SHA,
+    version: 1,
     made: { model: 'Fable 5.2', session: 'One session.' },
   },
   frames: ['test-zone.jpg'],

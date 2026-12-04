@@ -1,0 +1,31 @@
+// Which version each built game is on (V1, V2, ...; Jake, 2026-12-04): the chip on its card, and the home page's card
+// order, the highest version first. The number lives in src/zones.json beside the pin.
+import type { Zone } from './zones.ts'
+
+/** A placeholder's place in the version order: after every built zone. */
+const NO_VERSION = 0
+
+/** The version chip on a built zone's card; a placeholder has none. */
+function versionChip(zone: Zone): string {
+  if (zone.version === undefined) {
+    return ''
+  }
+  const version = String(zone.version)
+  return `<span class="version" title="Version ${version}">V${version}</span>`
+}
+
+/** The highest version first; ties, then placeholders, keep their manifest order. */
+function byVersion<View extends { readonly zone: Zone }>(
+  views: readonly View[],
+): readonly View[] {
+  return views
+    .map((view, index): readonly [View, number] => [view, index])
+    .toSorted(
+      ([left, leftAt], [right, rightAt]): number =>
+        (right.zone.version ?? NO_VERSION) -
+          (left.zone.version ?? NO_VERSION) || leftAt - rightAt,
+    )
+    .map(([view]): View => view)
+}
+
+export { byVersion, versionChip }

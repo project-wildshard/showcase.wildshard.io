@@ -49,6 +49,7 @@ function manifest(pin: string): string {
     zone: 'Tiny',
     repo: 'example/tiny-clean-room',
     pin,
+    version: 1,
     badge: 'first build',
     made: { model: 'none', session: 'none' },
   }

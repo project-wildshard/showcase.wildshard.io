@@ -26,7 +26,30 @@ test('the manifest lists nine zones, the Showcase first, each built zone pinned'
   )
 })
 
-test('a built zone needs a repo, a full pin and how it was made', (): void => {
+test('the manifest holds the versions Jake named: Cratefall V3; Brasscap, Pine Hollow and Mossgate V2; the rest V1', async (): Promise<void> => {
+  const zones = await loadZones()
+  assert.deepEqual(
+    Object.fromEntries(
+      zones.map((zone): [string, number | undefined] => [
+        zone.slug,
+        zone.version,
+      ]),
+    ),
+    {
+      showcase: 3,
+      brasscap: 2,
+      'pine-hollow': 2,
+      mossgate: 2,
+      'signal-dunes': 1,
+      'sky-reach': 1,
+      driftwood: 1,
+      nalati: 1,
+      'nine-dragon': 1,
+    },
+  )
+})
+
+test('a built zone needs a repo, a full pin, a version and how it was made', (): void => {
   const zone = {
     slug: 'sky',
     game: 'Sky',
@@ -34,9 +57,17 @@ test('a built zone needs a repo, a full pin and how it was made', (): void => {
     badge: 'first build',
     repo: 'a/b',
     pin: SHA,
+    version: 1,
     made: MADE,
   }
   assert.equal(parseZones(manifest(zone)).length, 1)
+  for (const version of [undefined, 0, 1.5, '2']) {
+    assert.throws(
+      (): readonly unknown[] => parseZones(manifest({ ...zone, version })),
+      /sky: version must be a whole number, 1 or more/u,
+      String(version),
+    )
+  }
   assert.throws(
     (): readonly unknown[] => parseZones(manifest({ ...zone, pin: 'abc1234' })),
     /sky: pin/u,
@@ -67,7 +98,11 @@ test('a placeholder names its description and has no pin', (): void => {
   assert.equal(parseZones(manifest(zone)).length, 1)
   assert.throws(
     (): readonly unknown[] => parseZones(manifest({ ...zone, pin: SHA })),
-    /moss: a placeholder has no repo or pin/u,
+    /moss: a placeholder has no repo, pin or version/u,
+  )
+  assert.throws(
+    (): readonly unknown[] => parseZones(manifest({ ...zone, version: 1 })),
+    /moss: a placeholder has no repo, pin or version/u,
   )
   assert.throws(
     (): readonly unknown[] =>
