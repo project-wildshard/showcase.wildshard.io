@@ -31,7 +31,7 @@
       "game": "Pine Hollow",
       "zone": "Pine Hollow",
       "repo": "Raynos/pine-hollow-clean-room",
-      "pin": "5b03c2e4b7dec40c64bad41dfb325a65ac09cf80",
+      "pin": "df2df6379fdf19defacbf0c4cf258a79f4af33e2",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -44,7 +44,7 @@
       "game": "Mossgate Hollow",
       "zone": "Mossgate Hollow",
       "repo": "Raynos/mossgate-clean-room",
-      "pin": "f206d0b0ea117976399c83ef3e6222bf74ab839c",
+      "pin": "550e4fc65e0bb218c8a59163e6203e44e0f044f1",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -57,7 +57,7 @@
       "game": "Signal Dunes",
       "zone": "Signal Dunes",
       "repo": "Raynos/signal-dunes-clean-room",
-      "pin": "338f2c819249e7830632ffb6ecaf7eab57c28eb0",
+      "pin": "3568c8c93dc2d0da3e23a45116f2863de4e67d62",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -70,7 +70,7 @@
       "game": "Sky Reach",
       "zone": "Sky Reach",
       "repo": "Raynos/sky-reach-clean-room",
-      "pin": "00328718d09d3b21679ecf8689b1903dac64f220",
+      "pin": "43069396e9678deadd7dd41cf763363467900307",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -83,7 +83,7 @@
       "game": "Driftwood Isle",
       "zone": "Driftwood Isle",
       "repo": "Raynos/driftwood-clean-room",
-      "pin": "5ff213bcbcc8c111bb4e212337744ddad846cf62",
+      "pin": "dc59b6e99432a422eaf97ff0c639a9fda579e62b",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -96,7 +96,7 @@
       "game": "Nalati Grasslands",
       "zone": "Nalati Grasslands",
       "repo": "Raynos/nalati-clean-room",
-      "pin": "240b662b3b363b3676b1c9e5b8fc022371625fb3",
+      "pin": "85e51949d4a32cb4bba4ec954a11cf9c0c8d027f",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -109,7 +109,7 @@
       "game": "Nine Dragon Stack",
       "zone": "Nine Dragon Stack",
       "repo": "Raynos/nine-dragon-clean-room",
-      "pin": "596fbbacc55c292c5d3ab122869a20c40faa6738",
+      "pin": "f201aef353f2a2ed831bcd5e105f95950d754589",
       "version": 1,
       "badge": "first build",
       "made": {
