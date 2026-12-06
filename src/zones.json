@@ -5,7 +5,7 @@
       "game": "Cratefall",
       "zone": "The Showcase",
       "repo": "Raynos/showcase-zone-clean-room",
-      "pin": "e959631303de0b293ea38153a6d2774f2456799d",
+      "pin": "0da5f8c5ef045849170e5224a28d1cfcabffeb95",
       "version": 3,
       "badge": "first build",
       "made": {
@@ -18,7 +18,7 @@
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
       "repo": "Raynos/brasscap-clean-room",
-      "pin": "a6a3f4ea5d8791cf0142350041d7d30970ffbe49",
+      "pin": "afcb50d6c2893036b063ecb169bf592719f08c59",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -44,7 +44,7 @@
       "game": "Mossgate Hollow",
       "zone": "Mossgate Hollow",
       "repo": "Raynos/mossgate-clean-room",
-      "pin": "550e4fc65e0bb218c8a59163e6203e44e0f044f1",
+      "pin": "3c4fd10652c9bf92d20eae57eae556aa29a78c14",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -83,7 +83,7 @@
       "game": "Driftwood Isle",
       "zone": "Driftwood Isle",
       "repo": "Raynos/driftwood-clean-room",
-      "pin": "dc59b6e99432a422eaf97ff0c639a9fda579e62b",
+      "pin": "7b39715f12cbc21efdb71216b1314864be08f7bd",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -109,7 +109,7 @@
       "game": "Nine Dragon Stack",
       "zone": "Nine Dragon Stack",
       "repo": "Raynos/nine-dragon-clean-room",
-      "pin": "f201aef353f2a2ed831bcd5e105f95950d754589",
+      "pin": "928a0e7e3a4708fd88ade52b6d3c8e05a1aa59fc",
       "version": 1,
       "badge": "first build",
       "made": {
