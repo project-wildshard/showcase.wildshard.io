@@ -33,6 +33,8 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   placeholder names its description file in `src/zones/`. Each card shows its version chip, and the home page orders
   the cards highest version first, ties in manifest order (`src/tools/version.ts`; Jake, 2026-12-04). Moving a zone to
   a new version is one edit to its `version`; the file is kept in card order so it reads the way the page does.
+  Versions are static and never follow a pin: when Jake asks to deploy a clean room's new work, set its `version`
+  as he says in the same change (Jake, 2026-12-08, A11: Mossgate V3, Driftwood V2); ask him if he doesn't say.
 - `src/tools/pins.ts` builds each pin: a bare clone in `~/.cache/wildshard/showcase-pins/<slug>/repo.git`, the commit
   exported with `git archive`, the game's own install (npm or pnpm, by its lockfile, outside this workspace), its `prebuild` script when it has one, and
   `vite build --base /<slug>/`. A built pin is cached, so only a moved pin rebuilds.

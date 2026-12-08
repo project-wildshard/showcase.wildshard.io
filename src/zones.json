@@ -14,6 +14,19 @@
       }
     },
     {
+      "slug": "mossgate",
+      "game": "Mossgate Hollow",
+      "zone": "Mossgate Hollow",
+      "repo": "Raynos/mossgate-clean-room",
+      "pin": "b8bb72d92b0e43003e445729c8a45eda228a41ca",
+      "version": 3,
+      "badge": "first build",
+      "made": {
+        "model": "Fable 5.2, with Opus helpers",
+        "session": "One Claude Code session, started 2026-11-30."
+      }
+    },
+    {
       "slug": "brasscap",
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
@@ -40,16 +53,16 @@
       }
     },
     {
-      "slug": "mossgate",
-      "game": "Mossgate Hollow",
-      "zone": "Mossgate Hollow",
-      "repo": "Raynos/mossgate-clean-room",
-      "pin": "b8bb72d92b0e43003e445729c8a45eda228a41ca",
+      "slug": "driftwood",
+      "game": "Driftwood Isle",
+      "zone": "Driftwood Isle",
+      "repo": "Raynos/driftwood-clean-room",
+      "pin": "1151cc48d360ce4bce7b07f7d9c935cb654b583f",
       "version": 2,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session, started 2026-11-30."
+        "session": "One Claude Code session."
       }
     },
     {
@@ -71,19 +84,6 @@
       "zone": "Sky Reach",
       "repo": "Raynos/sky-reach-clean-room",
       "pin": "43069396e9678deadd7dd41cf763363467900307",
-      "version": 1,
-      "badge": "first build",
-      "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
-      }
-    },
-    {
-      "slug": "driftwood",
-      "game": "Driftwood Isle",
-      "zone": "Driftwood Isle",
-      "repo": "Raynos/driftwood-clean-room",
-      "pin": "1151cc48d360ce4bce7b07f7d9c935cb654b583f",
       "version": 1,
       "badge": "first build",
       "made": {
