@@ -18,7 +18,7 @@
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
       "repo": "Raynos/brasscap-clean-room",
-      "pin": "afcb50d6c2893036b063ecb169bf592719f08c59",
+      "pin": "56b70587b60208bb0f40004b734a9d4bf77eb45d",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -44,7 +44,7 @@
       "game": "Mossgate Hollow",
       "zone": "Mossgate Hollow",
       "repo": "Raynos/mossgate-clean-room",
-      "pin": "7d734bd6b7e7a763d1af70383ff4a8f5cde1ac5d",
+      "pin": "230656e91bcaec29775c4266baea0d04e366e0eb",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -83,7 +83,7 @@
       "game": "Driftwood Isle",
       "zone": "Driftwood Isle",
       "repo": "Raynos/driftwood-clean-room",
-      "pin": "7b39715f12cbc21efdb71216b1314864be08f7bd",
+      "pin": "33bc6f7b3cc21f92b3d61784e8e786b3999dba9c",
       "version": 1,
       "badge": "first build",
       "made": {
