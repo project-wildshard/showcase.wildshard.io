@@ -57,7 +57,7 @@
       "game": "Driftwood Isle",
       "zone": "Driftwood Isle",
       "repo": "Raynos/driftwood-clean-room",
-      "pin": "9a82097f23e3f29ba97bedcd56cfc0225a4eea02",
+      "pin": "6a298f682d332117603d59272b242df27fd76781",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -70,7 +70,7 @@
       "game": "Signal Dunes",
       "zone": "Signal Dunes",
       "repo": "Raynos/signal-dunes-clean-room",
-      "pin": "dc35f73a7c90f7185e8d33d6ba66927810d8f8ca",
+      "pin": "080ac796ed0307e1e8ad1cfc4fb0d14ffe06dcf6",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -83,7 +83,7 @@
       "game": "Sky Reach",
       "zone": "Sky Reach",
       "repo": "Raynos/sky-reach-clean-room",
-      "pin": "0530a0b1fca8a37a1156873ba1ba50b9cc55c262",
+      "pin": "f68e45a3605b5c9df81ac24093de3b025cbe9a23",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -96,7 +96,7 @@
       "game": "Nalati Grasslands",
       "zone": "Nalati Grasslands",
       "repo": "Raynos/nalati-clean-room",
-      "pin": "e09e41b80955fa1339293b14db444d1d8ce1c884",
+      "pin": "dcd29619264a68583eb5e29c6e99d0701ebff403",
       "version": 1,
       "badge": "first build",
       "made": {
@@ -109,7 +109,7 @@
       "game": "Nine Dragon Stack",
       "zone": "Nine Dragon Stack",
       "repo": "Raynos/nine-dragon-clean-room",
-      "pin": "ac07246c53770f066eb972992624c9ded8d54134",
+      "pin": "a731e05efc820ed2eb410ddde43d0a9728faa2a4",
       "version": 1,
       "badge": "first build",
       "made": {
