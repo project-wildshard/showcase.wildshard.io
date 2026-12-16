@@ -26,7 +26,7 @@ test('the manifest lists nine zones, the Showcase first, each built zone pinned'
   )
 })
 
-test('the manifest holds the versions Jake named: Cratefall and Mossgate V3; Brasscap, Pine Hollow, Driftwood and Signal Dunes V2; the rest V1', async (): Promise<void> => {
+test('the manifest holds the versions Jake named: Cratefall and Mossgate V3; Brasscap, Pine Hollow, Driftwood, Signal Dunes and Nalati V2; the rest V1', async (): Promise<void> => {
   const zones = await loadZones()
   assert.deepEqual(
     Object.fromEntries(
@@ -43,7 +43,7 @@ test('the manifest holds the versions Jake named: Cratefall and Mossgate V3; Bra
       driftwood: 2,
       'signal-dunes': 2,
       'sky-reach': 1,
-      nalati: 1,
+      nalati: 2,
       'nine-dragon': 1,
     },
   )

@@ -79,12 +79,12 @@
       }
     },
     {
-      "slug": "sky-reach",
-      "game": "Sky Reach",
-      "zone": "Sky Reach",
-      "repo": "Raynos/sky-reach-clean-room",
-      "pin": "ad83760426dbecd8e15abc7e2ac0d91102e0fb86",
-      "version": 1,
+      "slug": "nalati",
+      "game": "Nalati Grasslands",
+      "zone": "Nalati Grasslands",
+      "repo": "Raynos/nalati-clean-room",
+      "pin": "f2da675b621bf2ea17cf9d098e9371d29a2caf31",
+      "version": 2,
       "badge": "first build",
       "made": {
         "model": "Fable 5.2, with Opus helpers",
@@ -92,11 +92,11 @@
       }
     },
     {
-      "slug": "nalati",
-      "game": "Nalati Grasslands",
-      "zone": "Nalati Grasslands",
-      "repo": "Raynos/nalati-clean-room",
-      "pin": "f2da675b621bf2ea17cf9d098e9371d29a2caf31",
+      "slug": "sky-reach",
+      "game": "Sky Reach",
+      "zone": "Sky Reach",
+      "repo": "Raynos/sky-reach-clean-room",
+      "pin": "ad83760426dbecd8e15abc7e2ac0d91102e0fb86",
       "version": 1,
       "badge": "first build",
       "made": {
