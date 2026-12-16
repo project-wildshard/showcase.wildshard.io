@@ -26,9 +26,12 @@ function holdings(library: Readonly<Library>): string {
     (sum, item): number => sum + item.clips.length,
     NONE,
   )
-  const trailers = [library.short, library.long].filter(
-    (cut): boolean => cut.landscape !== undefined || cut.portrait !== undefined,
-  ).length
+  const trailers =
+    library.cuts ??
+    [library.short, library.long].filter(
+      (cut): boolean =>
+        cut.landscape !== undefined || cut.portrait !== undefined,
+    ).length
   return [
     plural(stills, 'still'),
     plural(clips, 'clip'),

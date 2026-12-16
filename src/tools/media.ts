@@ -64,10 +64,12 @@ interface Library {
   /** "The game in one paragraph", as markdown. */
   readonly intro: string
   readonly sections: readonly Section[]
-  /** The 15 s cut, which the site loops, and the 30 s cut, which plays on a press. */
+  /** The shortest cut, which the site loops, and the main (else the longest) cut, which plays on a press. */
   readonly short: Trailer
   readonly long: Trailer
-  /** The first paragraph about the 30 s cut, when the trailer README has one. */
+  /** How many trailers the library holds, each counted once over its shapes; unset counts short and long. */
+  readonly cuts?: number
+  /** The first paragraph about the cut that plays on a press, when the trailer README has one. */
   readonly trailerText?: string
 }
 
@@ -174,11 +176,15 @@ function captionOf(lines: readonly string[]): Caption {
   return caption
 }
 
-/** Splits markdown into its `## ` blocks: each heading and the lines under it. */
-function blocksOf(markdown: string): readonly Block[] {
+const H2 = /^## (?<title>.+?)\s*$/u
+const H2_OR_H3 = /^#{2,3} (?<title>.+?)\s*$/u
+
+/** Splits markdown into its `## ` blocks (and its `### ` ones when `deep`): each heading and the lines under it. */
+function blocksOf(markdown: string, deep = false): readonly Block[] {
+  const headings = deep ? H2_OR_H3 : H2
   const blocks: { title: string; lines: string[] }[] = []
   for (const line of markdown.split('\n')) {
-    const heading = /^## (?<title>.+?)\s*$/u.exec(line)?.groups?.['title']
+    const heading = headings.exec(line)?.groups?.['title']
     if (heading === undefined) {
       blocks.at(-ONE)?.lines.push(line)
     } else {
@@ -225,10 +231,12 @@ function introOf(top: string): string {
   return block === undefined ? '' : block.lines.join('\n').trim()
 }
 
-/** The first plain paragraph under the trailer README's 30 s heading. */
-function trailerTextOf(markdown: string): string | undefined {
-  const block = blocksOf(markdown).find((each): boolean =>
-    /30\s*s/u.test(each.title),
+/** The first plain paragraph under the trailer README's heading for a cut of `seconds` s. */
+function trailerTextOf(markdown: string, seconds: number): string | undefined {
+  const length = new RegExp(String.raw`\b${String(seconds)}\s*s\b`, 'u')
+  // A cut may sit under a `###` (Driftwood's "Main, 45 s" under "Three more").
+  const block = blocksOf(markdown, true).find((each): boolean =>
+    length.test(each.title),
   )
   return (block?.lines.join('\n') ?? '')
     .split(/\n\s*\n/u)

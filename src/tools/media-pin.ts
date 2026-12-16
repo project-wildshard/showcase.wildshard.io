@@ -12,7 +12,8 @@ import type { PlayableZone } from './zones.ts'
 
 const MEDIA_DIR = 'docs/media'
 const LIBRARY_FILE = 'library.json'
-const LIBRARY_VERSION = 2
+// 3: trailer cuts by any name, the shortest looped and main (else the longest) on a press (A14).
+const LIBRARY_VERSION = 3
 const JSON_INDENT = 2
 
 /** A zone's media at its pin: the library, the files it shows, and the folder they sit in (`<dir>/<file>`). */

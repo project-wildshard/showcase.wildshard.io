@@ -52,19 +52,21 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   pinning a new game stays a hand step, once Jake says it is ready. Badges and frames stay hand-set (the cleanroom
   saga owns them).
 - Media (SHOWCASE-MEDIA, `project/archive/2026-12-01-opus-showcase-media-PLAN.md`): each clean room keeps a library
-  in `docs/media/` (a README per section, the stills and clips, `trailer/` with 15 s and 30 s cuts).
+  in `docs/media/` (a README per section, the stills and clips, `trailer/` with its cuts,
+  `<stem>-<seconds>s.mp4` and a `-portrait` twin).
   `src/tools/media-pin.ts` exports that folder from the pin with `git archive` into the pin cache;
   `src/tools/library.ts` and `media.ts` read its READMEs into sections, items, captions and trailers. The build copies
   every file as it is (no re-encoding) to `/media/<slug>/<pin7>/<path>` on the same Worker, writes `_headers` so
   `/media/*` is cached a year (the pin is in the path), and fails over the Worker's 25 MiB a file or 20,000 files a
   version (`src/tools/publish.ts`). No R2.
-- A zone with a library: the hero loops its 15 s trailer muted (portrait on a tall screen), "Watch the trailer" opens
-  the 30 s cut muted with controls, then the game in one paragraph and a gallery per section with the library's
+- A zone with a library: the hero loops its shortest trailer cut muted (portrait on a tall screen), "Watch the
+  trailer" opens the cut named `main`, else the longest, muted with controls (`src/tools/trailers.ts`; a tie goes to
+  the cut the trailer README names first; Jake, 2026-12-16, A14), then the game in one paragraph and a gallery per section with the library's
   captions (`src/tools/zone-media.ts`, tiles in `gallery.ts`); the zone description folds under them. A shot taken
   three times (`<name>-p`, `-l`, `-d`, the rooms' three-view re-shoot; `src/tools/takes.ts`) shows all three takes
   in one row at one height on a wide screen and the take that matches a phone's orientation on a phone, the lightbox
   holding the rest; any other item shows its first still. Home cards lead with the first wide golden still (its
-  desktop take when it has three) and play the 15 s cut muted under a mouse (`src/tools/card-media.ts`).
+  desktop take when it has three) and play the shortest cut muted under a mouse (`src/tools/card-media.ts`).
 - The page script is `src/site/client/*.ts`; `src/tools/client.ts` strips its types with Node into `/client/*.js`.
   It plays every video muted, clips only while on screen, nothing under reduced motion or Data Saver, and runs the
   trailer dialog and the lightbox.

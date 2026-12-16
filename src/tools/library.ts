@@ -16,6 +16,7 @@ import {
   titleOf,
   trailerTextOf,
 } from './media.ts'
+import { loopOf, mainOf, reelsOf } from './trailers.ts'
 
 import type {
   Block,
@@ -28,11 +29,11 @@ import type {
   Still,
   Trailer,
 } from './media.ts'
+import type { Reel } from './trailers.ts'
 
 const NONE = 0
 const STILL = /\.(?:jpe?g|png|webp)$/iu
 const VIDEO = /\.mp4$/iu
-const CUT = /-(?<length>15|30)s(?<portrait>-portrait)?\.mp4$/u
 const FIRST_SECTIONS: readonly string[] = ['golden', 'clips']
 const LATER = 99
 
@@ -236,21 +237,13 @@ async function cutOf(reader: Reader, file: string): Promise<Cut | undefined> {
   return poster === undefined ? { video } : { video, poster }
 }
 
-async function trailerOf(
-  reader: Reader,
-  names: readonly string[],
-  length: string,
-): Promise<Trailer> {
+async function trailerOf(reader: Reader, reel?: Reel): Promise<Trailer> {
   const trailer: Record<string, Cut> = {}
-  for (const name of names) {
-    const match = CUT.exec(name)?.groups
-    if (match?.['length'] === length) {
-      const shape = match['portrait'] === undefined ? 'landscape' : 'portrait'
-      // oxlint-disable-next-line eslint/no-await-in-loop -- two files at most
-      const cut = await cutOf(reader, `trailer/${name}`)
-      if (cut !== undefined) {
-        trailer[shape] = cut
-      }
+  for (const [shape, name] of Object.entries(reel?.files ?? {})) {
+    // oxlint-disable-next-line eslint/no-await-in-loop -- two files at most
+    const cut = await cutOf(reader, `trailer/${name}`)
+    if (cut !== undefined) {
+      trailer[shape] = cut
     }
   }
   return trailer
@@ -270,14 +263,18 @@ async function sectionsOf(
 
 async function trailersOf(
   reader: Reader,
-): Promise<Pick<Library, 'short' | 'long' | 'trailerText'>> {
-  const names = await reader.names('trailer')
-  const short = await trailerOf(reader, names, '15')
-  const long = await trailerOf(reader, names, '30')
-  const text = trailerTextOf((await reader.text('trailer/README.md')) ?? '')
+): Promise<Pick<Library, 'short' | 'long' | 'cuts' | 'trailerText'>> {
+  const readme = (await reader.text('trailer/README.md')) ?? ''
+  const reels = reelsOf(await reader.names('trailer'), readme)
+  const main = mainOf(reels)
+  const short = await trailerOf(reader, loopOf(reels))
+  const long = await trailerOf(reader, main)
+  const text =
+    main === undefined ? undefined : trailerTextOf(readme, main.seconds)
+  const cuts = reels.length
   return text === undefined
-    ? { short, long }
-    : { short, long, trailerText: text }
+    ? { short, long, cuts }
+    : { short, long, cuts, trailerText: text }
 }
 
 /** Reads the library at `root` (the folder holding `docs/media/`'s files), or undefined without one. */

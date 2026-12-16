@@ -232,7 +232,7 @@ test('a clip carries its poster and its unlisted landscape take', (): void => {
   )
 })
 
-test('the trailers: both cuts in both shapes, a poster where there is one, and the 30 s words', (): void => {
+test('the trailers: the 15 s loops and the 30 s plays, in both shapes, a poster where there is one, and the 30 s words', (): void => {
   assert.equal(library.short.landscape?.video, 'trailer/game-15s.mp4')
   assert.equal(library.short.portrait?.poster?.height, 1920)
   assert.equal(library.long.portrait?.video, 'trailer/game-30s-portrait.mp4')
