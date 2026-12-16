@@ -25,3 +25,9 @@
   under a `###`, so the caption lookup reads `###` headings as well.
 - `LIBRARY_VERSION` 2 -> 3, so every cached `library.json` (local and
   CI) is read again under the new rules.
+- Leftover: the daily bump's own commits run no CI (a push with the
+  workflow token starts no workflow), which is why this sat red from
+  12-09's Mossgate bump to the next human push. Queued as plan PB,
+  `docs/plans-jake/0review-2026-12-16-opus-pin-bump-runs-ci-PLAN.md`,
+  ready for Jake's review rather than built: it changes ci.yml for every
+  run and can only be proven on a day with a bump.
