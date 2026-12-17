@@ -74,8 +74,8 @@
       "version": 2,
       "badge": "first build",
       "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
+        "model": "V2: Astra. V1: Fable 5.2, with Opus helpers.",
+        "session": "V2: an Astra build. V1: one Claude Code session."
       }
     },
     {
@@ -100,8 +100,8 @@
       "version": 2,
       "badge": "first build",
       "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
+        "model": "V2: Astra, with GPT-6.2 Sol helpers. V1: Fable 5.2, with Opus helpers.",
+        "session": "V2: an Astra lead on graphics and Sol teammates on logic, in Codex. V1: one Claude Code session."
       }
     },
     {
