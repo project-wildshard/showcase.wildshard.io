@@ -27,9 +27,8 @@ Jake: "Can you update all the media & trailers on the showcase website with the 
   asleep."), the millrace (main 13.0 s), the Burning Arc (action 5.35 s, just after "Hold the flame." fades; its last
   0.4 s is the greatsword's heavy on two rams, the next shot), Old Hush (main 29.9 s), and the grid's card from
   main 40.0 s. Frame counts and sounds are unchanged, so the beat, whooshes and booms land where they did.
-- The run used a copy of `cut.mjs` with the file name per room instead of a fixed `-30s` (so one room can name two
-  cuts). The shard-showcase script is untouched; a next re-cut needs this change, or it stops at "no trailer" for
-  Mossgate:
+- The cut names each room's file instead of a fixed `-30s` (so one room can name two cuts); without it the script
+  stops at "no trailer" for Mossgate. Landed in shard-showcase as `cd5da4e6`, so the next re-cut runs from there:
 
 ```diff
 -  moss: ['mossgate-clean-room', 'mossgate', 25.0],
