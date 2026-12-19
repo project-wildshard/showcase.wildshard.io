@@ -1,4 +1,4 @@
-// The home page's trailer (SITE-TRAILER ST6): the nine-room cut behind a "Watch the trailer" button in the intro, so the
+// The home page's trailer (SITE-TRAILER ST6): the 60 s reel behind a "Watch the trailer" button in the intro, so the
 // zone cards stay above the fold (Jake, 2026-12-01). The button opens the cut in the same dialog a zone page uses for
 // its own trailer; the page script (client/site.ts) opens it and starts it muted, and the player's controls add sound.
 import { esc } from './html.ts'
@@ -24,7 +24,7 @@ function reelDialog(trailer: TrailerLinks | undefined): string {
   return `<dialog class="trailer" aria-label="Wildshard Showcase trailer">
 <button type="button" class="close" data-close aria-label="Close">×</button>
 <video controls muted playsinline preload="none" poster="${esc(trailer.poster)}" src="${esc(trailer.video)}"></video>
-<p>Every zone in 45 seconds. Each shot is one of the games on this page.</p>
+<p>Eight worlds in 60 seconds. Each shot is one of the games on this page.</p>
 </dialog>
 `
 }

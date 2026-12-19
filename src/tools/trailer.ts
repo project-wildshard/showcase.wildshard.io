@@ -1,4 +1,4 @@
-// The home page's trailer (SITE-TRAILER ST2): the nine-room hype cut, too big for git (blobs over 1 MB are refused),
+// The home page's trailer (SITE-TRAILER ST2): the 60 s reel of eight worlds, too big for git (blobs over 1 MB are refused),
 // so a release asset of this repo pinned by tag and sha256 in src/trailer.json. Each file downloads once into the
 // pin cache and is checked against its hash; a mismatch fails the build. The site serves it under
 // /media/trailer/<id>/, where the Worker answers byte ranges and the hash in the path makes it safe to cache for good.
