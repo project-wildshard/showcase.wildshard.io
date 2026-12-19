@@ -1,5 +1,5 @@
-// A zone page's media (SHOWCASE-MEDIA SM4), from the zone's library at its pin: the hero's looping 15 s trailer
-// (portrait on a tall screen, landscape on a wide one), the 30 s trailer in a dialog, the game in one paragraph, and
+// A zone page's media (SHOWCASE-MEDIA SM4), from the zone's library at its pin: the hero's looping trailer
+// (portrait on a tall screen when the zone has that cut, else landscape), the main trailer in a dialog, the game in one paragraph, and
 // one gallery per library section with its captions. site.js plays clips while on screen and opens the lightbox from
 // the JSON this writes; without it every tile still links to its file.
 import { fileUrl, gallery, isWide } from './gallery.ts'
@@ -69,7 +69,7 @@ function sources(
     : `${tall}<source src="${fileUrl(media.base, main.video)}" type="video/mp4">`
 }
 
-/** The hero's backdrop: the 15 s cut, muted and looped, over its poster. site.js starts it. */
+/** The hero's backdrop: the library's loop, muted and looped, over its poster. site.js starts it. */
 function heroMedia(view: Readonly<ZoneView>): string {
   const { media } = view
   if (media === undefined) {
@@ -87,14 +87,14 @@ function hasLong(library: Readonly<Library>): boolean {
   )
 }
 
-/** The button that opens the 30 s trailer, when there is one. */
+/** The button that opens the main trailer, when there is one. */
 function watchButton(view: Readonly<ZoneView>): string {
   return view.media === undefined || !hasLong(view.media.library)
     ? ''
     : '<button type="button" class="watch" data-trailer>Watch the trailer</button>'
 }
 
-/** The 30 s trailer in a dialog: muted at first, with the player's own controls for sound. */
+/** The main trailer in a dialog: muted at first, with the player's own controls for sound. */
 function trailerDialog(view: Readonly<ZoneView>): string {
   const { media } = view
   if (media === undefined || !hasLong(media.library)) {

@@ -16,7 +16,7 @@ import {
   titleOf,
   trailerTextOf,
 } from './media.ts'
-import { loopOf, mainOf, reelsOf } from './trailers.ts'
+import { loopOf, mainOf, pressOf, reelsOf } from './trailers.ts'
 
 import type {
   Block,
@@ -29,7 +29,7 @@ import type {
   Still,
   Trailer,
 } from './media.ts'
-import type { Reel } from './trailers.ts'
+import type { Shapes } from './trailers.ts'
 
 const NONE = 0
 const STILL = /\.(?:jpe?g|png|webp)$/iu
@@ -225,21 +225,22 @@ async function sectionOf(
     : [{ key, title: titleOf(markdown, key), blurb, items }]
 }
 
+/** One file of a cut with the cut's own poster, which its web and loop copies share. */
 async function cutOf(reader: Reader, file: string): Promise<Cut | undefined> {
   const video = await reader.video(file)
   if (video === undefined) {
     return undefined
   }
   const poster = await reader.still(
-    file.replace(/\.mp4$/u, '-poster.jpg'),
+    file.replace(/(?:-web|-loop)?\.mp4$/u, '-poster.jpg'),
     'Trailer poster',
   )
   return poster === undefined ? { video } : { video, poster }
 }
 
-async function trailerOf(reader: Reader, reel?: Reel): Promise<Trailer> {
+async function trailerOf(reader: Reader, files: Shapes): Promise<Trailer> {
   const trailer: Record<string, Cut> = {}
-  for (const [shape, name] of Object.entries(reel?.files ?? {})) {
+  for (const [shape, name] of Object.entries(files)) {
     // oxlint-disable-next-line eslint/no-await-in-loop -- two files at most
     const cut = await cutOf(reader, `trailer/${name}`)
     if (cut !== undefined) {
@@ -268,7 +269,7 @@ async function trailersOf(
   const reels = reelsOf(await reader.names('trailer'), readme)
   const main = mainOf(reels)
   const short = await trailerOf(reader, loopOf(reels))
-  const long = await trailerOf(reader, main)
+  const long = await trailerOf(reader, pressOf(main))
   const text =
     main === undefined ? undefined : trailerTextOf(readme, main.seconds)
   const cuts = reels.length

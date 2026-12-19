@@ -6,9 +6,10 @@ import { loadZones } from '../tools/zones.ts'
 import type { Locator, Page } from '@playwright/test'
 
 // SHOWCASE-MEDIA SM8: each zone page with a media library, in headless Chromium and in headless WebKit held upright at
-// 402 x 874. Its hero picks the portrait trailer on the phone and the landscape one on a wide screen, every picture and
-// video it names answers 200, every video is muted, the page never scrolls sideways, and the lightbox opens, steps and
-// closes. No test unmutes anything. Playback is checked only where the browser plays H.264 (Linux builds may not).
+// 402 x 874. Its hero picks the portrait trailer on the phone, where the zone has one, and the landscape one elsewhere;
+// every picture and video it names answers 200, every video is muted, the page never scrolls sideways, and the lightbox
+// opens, steps and closes. No test unmutes anything. Playback is checked only where the browser plays H.264 (Linux
+// builds may not).
 const ALL = await loadZones()
 const ZONES = ALL.filter((zone): boolean => zone.badge !== 'placeholder')
 const OK = 200
@@ -58,7 +59,8 @@ async function expectFits(page: Page): Promise<void> {
   expect(width).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0)
 }
 
-/** The hero plays the portrait cut on the phone and the landscape cut elsewhere, where the browser plays H.264. */
+/** The hero plays the zone's portrait cut, when it has one, on the phone and the landscape cut elsewhere, where the
+ * browser plays H.264. */
 async function expectHeroCut(page: Page, phone: boolean): Promise<void> {
   if (!(await canPlayMp4(page))) {
     return
@@ -68,7 +70,8 @@ async function expectHeroCut(page: Page, phone: boolean): Promise<void> {
   const source = await hero.evaluate(
     (video: HTMLVideoElement): string => video.currentSrc,
   )
-  expect(source.includes('-portrait.mp4')).toBe(phone)
+  const portraits = await hero.locator('source[src$="-portrait.mp4"]').count()
+  expect(source.includes('-portrait.mp4')).toBe(phone && portraits > 0)
 }
 
 async function expectAllMuted(page: Page): Promise<void> {

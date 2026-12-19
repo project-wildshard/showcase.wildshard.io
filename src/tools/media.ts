@@ -64,10 +64,11 @@ interface Library {
   /** "The game in one paragraph", as markdown. */
   readonly intro: string
   readonly sections: readonly Section[]
-  /** The shortest cut, which the site loops, and the main (else the longest) cut, which plays on a press. */
+  /** The loop copy (else the shortest cut), which the site loops, and the main (else the longest) cut, its web copy
+   * when it has one, which plays on a press. */
   readonly short: Trailer
   readonly long: Trailer
-  /** How many trailers the library holds, each counted once over its shapes; unset counts short and long. */
+  /** How many trailers the library holds, each counted once over its shapes and copies; unset counts short and long. */
   readonly cuts?: number
   /** The first paragraph about the cut that plays on a press, when the trailer README has one. */
   readonly trailerText?: string

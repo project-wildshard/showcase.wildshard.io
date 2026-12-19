@@ -53,20 +53,27 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   saga owns them).
 - Media (SHOWCASE-MEDIA, `project/archive/2026-12-01-opus-showcase-media-PLAN.md`): each clean room keeps a library
   in `docs/media/` (a README per section, the stills and clips, `trailer/` with its cuts,
-  `<stem>-<seconds>s.mp4` and a `-portrait` twin).
+  `<stem>-<seconds>s.mp4`, each with its `<cut>-poster.jpg`). A cut may have a `-portrait` twin with its own poster, and
+  two copies made for this site that use the cut's poster: `-web.mp4` (with sound, under the 25 MiB cap) and
+  `-loop.mp4` (silent, no title card).
   `src/tools/media-pin.ts` exports that folder from the pin with `git archive` into the pin cache;
   `src/tools/library.ts` and `media.ts` read its READMEs into sections, items, captions and trailers. The build copies
   every file as it is (no re-encoding) to `/media/<slug>/<pin7>/<path>` on the same Worker, writes `_headers` so
   `/media/*` is cached a year (the pin is in the path), and fails over the Worker's 25 MiB a file or 20,000 files a
-  version (`src/tools/publish.ts`). No R2.
-- A zone with a library: the hero loops its shortest trailer cut muted (portrait on a tall screen), "Watch the
-  trailer" opens the cut named `main`, else the longest, muted with controls (`src/tools/trailers.ts`; a tie goes to
-  the cut the trailer README names first; Jake, 2026-12-16, A14), then the game in one paragraph and a gallery per section with the library's
+  version (`src/tools/publish.ts`). No R2. Only the trailer files a page plays are published, so a master over the cap is
+  fine once it has a `-web` copy; without one the build fails and names it.
+- A zone with a library: the hero loops its `-loop` copy muted, else its shortest trailer cut; "Watch the trailer" opens
+  the cut named `main`, else the longest, muted with controls, playing its `-web` copy when it has one
+  (`src/tools/trailers.ts`; a tie goes to the cut the trailer README names first; Jake, A14 and A17). A tall screen
+  gets a cut's portrait twin where there is one, else the landscape file: cropped to its middle in the hero, whole in
+  the dialog. The words under the trailer are the first plain paragraph under the trailer README's first heading that
+  names the cut's length ("30 s"), shown to visitors as they are. Then the game in one paragraph and a gallery per section with the library's
   captions (`src/tools/zone-media.ts`, tiles in `gallery.ts`); the zone description folds under them. A shot taken
   three times (`<name>-p`, `-l`, `-d`, the rooms' three-view re-shoot; `src/tools/takes.ts`) shows all three takes
   in one row at one height on a wide screen and the take that matches a phone's orientation on a phone, the lightbox
   holding the rest; any other item shows its first still. Home cards lead with the first wide golden still (its
-  desktop take when it has three) and play the shortest cut muted under a mouse (`src/tools/card-media.ts`).
+  desktop take when it has three) and play the hero's landscape loop muted under a mouse (`src/tools/card-media.ts`); their "N trailers" counts a cut and
+  its twins once.
 - The page script is `src/site/client/*.ts`; `src/tools/client.ts` strips its types with Node into `/client/*.js`.
   It plays every video muted, clips only while on screen, nothing under reduced motion or Data Saver, and runs the
   trailer dialog and the lightbox.
