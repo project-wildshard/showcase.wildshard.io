@@ -26,6 +26,8 @@ interface Zone {
   readonly pin?: string
   /** Which version of the game the pin is (1 for V1); absent for a placeholder. */
   readonly version?: number
+  /** Why the daily bump leaves the pin where it is; absent when it may move. */
+  readonly held?: string
   /** A placeholder's description, relative to the repo root. */
   readonly description?: string
   readonly made?: Made
@@ -113,6 +115,7 @@ function builtOf(base: Zone, raw: Fields): Zone {
     pin: text(raw, 'pin', SHA),
     version: versionOf(base.slug, raw['version']),
     made: madeOf(base.slug, raw['made']),
+    ...('held' in raw && { held: text(raw, 'held') }),
   }
 }
 

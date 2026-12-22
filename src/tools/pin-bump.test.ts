@@ -115,6 +115,19 @@ test('a new commit whose boot logs an error leaves the pin and says why', async 
   assert.equal(refused.manifest, manifest(good))
 })
 
+test('a held zone keeps its pin though a clean commit is waiting, and says why', async (): Promise<void> => {
+  const pinned = await commitGame('<canvas></canvas><p>finished</p>')
+  await commitGame('<canvas></canvas><p>next version, half built</p>')
+  const source = manifest(pinned).replace(
+    '"version": 1,',
+    '"held": "V2 is being built",\n      "version": 1,',
+  )
+  const held = await bumpAll(source, steps)
+  assert.equal(held.results.at(0)?.outcome, 'held')
+  assert.equal(held.results.at(0)?.reason, 'V2 is being built')
+  assert.equal(held.manifest, source)
+})
+
 test('a placeholder whose clean room exists is named; one with none is not', async (): Promise<void> => {
   const source = JSON.stringify({
     zones: [

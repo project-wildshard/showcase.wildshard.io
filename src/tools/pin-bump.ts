@@ -1,6 +1,6 @@
 // The daily pin bump (meta showcase plan SC8, J542 (6)). For each playable zone: read its clean room's main; when it
 // moved, build the new commit and boot it headless; on a clean boot move the zone's pin in src/zones.json, on a boot
-// error leave the pin and say why. `.github/workflows/pin-bump.yml` runs it daily, then commits and redeploys.
+// error leave the pin and say why. A zone with `held` keeps its pin until that line goes. `.github/workflows/pin-bump.yml` runs it daily, then commits and redeploys.
 // `node src/tools/pin-bump.ts [--write] [--summary <file>]` prints one line per zone, and one per placeholder whose
 // clean room exists; --write saves src/zones.json.
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
@@ -32,8 +32,8 @@ interface BumpResult {
   readonly slug: string
   readonly from: string
   readonly to: string
-  readonly outcome: 'current' | 'bumped' | 'refused'
-  /** Why a bump was refused: the build or boot errors. */
+  readonly outcome: 'current' | 'bumped' | 'refused' | 'held'
+  /** Why a bump was refused (the build or boot errors), or why the zone is held. */
   readonly reason?: string
 }
 
@@ -63,6 +63,15 @@ async function bumpZone(
   const head = await steps.head(zone)
   if (head === zone.pin) {
     return { slug: zone.slug, from: zone.pin, to: head, outcome: 'current' }
+  }
+  if (zone.held !== undefined) {
+    return {
+      slug: zone.slug,
+      from: zone.pin,
+      to: head,
+      outcome: 'held',
+      reason: zone.held,
+    }
   }
   const errors = await tryCommit(zone, head, steps)
   if (errors.length > START) {
@@ -113,6 +122,9 @@ function describe(result: BumpResult): string {
     }
     case 'refused': {
       return `${result.slug}: kept ${short(result.from)}; ${short(result.to)} refused: ${result.reason ?? ''}`
+    }
+    case 'held': {
+      return `${result.slug}: held at ${short(result.from)} (main ${short(result.to)}): ${result.reason ?? ''}`
     }
     default: {
       return result.slug
