@@ -27,6 +27,19 @@
       }
     },
     {
+      "slug": "driftwood",
+      "game": "Driftwood Isle",
+      "zone": "Driftwood Isle",
+      "repo": "Raynos/driftwood-clean-room",
+      "pin": "3ebd71458dde1e8442d1935c8f6f7c4d386085f8",
+      "version": 3,
+      "badge": "first build",
+      "made": {
+        "model": "V3: Opus 5.6. V1 and V2: Fable 5.2, with Opus helpers.",
+        "session": "V3: one Claude Code session with Opus subagents, on 2026-12-22. V1 and V2: Claude Code sessions."
+      }
+    },
+    {
       "slug": "brasscap",
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
@@ -50,19 +63,6 @@
       "made": {
         "model": "Fable 5.2",
         "session": "One Claude Code session, started 2026-11-29."
-      }
-    },
-    {
-      "slug": "driftwood",
-      "game": "Driftwood Isle",
-      "zone": "Driftwood Isle",
-      "repo": "Raynos/driftwood-clean-room",
-      "pin": "3ebd71458dde1e8442d1935c8f6f7c4d386085f8",
-      "version": 2,
-      "badge": "first build",
-      "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session."
       }
     },
     {
