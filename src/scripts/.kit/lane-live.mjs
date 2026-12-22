@@ -30,7 +30,7 @@ export function processCwds() {
     } catch { return null; }
   }
   const found = spawnSync('lsof', ['-nP', '-w', '-d', 'cwd', '-Fn'], {
-    cwd: '/', encoding: 'utf8', timeout: 2000, maxBuffer: 64 * 1024 * 1024,
+    cwd: '/', encoding: 'utf8', timeout: 10_000, maxBuffer: 64 * 1024 * 1024,
   });
   if (found.error || found.signal || found.status !== 0) return null;
   return found.stdout.split('\n').filter(line => line.startsWith('n')).map(line => line.slice(1));

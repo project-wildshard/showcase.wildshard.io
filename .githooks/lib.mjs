@@ -140,7 +140,7 @@ export function report(title, problems) {
 export function peers(env = process.env) {
   const script = '.agents/hooks/peers.sh';
   if (env.SKIP_PEERS === '1' || !existsSync(script)) return [];
-  const out = spawnSync('bash', [script], { encoding: 'utf8', timeout: 5000 }).stdout ?? '';
+  const out = spawnSync('bash', [script], { encoding: 'utf8', timeout: 20_000 }).stdout ?? '';
   return out.split('\n').filter(Boolean).map((line) => {
     const [terminal = '?', status = '?', goal = '-', where = 'main'] = line.split('\t');
     return { terminal, status, goal: goal === '-' ? '(no goal set)' : goal, where };
