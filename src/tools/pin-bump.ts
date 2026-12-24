@@ -1,5 +1,5 @@
 // The daily pin bump (meta showcase plan SC8, J542 (6)). For each playable zone: read its clean room's main; when it
-// moved, build the new commit and boot it headless; on a clean boot move the zone's pin in src/zones.json, on a boot
+// moved, build the new commit and boot it headless; on a clean boot (and no published media file over the Worker's cap) move the zone's pin in src/zones.json, on a boot
 // error leave the pin and say why. A zone with `held` keeps its pin until that line goes. `.github/workflows/pin-bump.yml` runs it daily, then commits and redeploys.
 // `node src/tools/pin-bump.ts [--write] [--summary <file>]` prints one line per zone, and one per placeholder whose
 // clean room exists; --write saves src/zones.json.
@@ -7,7 +7,9 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { parseArgs } from 'node:util'
 
 import { bootBuild } from './boot.ts'
+import { mediaAt } from './media-pin.ts'
 import { buildAt, DEFAULT_CACHE, headOf, repoUrl } from './pins.ts'
+import { LIMITS, MIB, oversizedMedia } from './publish.ts'
 import { isPlayable, MANIFEST, parseZones } from './zones.ts'
 
 import type { PinnedBuild } from './pins.ts'
@@ -192,7 +194,19 @@ const REAL_STEPS: BumpSteps = {
   boot: async (
     built: PinnedBuild,
     zone: PlayableZone,
-  ): Promise<readonly string[]> => await bootBuild(built.dir, zone.slug),
+  ): Promise<readonly string[]> => {
+    const errors = await bootBuild(built.dir, zone.slug)
+    // A file over the Worker's cap fails the deploy for every zone, so its pin waits (12-23: a 25.3 MiB trailer).
+    const media = await mediaAt({ ...zone, pin: built.pin })
+    const over = media === undefined ? [] : await oversizedMedia(media)
+    return [
+      ...errors,
+      ...over.map(
+        (file): string =>
+          `media: ${file}, over the Worker's ${String(LIMITS.fileBytes / MIB)} MiB a file`,
+      ),
+    ]
+  },
 }
 
 if (process.argv[ARGV_SCRIPT] === import.meta.filename) {

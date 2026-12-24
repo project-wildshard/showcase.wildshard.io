@@ -79,6 +79,20 @@ function oversized(
   return over
 }
 
+/** Each file the library shows that is over the Worker's cap a file, with its size; a pin bump refuses a pin with any. */
+async function oversizedMedia(
+  media: Readonly<PinnedMedia>,
+  limits: Readonly<Limits> = LIMITS,
+): Promise<readonly string[]> {
+  const found = await Promise.all(
+    media.files.map(async (file): Promise<readonly [string, number]> => {
+      const info = await stat(path.join(media.dir, file))
+      return [file, info.size]
+    }),
+  )
+  return oversized(new Map(found), limits.fileBytes)
+}
+
 /** Fails when a file under `dir` or the number of files passes the Worker's limits; else the totals. */
 async function checkLimits(
   dir: string,
@@ -103,5 +117,13 @@ async function checkLimits(
   return { files: files.size, bytes }
 }
 
-export { checkLimits, LIMITS, mediaBase, MIB, publishMedia, writeHeaders }
+export {
+  checkLimits,
+  LIMITS,
+  mediaBase,
+  MIB,
+  oversizedMedia,
+  publishMedia,
+  writeHeaders,
+}
 export type { Limits, Totals }

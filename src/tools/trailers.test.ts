@@ -6,7 +6,7 @@ import { after, test } from 'node:test'
 
 import { holdings } from './card-media.ts'
 import { readLibrary } from './library.ts'
-import { checkLimits, publishMedia } from './publish.ts'
+import { checkLimits, oversizedMedia, publishMedia } from './publish.ts'
 
 import type { PinnedMedia } from './media-pin.ts'
 import type { Totals } from './publish.ts'
@@ -176,4 +176,10 @@ test('a master over the cap fails the build by name, unless it has a web copy', 
   )
   const totals = await publish(TWINS)
   assert.equal(totals.files, 2)
+})
+
+test('a pin bump finds a shown file over the cap, never the master', async (): Promise<void> => {
+  assert.deepEqual(await oversizedMedia(await libraryOf(TWINS), CAP), [])
+  const big = await libraryOf({ ...TWINS, [WEB]: 'a web copy too large' })
+  assert.deepEqual(await oversizedMedia(big, CAP), [`${WEB} (1 MiB)`])
 })
