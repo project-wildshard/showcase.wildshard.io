@@ -24,7 +24,7 @@ interface Zone {
   readonly repo?: string
   /** The full commit the site builds; absent for a placeholder. */
   readonly pin?: string
-  /** Which version of the game the pin is (1 for V1); absent for a placeholder. */
+  /** Which version of the game the pin is (1 for V1, 3.1 for V3.1); absent for a placeholder. */
   readonly version?: number
   /** Why the daily bump leaves the pin where it is; absent when it may move. */
   readonly held?: string
@@ -46,6 +46,8 @@ type Fields = Readonly<Record<string, unknown>>
 const SLUG = /^[a-z][a-z0-9-]*$/u
 const SHA = /^[0-9a-f]{40}$/u
 const REPO = /^[\w.-]+\/[\w.-]+$/u
+/** A version as its chip shows it: V3, or V3.1 for a point release (Jake, 2026-12-25: Brasscap). */
+const VERSION = /^\d+(?:\.\d)?$/u
 /** V1: a game's first version. */
 const FIRST_VERSION = 1
 
@@ -86,10 +88,13 @@ function text(fields: Fields, key: string, pattern?: Readonly<RegExp>): string {
 function versionOf(slug: string, value: unknown): number {
   if (
     typeof value !== 'number' ||
-    !Number.isInteger(value) ||
+    !VERSION.test(String(value)) ||
     value < FIRST_VERSION
   ) {
-    return fail(slug, 'version must be a whole number, 1 or more')
+    return fail(
+      slug,
+      'version must be 1 or more, with at most one decimal (3 or 3.1)',
+    )
   }
   return value
 }

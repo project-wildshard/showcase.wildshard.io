@@ -29,8 +29,8 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 ## How the site is built
 
 - `src/zones.json` lists the nine zones. A zone with a clean room names its repo (`Raynos/<slug>-clean-room`), the full
-  commit it is pinned to, its `version` (1 for V1; hand-set, like the badge), its badge and how it was made. A
-  placeholder names its description file in `src/zones/`. Each card shows its version chip, and the home page orders
+  commit it is pinned to, its `version` (1 for V1, 3.1 for V3.1; hand-set, like the badge), its badge and how it was
+  made. A placeholder names its description file in `src/zones/`. Each card shows its version chip, and the home page orders
   the cards highest version first, ties in manifest order (`src/tools/version.ts`; Jake, 2026-12-04). Moving a zone to
   a new version is one edit to its `version`; the file is kept in card order so it reads the way the page does.
   Versions are static and never follow a pin: when Jake asks to deploy a clean room's new work, set its `version`

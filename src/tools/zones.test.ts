@@ -10,11 +10,11 @@ function manifest(...zones: readonly unknown[]): string {
   return JSON.stringify({ zones })
 }
 
-test('the manifest lists nine zones, the Showcase first, each built zone pinned', async (): Promise<void> => {
+test('the manifest lists nine zones in card order, Brasscap first, each built zone pinned', async (): Promise<void> => {
   const zones = await loadZones()
   assert.equal(zones.length, 9)
-  assert.equal(zones.at(0)?.slug, 'showcase')
-  assert.equal(zones.at(0)?.game, 'Cratefall')
+  assert.equal(zones.at(0)?.slug, 'brasscap')
+  assert.equal(zones.at(0)?.game, 'Brasscap Mesa')
   for (const zone of zones) {
     assert.equal(isPlayable(zone), zone.badge !== 'placeholder', zone.slug)
   }
@@ -26,7 +26,7 @@ test('the manifest lists nine zones, the Showcase first, each built zone pinned'
   )
 })
 
-test('the manifest holds the versions Jake named: Cratefall, Mossgate and Driftwood V3; Brasscap, Pine Hollow, Signal Dunes, Nalati and Sky Reach V2; the rest V1', async (): Promise<void> => {
+test('the manifest holds the versions Jake named: Brasscap V3.1; Cratefall, Mossgate and Driftwood V3; Pine Hollow, Signal Dunes, Nalati and Sky Reach V2; the rest V1', async (): Promise<void> => {
   const zones = await loadZones()
   assert.deepEqual(
     Object.fromEntries(
@@ -38,7 +38,7 @@ test('the manifest holds the versions Jake named: Cratefall, Mossgate and Driftw
     {
       showcase: 3,
       mossgate: 3,
-      brasscap: 2,
+      brasscap: 3.1,
       'pine-hollow': 2,
       driftwood: 3,
       'signal-dunes': 2,
@@ -61,10 +61,11 @@ test('a built zone needs a repo, a full pin, a version and how it was made', ():
     made: MADE,
   }
   assert.equal(parseZones(manifest(zone)).length, 1)
-  for (const version of [undefined, 0, 1.5, '2']) {
+  assert.equal(parseZones(manifest({ ...zone, version: 3.1 })).length, 1)
+  for (const version of [undefined, 0, 0.5, 1.25, '2']) {
     assert.throws(
       (): readonly unknown[] => parseZones(manifest({ ...zone, version })),
-      /sky: version must be a whole number, 1 or more/u,
+      /sky: version must be 1 or more, with at most one decimal/u,
       String(version),
     )
   }
