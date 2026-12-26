@@ -107,16 +107,15 @@
     },
     {
       "slug": "nine-dragon",
-      "game": "Nine Dragon Stack",
-      "zone": "Nine Dragon Stack",
+      "game": "Nine Dragon",
+      "zone": "Nine Dragon",
       "repo": "Raynos/nine-dragon-clean-room",
-      "pin": "9937660deaff3a622a5fb3a6d427fd179a34c9f1",
-      "held": "V2 is being built on main and has no media yet; Jake says when it goes up",
-      "version": 1,
+      "pin": "620d5cd5e04a40bffe3511d1847235e1b097da94",
+      "version": 2,
       "badge": "first build",
       "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session, started 2026-11-29."
+        "model": "V2: Opus 5.6, with some textures and faces painted by GPT Astra 6.3 in Codex. V1: Fable 5.2, with Opus helpers.",
+        "session": "V2, a whole new game: Claude Code sessions with Opus subagents, 2026-12-22 to 26. V1: one Claude Code session, started 2026-11-29."
       }
     }
   ]

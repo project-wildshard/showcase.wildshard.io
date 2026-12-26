@@ -1,16 +1,16 @@
 // Pinned clean room builds (meta showcase plan SC4). For each playable zone: a bare clone of its repo, the pinned
 // commit exported with `git archive`, the game's own install and `prebuild` script, then `vite build --base /<slug>/` so the game runs from
-// showcase.wildshard.io/<slug>/. Each build is cached by pin, so a site build only rebuilds the zones whose pin moved.
-import { execFile } from 'node:child_process'
-import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+// showcase.wildshard.io/<slug>/ (a game with a `site` script builds itself instead: own-site.ts). Each build is cached
+// by pin, so a site build only rebuilds the zones whose pin moved.
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
 
-import { prebuildCommand } from './prebuild.ts'
+import { buildGame } from './build-game.ts'
+import { exists, run } from './run.ts'
 
 import type { PlayableZone } from './zones.ts'
 
-const MAX_BUFFER = 67_108_864
 const BUILT_FILE = 'built.json'
 const JSON_INDENT = 2
 const SHA = /^[0-9a-f]{40}$/u
@@ -48,41 +48,6 @@ interface PinTarget {
   readonly slug: string
   readonly sha: string
   readonly cache: string
-}
-
-async function run(
-  command: string,
-  args: readonly string[],
-  cwd?: string,
-): Promise<string> {
-  const { promise, resolve, reject } = Promise.withResolvers<string>()
-  execFile(
-    command,
-    args,
-    { cwd, maxBuffer: MAX_BUFFER },
-    (problem: Readonly<Error> | null, stdout: string): void => {
-      if (problem === null) {
-        resolve(stdout)
-      } else {
-        reject(
-          new Error(`${command} ${args.join(' ')} failed: ${problem.message}`, {
-            cause: problem,
-          }),
-        )
-      }
-    },
-  )
-  const stdout = await promise
-  return stdout.trim()
-}
-
-async function exists(file: string): Promise<boolean> {
-  try {
-    await access(file)
-    return true
-  } catch {
-    return false
-  }
 }
 
 async function git(
@@ -125,6 +90,14 @@ function lastLine(lines: string): string {
   return lines.split('\n').findLast((line): boolean => line !== '') ?? ''
 }
 
+/** The zone description at `sha`: ZONE-DESCRIPTION.md at the repo's top, or in docs/ (Nine Dragon V2). */
+async function descriptionAt(gitDir: string, sha: string): Promise<string> {
+  const name = 'ZONE-DESCRIPTION.md'
+  const top = await git(gitDir, 'ls-tree', '--name-only', sha, name)
+  const file = top === '' ? `docs/${name}` : name
+  return await git(gitDir, 'show', `${sha}:${file}`)
+}
+
 /** Reads the facts the zone page shows from the history at `sha`. */
 async function readFacts(gitDir: string, sha: string): Promise<PinFacts> {
   const roots = await git(gitDir, 'log', '--max-parents=0', '--format=%cI', sha)
@@ -139,7 +112,7 @@ async function readFacts(gitDir: string, sha: string): Promise<PinFacts> {
   )
   return {
     pin: sha,
-    description: await git(gitDir, 'show', `${sha}:ZONE-DESCRIPTION.md`),
+    description: await descriptionAt(gitDir, sha),
     commits: Number(await git(gitDir, 'rev-list', '--count', sha)),
     started: lastLine(roots),
     pinnedAt: await git(gitDir, 'log', '-1', '--format=%cI', sha),
@@ -159,25 +132,6 @@ function isPinFacts(value: unknown): value is PinFacts {
   )
 }
 
-/** Installs the game's own dependencies the way its lockfile says, outside any parent pnpm workspace. */
-async function install(src: string): Promise<void> {
-  if (await exists(path.join(src, 'package-lock.json'))) {
-    await run('npm', ['ci', '--no-audit', '--no-fund'], src)
-    return
-  }
-  await run('pnpm', ['install', '--frozen-lockfile', '--ignore-workspace'], src)
-}
-
-/** Runs the game's own `prebuild` script, when it has one. */
-async function prebuild(src: string): Promise<void> {
-  const npm = await exists(path.join(src, 'package-lock.json'))
-  const pkg = await readFile(path.join(src, 'package.json'), 'utf8')
-  const [command, ...args] = prebuildCommand(pkg, npm)
-  if (command !== undefined) {
-    await run(command, args, src)
-  }
-}
-
 /** Exports the target's commit into `src` with `git archive`. */
 async function exportTree(
   gitDir: string,
@@ -192,31 +146,15 @@ async function exportTree(
   await rm(tar)
 }
 
-/** Exports, installs and builds the target into `out` with every URL under `/<slug>/`. */
-async function buildGame(
+/** Exports, installs and builds the target into `out`, ready to be served at `/<slug>/`. */
+async function buildTarget(
   target: PinTarget,
   gitDir: string,
   out: string,
 ): Promise<void> {
   const src = path.join(target.cache, target.slug, target.sha, 'src')
   await exportTree(gitDir, target.sha, src)
-  await install(src)
-  await prebuild(src)
-  const vite = path.join(src, 'node_modules', '.bin', 'vite')
-  await run(
-    vite,
-    [
-      'build',
-      '--base',
-      `/${target.slug}/`,
-      '--outDir',
-      out,
-      '--emptyOutDir',
-      '--logLevel',
-      'warn',
-    ],
-    src,
-  )
+  await buildGame(src, target.slug, out)
   await rm(src, { recursive: true, force: true })
 }
 
@@ -233,7 +171,7 @@ async function freshBuild(target: PinTarget, dir: string): Promise<PinFacts> {
   const gitDir = path.join(target.cache, target.slug, 'repo.git')
   await ensureCommit(target, gitDir)
   const facts = await readFacts(gitDir, target.sha)
-  await buildGame(target, gitDir, dir)
+  await buildTarget(target, gitDir, dir)
   return facts
 }
 
@@ -278,14 +216,5 @@ async function headOf(url: string, branch = 'main'): Promise<string> {
   return sha
 }
 
-export {
-  buildAt,
-  buildPin,
-  DEFAULT_CACHE,
-  ensureCommit,
-  git,
-  headOf,
-  repoUrl,
-  run,
-}
+export { buildAt, buildPin, DEFAULT_CACHE, ensureCommit, git, headOf, repoUrl }
 export type { PinFacts, PinnedBuild, PinTarget }

@@ -124,7 +124,7 @@ async function expectSteps(page: Page): Promise<void> {
 test('the lightbox opens a tile, steps with the arrow keys and closes on Escape', async ({
   page,
 }): Promise<void> => {
-  await page.goto('/zone/nine-dragon/')
+  await page.goto('/zone/mossgate/')
   test.skip(
     (await page.locator('.hero.has-media').count()) === 0,
     'no media library at this pin',
@@ -140,7 +140,7 @@ test('the lightbox opens a tile, steps with the arrow keys and closes on Escape'
 })
 
 test('a clip on screen plays, muted', async ({ page }): Promise<void> => {
-  await page.goto('/zone/nine-dragon/')
+  await page.goto('/zone/mossgate/')
   test.skip(!(await canPlayMp4(page)), 'this browser build plays no H.264')
   const clip = page.locator('video[data-inview]').first()
   await clip.scrollIntoViewIfNeeded()
@@ -154,7 +154,7 @@ test('a home card plays its trailer, muted, under a mouse', async ({
   test.skip(info.project.name === 'webkit-phone', 'a phone has no hover')
   await page.goto('/')
   test.skip(!(await canPlayMp4(page)), 'this browser build plays no H.264')
-  const card = page.locator('article.card[data-slug="nine-dragon"]')
+  const card = page.locator('article.card[data-slug="mossgate"]')
   await card.hover()
   const video = card.locator('video[data-hover]')
   await expectPlayingMuted(video)

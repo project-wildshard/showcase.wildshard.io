@@ -39,6 +39,7 @@ const TYPES: Readonly<Record<string, string>> = {
   '.gltf': 'model/gltf+json',
   '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
   '.mp4': 'video/mp4',
   '.ogg': 'audio/ogg',
   '.txt': 'text/plain; charset=utf-8',

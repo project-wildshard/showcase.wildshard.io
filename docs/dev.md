@@ -37,10 +37,13 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   as he says in the same change (Jake, 2026-12-08, A11: Mossgate V3, Driftwood V2); ask him if he doesn't say.
 - `src/tools/pins.ts` builds each pin: a bare clone in `~/.cache/wildshard/showcase-pins/<slug>/repo.git`, the commit
   exported with `git archive`, the game's own install (npm or pnpm, by its lockfile, outside this workspace), its `prebuild` script when it has one, and
-  `vite build --base /<slug>/`. A built pin is cached, so only a moved pin rebuilds.
+  `vite build --base /<slug>/`. A built pin is cached, so only a moved pin rebuilds. A game with a `site` script in its
+  package.json builds itself instead (`src/tools/own-site.ts`; Nine Dragon V2): `tools/site.mjs` writes the game, every
+  address relative, and `tools/films.mjs` fetches its city file from the room's `films` release. The build fails without
+  that file, since the title would load and no street would.
 - `src/tools/site.ts` copies `src/site/public/`, renders the home page and `/zone/<slug>/` for each zone
-  (`src/tools/pages.ts`), and copies each game to `/<slug>/`. A zone page shows `ZONE-DESCRIPTION.md` as it reads at
-  the pin, and the How it was made facts from the clean room's own history at the pin.
+  (`src/tools/pages.ts`), and copies each game to `/<slug>/`. A zone page shows `ZONE-DESCRIPTION.md` (at the
+  room's top or in its `docs/`) as it reads at the pin, and the How it was made facts from the clean room's own history at the pin.
 - `/version.json` names each playable zone's pin; the deploy workflow reads it back from the live site.
 - The Worker `wildshard-showcase` (`src/site/wrangler.jsonc`) is static assets only and owns the custom domain
   `showcase.wildshard.io`. `.github/workflows/deploy.yml` builds, dry-runs and deploys on every site change to main,
@@ -49,8 +52,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   `src/tools/pin-bump.ts`: for each playable zone whose main moved it builds the new commit and boots it headless
   (`src/tools/boot.ts`); a clean boot moves the pin, a boot error keeps it and the run summary says why. It commits
   moved pins to main and calls the deploy. A zone with a `held` line (the reason) in `src/zones.json` keeps its pin
-  until that line is removed: Nine Dragon, while its V2 is built on main, and Pine Hollow, while its V3.1 media is
-  pushed in parts. It also names each placeholder whose `Raynos/<slug>-clean-room` exists;
+  until that line is removed: Pine Hollow, while its V3.1 media is pushed in parts. It also names each placeholder whose `Raynos/<slug>-clean-room` exists;
   pinning a new game stays a hand step, once Jake says it is ready. Badges and frames stay hand-set (the cleanroom
   saga owns them).
 - Media (SHOWCASE-MEDIA, `project/archive/2026-12-01-opus-showcase-media-PLAN.md`): each clean room keeps a library
@@ -79,7 +81,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 - The page script is `src/site/client/*.ts`; `src/tools/client.ts` strips its types with Node into `/client/*.js`.
   It plays every video muted, clips only while on screen, nothing under reduced motion or Data Saver, and runs the
   trailer dialog and the lightbox.
-- Frames, `src/site/public/frames/`, are only for a zone with no library yet (Brasscap); see the README there.
+- Frames, `src/site/public/frames/`, are only for a zone with no library yet (Nine Dragon V2); see the README there.
 
 ## Layout
 

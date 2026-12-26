@@ -5,7 +5,8 @@ import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { readLibrary } from './library.ts'
-import { DEFAULT_CACHE, ensureCommit, git, repoUrl, run } from './pins.ts'
+import { DEFAULT_CACHE, ensureCommit, git, repoUrl } from './pins.ts'
+import { run } from './run.ts'
 
 import type { Library } from './media.ts'
 import type { PlayableZone } from './zones.ts'
