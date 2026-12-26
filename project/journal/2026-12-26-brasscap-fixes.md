@@ -11,3 +11,8 @@ new gun and the trailer were done, since the flood could trap whoever played tod
 
 The crank gun followed the same morning (`bfb1a0c`). The card stays V3.1: the version is what was reviewed, and this is
 the same game with its owner's notes put right.
+
+## The trailer
+
+A 45 s action cut is the film on its page now (`d6a6aa1`). Nothing changed here: the page plays the longest trailer in
+the room's library and the card loops the shortest. The room keeps only web copies, so its library stays under 150 MB.
