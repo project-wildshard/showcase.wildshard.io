@@ -154,3 +154,10 @@ test('a description shows raw HTML as text and keeps its tables', (): void => {
   assert.match(html, /&lt;script&gt;/u)
   assert.match(html, /<table>/u)
 })
+
+test("a link to the room's own files keeps its words and drops the link", (): void => {
+  const html = renderMarkdown(
+    '[Levels 1–6](plans/a-PLAN.md) and [the web](https://wildshard.io/)',
+  )
+  assert.match(html, /<p>Levels 1–6 and <a href="https:\/\/wildshard.io\/">/u)
+})

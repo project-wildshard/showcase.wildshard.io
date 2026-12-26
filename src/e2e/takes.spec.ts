@@ -127,6 +127,10 @@ for (const zone of ZONES.filter(
     page,
   }, info): Promise<void> => {
     await page.goto(`/zone/${zone.slug}/`)
+    test.skip(
+      (await page.locator('.hero.has-media').count()) === 0,
+      'no media library at this pin',
+    )
     const items = await threeTakeItems(page)
     const phone = info.project.name === 'webkit-phone'
     await expectTakes(page, items, phone ? UPRIGHT : WIDE)

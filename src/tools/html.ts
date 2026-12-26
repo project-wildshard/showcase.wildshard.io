@@ -12,6 +12,8 @@ const ESCAPES: Readonly<Record<string, string>> = {
   "'": '&#39;',
 }
 
+const ON_THE_WEB = /^https?:/u
+
 function esc(text: string): string {
   return text.replaceAll(/[&<>"']/gu, (char): string => ESCAPES[char] ?? char)
 }
@@ -22,6 +24,13 @@ function marked(): Marked {
     renderer: {
       html({ text }: Readonly<Tokens.HTML | Tokens.Tag>): string {
         return esc(text)
+      },
+      // A link to another file of the room leads nowhere on this site: its words stay, as plain text.
+      link({
+        href,
+        text,
+      }: Readonly<Pick<Tokens.Link, 'href' | 'text'>>): string | false {
+        return ON_THE_WEB.test(href) ? false : esc(text)
       },
     },
   })
