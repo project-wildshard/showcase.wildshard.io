@@ -14,6 +14,20 @@
       }
     },
     {
+      "slug": "pine-hollow",
+      "game": "Pine Hollow",
+      "zone": "Pine Hollow",
+      "repo": "Raynos/pine-hollow-clean-room",
+      "pin": "ea3729114d32900f6cf36821f3b985b0ec39e7e5",
+      "held": "its V3.1 pictures and trailer are being pushed in parts; the next pin is set by hand when they are all in",
+      "version": 3.1,
+      "badge": "first build",
+      "made": {
+        "model": "V1 and V2: Fable 5.2. Which model built V3 and V3.1 is not recorded.",
+        "session": "V3 and V3.1: landed together on 2026-12-26. V1 and V2: one Claude Code session, started 2026-11-29."
+      }
+    },
+    {
       "slug": "showcase",
       "game": "Cratefall",
       "zone": "The Showcase",
@@ -50,19 +64,6 @@
       "made": {
         "model": "V3: Opus 5.6. V1 and V2: Fable 5.2, with Opus helpers.",
         "session": "V3: one Claude Code session with Opus subagents, on 2026-12-22. V1 and V2: Claude Code sessions."
-      }
-    },
-    {
-      "slug": "pine-hollow",
-      "game": "Pine Hollow",
-      "zone": "Pine Hollow",
-      "repo": "Raynos/pine-hollow-clean-room",
-      "pin": "74d59b671cab197d282b70e060e75bcc54520f27",
-      "version": 2,
-      "badge": "first build",
-      "made": {
-        "model": "Fable 5.2",
-        "session": "One Claude Code session, started 2026-11-29."
       }
     },
     {

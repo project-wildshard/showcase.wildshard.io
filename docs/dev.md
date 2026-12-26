@@ -49,7 +49,8 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   `src/tools/pin-bump.ts`: for each playable zone whose main moved it builds the new commit and boots it headless
   (`src/tools/boot.ts`); a clean boot moves the pin, a boot error keeps it and the run summary says why. It commits
   moved pins to main and calls the deploy. A zone with a `held` line (the reason) in `src/zones.json` keeps its pin
-  until that line is removed: Nine Dragon, while its V2 is built on main. It also names each placeholder whose `Raynos/<slug>-clean-room` exists;
+  until that line is removed: Nine Dragon, while its V2 is built on main, and Pine Hollow, while its V3.1 media is
+  pushed in parts. It also names each placeholder whose `Raynos/<slug>-clean-room` exists;
   pinning a new game stays a hand step, once Jake says it is ready. Badges and frames stay hand-set (the cleanroom
   saga owns them).
 - Media (SHOWCASE-MEDIA, `project/archive/2026-12-01-opus-showcase-media-PLAN.md`): each clean room keeps a library
