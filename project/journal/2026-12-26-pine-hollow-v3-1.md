@@ -17,3 +17,10 @@ and later quests were not played on this build.
 
 Who built V3 and V3.1 is not in the room: the commits carry no "Assisted-by" line, and its pages never say. The card's
 page says it is not recorded. One line in `src/zones.json` when Jake knows.
+
+## The pictures, and the hold comes off
+
+The new library is all in: 198 stills in three views, 24 clips and the 30 s trailer, all from the V3.1 game. The pin
+moves to `80e4013`, where only media and media tools differ from the game already live, and the daily bump may move
+this zone again. The desktop HUD pictures and the trailer's cover were looked at by eye first, as a clean boot says
+nothing about a picture.
