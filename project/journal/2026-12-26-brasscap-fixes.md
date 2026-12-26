@@ -6,3 +6,8 @@ play, and this picture comes after a quest. The room has its own check for it no
 
 The same pin brings the way out of the Deacon's flood, and foes that keep up with better guns. It went out before the
 new gun and the trailer were done, since the flood could trap whoever played today.
+
+## The gun
+
+The crank gun followed the same morning (`bfb1a0c`). The card stays V3.1: the version is what was reviewed, and this is
+the same game with its owner's notes put right.
