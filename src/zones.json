@@ -1,6 +1,20 @@
 {
   "zones": [
     {
+      "slug": "showcase",
+      "game": "Cratefall",
+      "zone": "The Showcase",
+      "repo": "Raynos/showcase-zone-clean-room",
+      "pin": "c4a1ff89e1abd96fb2e59e4c7a4dff92198f0817",
+      "held": "its V4 pictures and trailer are being pushed in parts; the next pin is set by hand when they are all in",
+      "version": 4,
+      "badge": "first build",
+      "made": {
+        "model": "V4: GPT Astra 6.3 in Codex, from a plan by Opus 5.6. V1 to V3: Fable 5.2, with Opus helpers.",
+        "session": "V4: parallel Codex sessions, 2026-12-26 and 27. V1 to V3: one Claude Code session, whose first playable game took about 2.5 hours and 39 commits."
+      }
+    },
+    {
       "slug": "brasscap",
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
@@ -24,19 +38,6 @@
       "made": {
         "model": "V1 and V2: Fable 5.2. Which model built V3 and V3.1 is not recorded.",
         "session": "V3 and V3.1: landed together on 2026-12-26. V1 and V2: one Claude Code session, started 2026-11-29."
-      }
-    },
-    {
-      "slug": "showcase",
-      "game": "Cratefall",
-      "zone": "The Showcase",
-      "repo": "Raynos/showcase-zone-clean-room",
-      "pin": "eef6244d78d24a79e0f2b9ad7978e8c430450e9f",
-      "version": 3,
-      "badge": "first build",
-      "made": {
-        "model": "Fable 5.2, with Opus helpers",
-        "session": "One Claude Code session. The first playable game took about 2.5 hours and 39 commits; the same session then pushed on for the AAA pass."
       }
     },
     {

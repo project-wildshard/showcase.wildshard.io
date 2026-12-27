@@ -10,11 +10,11 @@ function manifest(...zones: readonly unknown[]): string {
   return JSON.stringify({ zones })
 }
 
-test('the manifest lists nine zones in card order, Brasscap first, each built zone pinned', async (): Promise<void> => {
+test('the manifest lists nine zones in card order, Cratefall first, each built zone pinned', async (): Promise<void> => {
   const zones = await loadZones()
   assert.equal(zones.length, 9)
-  assert.equal(zones.at(0)?.slug, 'brasscap')
-  assert.equal(zones.at(0)?.game, 'Brasscap Mesa')
+  assert.equal(zones.at(0)?.slug, 'showcase')
+  assert.equal(zones.at(0)?.game, 'Cratefall')
   for (const zone of zones) {
     assert.equal(isPlayable(zone), zone.badge !== 'placeholder', zone.slug)
   }
@@ -26,7 +26,7 @@ test('the manifest lists nine zones in card order, Brasscap first, each built zo
   )
 })
 
-test('the manifest holds the versions Jake named: Brasscap and Pine Hollow V3.1; Cratefall, Mossgate and Driftwood V3; Signal Dunes, Nalati, Sky Reach and Nine Dragon V2', async (): Promise<void> => {
+test('the manifest holds the versions Jake named: Cratefall V4; Brasscap and Pine Hollow V3.1; Mossgate and Driftwood V3; Signal Dunes, Nalati, Sky Reach and Nine Dragon V2', async (): Promise<void> => {
   const zones = await loadZones()
   assert.deepEqual(
     Object.fromEntries(
@@ -36,7 +36,7 @@ test('the manifest holds the versions Jake named: Brasscap and Pine Hollow V3.1;
       ]),
     ),
     {
-      showcase: 3,
+      showcase: 4,
       mossgate: 3,
       brasscap: 3.1,
       'pine-hollow': 3.1,
