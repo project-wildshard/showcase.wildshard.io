@@ -36,3 +36,9 @@ made on the live site just before the change.
 The whole V2 library is in the room and pinned: 191 stills in three views, 22 clips and the 30 s trailer. The two
 frames from the running game did their job for half a day and are gone. The game itself is the same build as before;
 only its pictures and papers moved.
+
+## The train gets its roof back (2026-12-27)
+
+On a computer the coaches of missions 2 and 19 were not drawn: one shader handed on 17 values where a browser allows
+16, so it was refused without a word to the player. Fixed in the room at `2f786361` and pinned here; the same scene was
+looked at before and after, on a desktop and in phone layout, and it runs as fast as before.
