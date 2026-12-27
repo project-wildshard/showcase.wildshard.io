@@ -42,3 +42,6 @@ only its pictures and papers moved.
 On a computer the coaches of missions 2 and 19 were not drawn: one shader handed on 17 values where a browser allows
 16, so it was refused without a word to the player. Fixed in the room at `2f786361` and pinned here; the same scene was
 looked at before and after, on a desktop and in phone layout, and it runs as fast as before.
+
+The trailer's own train shot had been filmed with the hole in it, so it was taken again and set into the film: 50 of
+900 frames are new, the sound is untouched. The pin is `04972604`, with the fix and the new shot together.
