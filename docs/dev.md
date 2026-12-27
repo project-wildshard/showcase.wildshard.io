@@ -81,7 +81,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
 - The page script is `src/site/client/*.ts`; `src/tools/client.ts` strips its types with Node into `/client/*.js`.
   It plays every video muted, clips only while on screen, nothing under reduced motion or Data Saver, and runs the
   trailer dialog and the lightbox.
-- Frames, `src/site/public/frames/`, are only for a zone with no library yet (Nine Dragon V2); see the README there.
+- Frames, `src/site/public/frames/`, are only for a zone with no library yet (none today); see the README there.
 
 ## Layout
 

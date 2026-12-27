@@ -30,3 +30,9 @@ half of it, as Brasscap's did yesterday.
 
 V1 wrote `nine-dragon-save-v2`, V2 writes under `test-one.`, and neither reads the other. Checked with a real V1 save
 made on the live site just before the change.
+
+## The media, that evening
+
+The whole V2 library is in the room and pinned: 191 stills in three views, 22 clips and the 30 s trailer. The two
+frames from the running game did their job for half a day and are gone. The game itself is the same build as before;
+only its pictures and papers moved.
