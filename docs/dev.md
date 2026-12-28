@@ -52,7 +52,7 @@ placeholder card for each zone whose game isn't built yet. The plan is meta's
   `src/tools/pin-bump.ts`: for each playable zone whose main moved it builds the new commit and boots it headless
   (`src/tools/boot.ts`); a clean boot moves the pin, a boot error keeps it and the run summary says why. It commits
   moved pins to main and calls the deploy. A zone with a `held` line (the reason) in `src/zones.json` keeps its pin
-  until that line is removed: Cratefall, while its V4 media is pushed in parts. It also
+  until that line is removed. It also
   names each placeholder whose `Raynos/<slug>-clean-room` exists;
   pinning a new game stays a hand step, once Jake says it is ready. Badges and frames stay hand-set (the cleanroom
   saga owns them).

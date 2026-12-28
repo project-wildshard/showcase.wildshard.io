@@ -39,3 +39,11 @@ One site fault showed up, older than this change. For a minute or so while a dep
 picture the old version doesn't have. That 404 goes out with the same one-year cache header as the pictures, so a
 browser that got one keeps the hole until its cache is cleared. The first look at the live page hit it; a clean profile
 did not. Not fixed here: `_headers` sets the cache by path, whatever the status.
+
+## The pictures, and the hold comes off
+
+The new library is all in: 208 stills and golden frames in three views, 18 elite sheets, 26 clips and the 30 s trailer,
+all from the V4 game. The pin moves to `e5df411d`, where only media and media tools differ from the game already live,
+and the daily bump may move this zone again. The media lane had squeezed the trailer's web copy to fit a size limit of
+our own and it went soft, so it was made again at 23 MB, under the Worker's cap. The desktop pictures and a sheet of
+trailer frames were looked at by eye first.
