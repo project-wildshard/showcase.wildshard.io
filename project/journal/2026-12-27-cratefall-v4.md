@@ -29,3 +29,13 @@ Not tried: a real iPhone, Safari, and anything past the first job by play.
 The commits from `e5f32bb6` on name no model. The session logs do: every Codex session in that folder on 26 and 27
 December ran GPT Astra 6.3, and Claude's last work there was the plan, hours before the first V4 commit. The card says
 that.
+
+## Live
+
+The live card and zone page say V4, and a new game started from the live site with no failed request. Every file its
+service worker lists matches the worker's own hash.
+
+One site fault showed up, older than this change. For a minute or so while a deploy spreads, a new page can ask for a
+picture the old version doesn't have. That 404 goes out with the same one-year cache header as the pictures, so a
+browser that got one keeps the hole until its cache is cleared. The first look at the live page hit it; a clean profile
+did not. Not fixed here: `_headers` sets the cache by path, whatever the status.
