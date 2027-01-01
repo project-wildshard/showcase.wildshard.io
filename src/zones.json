@@ -66,6 +66,20 @@
       }
     },
     {
+      "slug": "nine-dragon",
+      "game": "Nine Dragon",
+      "zone": "Nine Dragon",
+      "repo": "Raynos/nine-dragon-clean-room",
+      "pin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
+      "held": "its V2.5 pictures and trailer are being pushed in parts; the next pin is set by hand when they are all in",
+      "version": 2.5,
+      "badge": "first build",
+      "made": {
+        "model": "V2.5: GPT Astra 6.3 in Codex, with some Opus 5.6. V2: Opus 5.6, with some textures and faces painted by GPT Astra 6.3 in Codex. V1: Fable 5.2, with Opus helpers.",
+        "session": "V2.5: parallel Codex sessions, 2026-12-29 to 31. V2, a whole new game: Claude Code sessions with Opus subagents, 2026-12-22 to 26. V1: one Claude Code session, started 2026-11-29."
+      }
+    },
+    {
       "slug": "signal-dunes",
       "game": "Signal Dunes",
       "zone": "Signal Dunes",
@@ -102,19 +116,6 @@
       "made": {
         "model": "V2: Astra, with GPT-6.2 Sol helpers. V1: Fable 5.2, with Opus helpers.",
         "session": "V2: an Astra lead on graphics and Sol teammates on logic, in Codex. V1: one Claude Code session."
-      }
-    },
-    {
-      "slug": "nine-dragon",
-      "game": "Nine Dragon",
-      "zone": "Nine Dragon",
-      "repo": "Raynos/nine-dragon-clean-room",
-      "pin": "9354cb494088c0af2cf7a01f7832feefa5a6b6a3",
-      "version": 2,
-      "badge": "first build",
-      "made": {
-        "model": "V2: Opus 5.6, with some textures and faces painted by GPT Astra 6.3 in Codex. V1: Fable 5.2, with Opus helpers.",
-        "session": "V2, a whole new game: Claude Code sessions with Opus subagents, 2026-12-22 to 26. V1: one Claude Code session, started 2026-11-29."
       }
     }
   ]
