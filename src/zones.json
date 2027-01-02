@@ -5,7 +5,7 @@
       "game": "Cratefall",
       "zone": "The Showcase",
       "repo": "Raynos/showcase-zone-clean-room",
-      "pin": "fc38877082cb2c85dff9905d0ac7d89d752a9fb3",
+      "pin": "aff35538f008113f41226f0da84d74b8eab144e0",
       "version": 4,
       "badge": "first build",
       "made": {
@@ -18,7 +18,7 @@
       "game": "Brasscap Mesa",
       "zone": "Brasscap Mesa",
       "repo": "Raynos/brasscap-clean-room",
-      "pin": "f4f58361ea579e6916b7115f3517b8aa37d5ab65",
+      "pin": "d7677a7b7dfa912d89a557762e90f4da8f336c80",
       "version": 3.1,
       "badge": "first build",
       "made": {
@@ -31,7 +31,7 @@
       "game": "Pine Hollow",
       "zone": "Pine Hollow",
       "repo": "Raynos/pine-hollow-clean-room",
-      "pin": "80e4013195514fbae70b36b47d0c26455ddbe19c",
+      "pin": "56e1213793bebf58d6bc1b2c19ca0727b753117a",
       "version": 3.1,
       "badge": "first build",
       "made": {
@@ -44,7 +44,7 @@
       "game": "Mossgate Hollow",
       "zone": "Mossgate Hollow",
       "repo": "Raynos/mossgate-clean-room",
-      "pin": "115c785c42b2b6782cf0e6525108a5b001fa402c",
+      "pin": "871f110d091a5a6881e716747e90174a6bd3fb76",
       "version": 3,
       "badge": "first build",
       "made": {
@@ -57,7 +57,7 @@
       "game": "Driftwood Isle",
       "zone": "Driftwood Isle",
       "repo": "Raynos/driftwood-clean-room",
-      "pin": "933c8428647f4e7d642c550bd593413ecc6faac0",
+      "pin": "1f7f40eeab36d06f42a510989437283ca47dc2d7",
       "version": 3,
       "badge": "first build",
       "made": {
@@ -83,7 +83,7 @@
       "game": "Signal Dunes",
       "zone": "Signal Dunes",
       "repo": "Raynos/signal-dunes-clean-room",
-      "pin": "bc7f9987864c2076ec5581e2b968d38c89dbd862",
+      "pin": "323cf686a7b02ef8029b2f0cd9ec93d7b4e31709",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -96,7 +96,7 @@
       "game": "Nalati Grasslands",
       "zone": "Nalati Grasslands",
       "repo": "Raynos/nalati-clean-room",
-      "pin": "7948f130afa747b6925230abb3aa6eefc7186f02",
+      "pin": "9ea2661aed2d29221b2b89ca1ac96170167b6e6d",
       "version": 2,
       "badge": "first build",
       "made": {
@@ -109,7 +109,7 @@
       "game": "Sky Reach",
       "zone": "Sky Reach",
       "repo": "Raynos/sky-reach-clean-room",
-      "pin": "397db064fb2b6b6df1213404ac2e804b80e8fd1c",
+      "pin": "b91aebfd0d4c430e2833185a2661952f9480f8c6",
       "version": 2,
       "badge": "first build",
       "made": {
